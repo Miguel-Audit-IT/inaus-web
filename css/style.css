@@ -1,12 +1,29 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
+
 /* =========================================
    1. VARIABLES MAESTRAS (BRAND BOOK 2026 - ZERO BLUE)
    ========================================= */
 :root {
-    --navy-deep: #050505; /* Obsidian Black */
-    --navy-light: #121212; /* Carbon Black */
+    --carbon-dark: #0A0A0A;      /* Fondo absoluto */
+    --carbon-light: #1C1C1C;     /* Tarjetas y contenedores (sin café) */
+    --cobre-vibrante: #B34B0C;   /* Acentos */
+    --cobre-oscuro: #7C3306;
+    --gris-plata: #B3B2B0;
+    --gris-plomo: #6C6A68;
+    
+    /* Fuentes */
+    --font-titulos: 'Playfair Display', serif;
+    --font-textos: 'Inter', sans-serif;
+
+    /* Extra Legacy Variables to prevent breakage */
+    --acento-cobre: #B34B0C;
+    --mate-coal: #161716;
+    --luz-clara: #D1D1D1;        /* Texto legible */
+    --navy-deep: #050505;
+    --navy-light: #121212;
     --grey-pale: #F4F4F5;
     --blue-tech: #52525B;
-    --gold-data: #F59E0B; /* Cyber Amber */
+    --gold-data: #F59E0B;
     --white: #FFFFFF;
     --grid-color: rgba(255, 255, 255, 0.03);
     --glass-border: rgba(255, 255, 255, 0.08);
@@ -18,11 +35,23 @@
 html { scroll-behavior: smooth; }
 
 body {
-    font-family: 'Open Sans', sans-serif;
-    background-color: var(--grey-pale);
-    color: #333;
+    font-family: var(--font-textos);
+    background-color: var(--carbon-dark) !important;
+    color: var(--luz-clara) !important;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
+}
+
+/* Forzado de estilos para eliminar restos de café */
+.card, .bg-section-light, .editorial-card {
+    background-color: var(--carbon-light) !important;
+    color: var(--luz-clara) !important;
+    border: 1px solid #333 !important; /* Borde gris oscuro neutral */
+}
+
+/* Eliminar sombras que proyectan tonos marrones */
+.shadow-sm, .shadow-lg {
+    box-shadow: 0 4px 6px rgba(0,0,0,0.5) !important;
 }
 
 h1 { font-size: clamp(2.5rem, 5vw, 4.5rem); }
@@ -30,8 +59,8 @@ h2 { font-size: clamp(2rem, 4vw, 3.5rem); }
 h3 { font-size: clamp(1.5rem, 3vw, 2.5rem); }
 h4 { font-size: clamp(1.2rem, 2vw, 1.8rem); }
 
-h1, h2, h3, h4, h5 {
-    font-family: 'Montserrat', sans-serif;
+h1, h2, h3, h4, h5, h6, .navbar-brand, .titulo-seccion {
+    font-family: var(--font-titulos);
     font-weight: 900;
     line-height: 1.1;
     letter-spacing: -0.02em;
@@ -126,7 +155,7 @@ a { text-decoration: none; }
 }
 
 .navbar-brand {
-    font-family: 'Montserrat', sans-serif;
+    font-family: var(--font-titulos);
     font-weight: 900;
     font-size: 1.6rem;
     letter-spacing: -0.5px;
@@ -311,41 +340,7 @@ footer a:hover { color: var(--gold-data); }
 
 @keyframes blink-caret { 50% { border-color: transparent; } }
 
-/* CSS DEL CURSOR (Corregido el error de sintaxis) */
-@media (min-width: 992px) {
-    .cyber-dot {
-        width: 8px;
-        height: 8px;
-        background-color: var(--gold-data);
-        border-radius: 50%;
-        position: fixed;
-        top: 0; left: 0;
-        pointer-events: none;
-        z-index: 9999;
-        transform: translate(-50%, -50%);
-    }
-
-    .cyber-ring {
-        width: 30px;
-        height: 30px;
-        border: 1px solid var(--gold-data);
-        border-radius: 50%;
-        position: fixed;
-        top: 0; left: 0;
-        pointer-events: none;
-        z-index: 9998;
-        transform: translate(-50%, -50%);
-        transition: width 0.2s, height 0.2s, background-color 0.2s ease-out;
-    }
-
-    a:hover ~ .cyber-ring,
-    button:hover ~ .cyber-ring,
-    .haptic-btn:hover ~ .cyber-ring {
-        width: 50px;
-        height: 50px;
-        background-color: rgba(245, 158, 11, 0.1);
-    }
-}
+/* CSS DEL CURSOR - ELIMINADO PARA ACCESIBILIDAD */
 
 /* =========================================
    10. SISTEMA DE ARRANQUE (PRE-LOADER)
@@ -415,9 +410,22 @@ footer a:hover { color: var(--gold-data); }
     min-height: 100vh;
     display: flex;
     align-items: center;
-    background-color: #030303;
+    background: radial-gradient(circle at 50% 50%, rgba(182, 139, 75, 0.05) 0%, #111211 100%);
     position: relative;
     overflow: hidden;
+}
+
+.hero-corporate::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: url('../img/tech_terminal.png');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.12;
+    filter: grayscale(100%);
+    z-index: 0;
+    pointer-events: none;
 }
 
 .bg-watermark {
@@ -557,15 +565,15 @@ footer a:hover { color: var(--gold-data); }
    13. INAUS PREMIUM IMAGE FILTER
    ========================================== */
 .img-inaus-premium {
-    filter: grayscale(80%) contrast(120%) brightness(70%);
-    transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    filter: grayscale(100%) contrast(110%) brightness(80%);
+    transition: filter 0.5s cubic-bezier(0.25, 1, 0.5, 1), transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.6s cubic-bezier(0.25, 1, 0.5, 1);
     border: 1px solid rgba(255, 255, 255, 0.05);
     box-shadow: 0 20px 40px rgba(0,0,0,0.9);
     border-radius: 8px;
 }
 
 .img-inaus-premium:hover {
-    filter: grayscale(30%) contrast(110%) brightness(100%);
+    filter: grayscale(20%) contrast(110%) brightness(100%);
     box-shadow: 0 20px 40px rgba(227, 195, 157, 0.15);
     transform: translateY(-5px);
 }
@@ -647,3 +655,92 @@ footer a:hover { color: var(--gold-data); }
     0% { transform: translateX(0); }
     100% { transform: translateX(-50%); }
 }
+
+/* ==========================================
+   15. TYPOGRAPHY & ACCESSIBILITY UTILITIES
+   ========================================== */
+.font-serif {
+    font-family: 'Playfair Display', serif !important;
+}
+
+.font-serif-italic {
+    font-family: 'Playfair Display', serif !important;
+    font-style: italic;
+}
+
+/* Accessibility Contrast Overrides */
+.text-white-50, .opacity-50 {
+    opacity: 0.8 !important;
+    color: #e4e4e7 !important;
+}
+.opacity-75 {
+    opacity: 0.9 !important;
+    color: #f4f4f5 !important;
+}
+
+/* ==========================================
+   16. LIGHT & SHADOW - PHASE 1
+   ========================================== */
+.navbar-glass-master {
+    background: rgba(17, 18, 17, 0.9) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    border-bottom: 2px solid var(--acento-cobre) !important;
+}
+
+.bg-section-light {
+    background-color: #FFFFFF !important;
+    color: var(--carbon-dark) !important;
+}
+
+.bg-section-light h1,
+.bg-section-light h2,
+.bg-section-light h3,
+.bg-section-light h4,
+.bg-section-light h5,
+.bg-section-light h6,
+.bg-section-light p,
+.bg-section-light span,
+.bg-section-light li,
+.bg-section-light .text-white-50,
+.bg-section-light .opacity-50,
+.bg-section-light .opacity-75 {
+    color: var(--carbon-dark) !important;
+    opacity: 1 !important;
+}
+
+.hero-corporate-home {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background-color: var(--carbon-dark);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-corporate-home::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: url('../img/tech_terminal.png');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.12;
+    filter: grayscale(100%);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.hero-corporate-internal {
+    background-color: var(--carbon-dark) !important;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Update accent colors in UI */
+.text-gold { color: var(--acento-cobre) !important; }
+.border-warning { border-color: var(--acento-cobre) !important; }
+.bg-white, .bg-white *, .bg-section-light, .bg-section-light * {
+    color: #111211 !important;
+}
+.text-muted-dark { color: #555 !important; }

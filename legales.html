@@ -4,185 +4,166 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="INAUS Technologies: Firma de Consultoría Estratégica, Auditoría 4.0 Forense y Arquitectura Multicloud.">
+    <meta name="keywords" content="Auditoría, NIA, NIIF, Multicloud, AWS, Azure, PostgreSQL, Ciberseguridad, Bolivia, Chile">
+    <meta name="author" content="Miguel Jorge - INAUS Technologies">
+    <meta property="og:title" content="INAUS Technologies - Fe Pública & Ingeniería">
+    <meta property="og:description" content="La Fe Pública codificada en arquitecturas inmutables.">
+    <meta property="og:image" content="img/logo_inaus.png">
     <title>Aviso Legal & Privacidad | INAUS Technologies</title>
     <link rel="icon" type="image/x-icon" href="img/favicon.ico">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&family=Fira+Code:wght@300;400&family=Open+Sans:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Montserrat:wght@300;400;700;900&family=Fira+Code:wght@300;400;600&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
-    <meta name="theme-color" content="#030303">
-
-    <!-- Google tag (gtag.js) - INAUS Telemetry -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-5CMP6FFY3T"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-5CMP6FFY3T');
-    </script>
+    <meta name="theme-color" content="#111211">
 </head>
 
-<body style="background-color: #030303; color: white;">
+<body style="background-color: var(--carbon-dark); color: var(--luz-clara);">
 
-    <!-- MENÚ UNIFICADO -->
-    <nav class="navbar navbar-expand-lg navbar-dark fixed-top py-2" style="background-color: rgba(3, 3, 3, 0.98); border-bottom: 1px solid rgba(255,255,255,0.05);">
-        <div class="container-fluid px-lg-5">
-            <a class="navbar-brand d-flex align-items-center" href="index.html">
-                <img src="img/logo-inaus.png" alt="INAUS Technologies" height="95" class="me-3" style="filter: drop-shadow(0 2px 5px rgba(0,0,0,0.5)); transform: translateY(-2px);">
-            </a>
-            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#megaNavbar">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="megaNavbar">
-                <ul class="navbar-nav ms-auto align-items-center">
-                    <li class="nav-item dropdown has-megamenu">
-                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Nuestra Firma</a>
-                        <div class="dropdown-menu megamenu shadow-lg" role="menu">
-                            <div class="row g-0">
-                                <div class="col-lg-3 megamenu-sidebar">
-                                    <h5 class="mega-title">Conoce INAUS</h5>
-                                    <a href="nosotros.html" class="mega-link">Directorio Ejecutivo</a>
-                                    <a href="nodos.html" class="mega-link">Nodos Operativos (Bolivia-Chile)</a>
-                                    <a href="legales.html" class="mega-link text-white">Gobernanza & Legal <i class="fa-solid fa-chevron-right ms-2" style="font-size: 0.7rem;"></i></a>
-                                </div>
-                                <div class="col-lg-9 megamenu-content">
-                                    <div class="row">
-                                        <div class="col-md-6">
-                                            <h5 class="mega-title text-gold font-code mb-4">LIDERAZGO</h5>
-                                            <p class="text-white opacity-75 mb-4">"El Auditor que programa el futuro." Conoce la visión arquitectónica de Miguel Jorge.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </li>
-                    <li class="nav-item dropdown has-megamenu">
-                        <a class="nav-link dropdown-toggle text-gold" href="#" data-bs-toggle="dropdown">Servicios</a>
-                        <div class="dropdown-menu megamenu shadow-lg" role="menu">
-                            <div class="row g-0">
-                                <div class="col-lg-3 megamenu-sidebar">
-                                    <h5 class="mega-title text-gold">Áreas de Especialidad</h5>
-                                    <a href="auditoria.html" class="mega-link">Auditoría 4.0 & Forense</a>
-                                    <a href="informatica.html" class="mega-link">Sistemas Multicloud</a>
-                                    <a href="laboratorio.html" class="mega-link">Hardware Sandbox</a>
-                                </div>
-                                <div class="col-lg-9 megamenu-content">
-                                    <div class="row g-4">
-                                        <div class="col-md-6">
-                                            <div class="mega-featured-card d-flex flex-column" style="border-color: var(--gold-data);">
-                                                <i class="fa-solid fa-file-invoice-dollar fa-2x text-gold mb-3"></i>
-                                                <h6 class="text-white">División Activa: Compliance & Tax</h6>
-                                                <p class="small text-white opacity-75 mb-0 mt-2">Validación de estados financieros binacionales.</p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </li>
-                    <li class="nav-item dropdown has-megamenu">
-                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Perspectivas</a>
-                        <div class="dropdown-menu megamenu shadow-lg" role="menu">
-                            <div class="row g-0">
-                                <div class="col-lg-3 megamenu-sidebar">
-                                    <h5 class="mega-title">Publicaciones</h5>
-                                    <a href="perspectivas.html" class="mega-link">El Fin del Muestreo (IA)</a>
-                                </div>
-                                <div class="col-lg-9 megamenu-content">
-                                    <h4 class="text-white mb-3">Impacto de la IA en la Auditoría de la Industria Minera</h4>
-                                    <a href="perspectivas.html" class="btn btn-sm btn-outline-light font-code">LEER INFORME</a>
-                                </div>
-                            </div>
-                        </div>
-                    </li>
-                    <li class="nav-item dropdown has-megamenu">
-                        <a class="nav-link dropdown-toggle text-gold" href="#" data-bs-toggle="dropdown"><i class="fa-solid fa-store me-1"></i> Store</a>
-                        <div class="dropdown-menu megamenu shadow-lg" role="menu">
-                            <div class="row g-0">
-                                <div class="col-lg-3 megamenu-sidebar">
-                                    <h5 class="mega-title text-gold">Tienda Hardware</h5>
-                                    <span class="mega-link text-muted" style="cursor: not-allowed;">Equipos Apple (Próximamente)</span>
-                                    <span class="mega-link text-muted" style="cursor: not-allowed;">Workstations (Próximamente)</span>
-                                </div>
-                                <div class="col-lg-9 megamenu-content">
-                                    <div class="d-flex align-items-center h-100 p-4 border border-secondary rounded" style="background: rgba(245, 158, 11, 0.05);">
-                                        <div>
-                                            <span class="tech-tag bg-dark text-white border-secondary mb-3">FASE DE DESPLIEGUE</span>
-                                            <h4 class="text-white">INAUS Premium Store</h4>
-                                            <p class="text-white opacity-75 mb-0">La plataforma de distribución de hardware de élite y dispositivos móviles está en construcción.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </li>
-                    <li class="nav-item d-flex align-items-center ms-lg-2">
-                        <a class="nav-link font-code text-white" href="academia.html"><i class="fa-solid fa-graduation-cap text-gold me-1"></i> ACADEMY</a>
-                    </li>
-                    <li class="nav-item ms-lg-4 mt-3 mt-lg-0">
-                        <a href="contacto.html" class="btn btn-nav-cta haptic-btn"><span class="status-dot"></span>PORTAL CLIENTES</a>
-                    </li>
-                </ul>
+    <div id="preloader">
+        <div class="loader-content">
+            <img src="img/logo_inaus.png" alt="INAUS" class="loader-logo">
+            <div class="loader-bar-container">
+                <div class="loader-bar"></div>
             </div>
+            <div class="loader-text font-code">CARGANDO_POLÍTICAS_LEGALES...</div>
         </div>
-    </nav>
-    <!-- FIN DEL MENÚ DEFINITIVO -->
+    </div>
 
-    <header class="hero-corporate" style="padding-top: 180px; min-height: 40vh;">
-        <div class="bg-watermark"></div>
-        <div class="container position-relative" data-aos="fade-up">
-            <h6 class="text-gold font-code mb-4">// COMPLIANCE & LEGAL</h6>
-            <h1 class="display-4 corporate-title mb-4">Gobernanza de <strong>Datos</strong></h1>
-            <p class="lead opacity-75">Transparencia, confidencialidad y cumplimiento normativo binacional.</p>
+    <!-- EL MENÚ DEFINITIVO (SINCRONIZADO) -->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-glass-master">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand" href="index.html">
+      <img src="img/logo_inaus.png" alt="INAUS Technologies" style="height: 42px; object-fit: contain;">
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav gap-3 align-items-center">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-white" href="#" data-bs-toggle="dropdown">NUESTRA FIRMA</a>
+          <ul class="dropdown-menu dropdown-menu-dark bg-dark">
+            <li><a class="dropdown-item" href="nosotros.html">Perfil Corporativo</a></li>
+            <li><a class="dropdown-item" href="nodos.html">Nodos Operativos</a></li>
+            <li><a class="dropdown-item" href="legales.html">Aviso Legal</a></li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-white" href="#" data-bs-toggle="dropdown">SERVICIOS</a>
+          <ul class="dropdown-menu dropdown-menu-dark bg-dark">
+            <li><a class="dropdown-item" href="auditoria.html">Auditoría 4.0 Forense</a></li>
+            <li><a class="dropdown-item" href="laboratorio.html">Hardware Sandbox</a></li>
+            <li><a class="dropdown-item" href="informatica.html">Sistemas Multicloud</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a class="nav-link text-white" href="perspectivas.html">PERSPECTIVAS</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="academia.html"><i class="fa-solid fa-graduation-cap text-warning me-1"></i> ACADEMY</a></li>
+        <li class="nav-item"><a class="btn btn-sm text-white fw-bold px-3 py-2 ms-2" style="background-color: #B34B0C; border-radius: 4px;" href="contacto.html">PORTAL CLIENTES</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+    <header class="hero-corporate-home" style="padding: 130px 0 50px; background: linear-gradient(to bottom, #111211, #0a0a0a);">
+        <div class="container position-relative" style="z-index: 2;" data-aos="fade-up">
+            <h6 class="font-code mb-4" style="color: var(--acento-cobre); letter-spacing: 2px;">// COMPLIANCE & LEGAL</h6>
+            <h1 class="display-3 corporate-title mb-4 font-serif">Gobernanza de <strong class="font-serif text-white">Datos</strong></h1>
+            <p class="lead opacity-75 font-code">Transparencia, confidencialidad y cumplimiento normativo binacional.</p>
         </div>
     </header>
 
-    <main class="fluid-section pt-0">
-        <div class="container">
+    <main class=" pt-5 pb-5" style="background-color: var(--carbon-dark);">
+        <div class="container py-5">
             <div class="row g-5">
                 <div class="col-lg-8" data-aos="fade-up">
                     
-                    <div class="mb-5">
-                        <h3 class="text-gold mb-4">1. Identificación y Propiedad</h3>
-                        <p class="opacity-75">El presente portal web es propiedad de <strong>INAUS Technologies</strong>, firma de servicios profesionales de auditoría e ingeniería con operaciones en La Paz, Bolivia y la Región de Antofagasta, Chile.</p>
+                    <div class="text-center text-lg-end mb-4 float-lg-end ms-lg-4">
+                        <img loading="lazy" src="img/tech_peritaje.png" alt="Sello Pericial" class="img-fluid rounded shadow" style="max-width: 200px; border: 2px solid var(--cobre-vibrante);">
+                    </div>
+                    <div class="mb-5 clearfix">
+                        <h3 class="font-serif mb-4 fw-bold" style="color: var(--acento-cobre);">1. Identificación y Propiedad</h3>
+                        <p class="text-white opacity-75" style="font-size: 1.05rem; line-height: 1.8;">El presente portal web es propiedad de <strong>INAUS Technologies</strong>, firma de servicios profesionales de auditoría e ingeniería con operaciones en La Paz, Bolivia y la Región de Antofagasta, Chile.</p>
                     </div>
 
                     <div class="mb-5">
-                        <h3 class="text-gold mb-4">2. Protección de Datos (Bolivia - Chile)</h3>
-                        <p class="opacity-75">En cumplimiento con la <strong>Ley 19.628 (Chile)</strong> sobre Protección de la Vida Privada y los estándares de confidencialidad del <strong>Colegio de Auditores de Bolivia (CAUB)</strong>, informamos:</p>
-                        <ul class="opacity-75">
+                        <h3 class="font-serif mb-4 fw-bold" style="color: var(--acento-cobre);">2. Protección de Datos (Bolivia - Chile)</h3>
+                        <p class="text-white opacity-75" style="font-size: 1.05rem; line-height: 1.8;">En cumplimiento con la <strong>Ley 19.628 (Chile)</strong> sobre Protección de la Vida Privada y los estándares de confidencialidad del <strong>Colegio de Auditores de Bolivia (CAUB)</strong>, informamos:</p>
+                        <ul class="text-white opacity-75" style="font-size: 1.05rem; line-height: 1.8;">
                             <li class="mb-2">La información capturada mediante nuestro formulario de contacto se utiliza exclusivamente para la gestión de servicios solicitados.</li>
                             <li class="mb-2">No cedemos datos a terceros sin consentimiento expreso, salvaguardando el Secreto Profesional de auditoría.</li>
                         </ul>
                     </div>
 
                     <div class="mb-5">
-                        <h3 class="text-gold mb-4">3. Propiedad Intelectual</h3>
-                        <p class="opacity-75">Los logotipos, código fuente de software propio y material técnico expuesto en este sitio son propiedad exclusiva de INAUS Technologies. Su reproducción total o parcial sin autorización será tratada bajo las leyes de propiedad intelectual vigentes.</p>
+                        <h3 class="font-serif mb-4 fw-bold" style="color: var(--acento-cobre);">3. Propiedad Intelectual</h3>
+                        <p class="text-white opacity-75" style="font-size: 1.05rem; line-height: 1.8;">Los logotipos, código fuente de software propio y material técnico expuesto en este sitio son propiedad exclusiva de INAUS Technologies. Su reproducción total o parcial sin autorización será tratada bajo las leyes de propiedad intelectual vigentes.</p>
                     </div>
 
                 </div>
 
                 <div class="col-lg-4" data-aos="fade-left">
-                    <div class="p-4 border border-secondary rounded" style="background: #080808;">
-                        <i class="fa-solid fa-user-shield fa-2x text-gold mb-3"></i>
-                        <h5>Confidencialidad de Auditor</h5>
-                        <p class="small opacity-50">Como profesionales colegiados, nuestra ética está regida por las Normas Internacionales de Auditoría (NIA) y la fe pública otorgada por el Estado.</p>
+                    <div class="p-5 border-0 rounded shadow-sm " style="border-top: 4px solid var(--acento-cobre) !important;">
+                        <i class="fa-solid fa-user-shield fa-3x mb-4" style="color: var(--acento-cobre);"></i>
+                        <h5 class="font-serif text-white fw-bold mb-3">Confidencialidad de Auditor</h5>
+                        <p class="small text-white opacity-75" style="line-height: 1.7;">Como profesionales colegiados, nuestra ética está regida por las Normas Internacionales de Auditoría (NIA) y la fe pública otorgada por el Estado.</p>
                     </div>
                 </div>
             </div>
         </div>
     </main>
 
-    <footer>
-        <div class="container text-center pt-4 pb-4 border-top border-secondary small font-code" style="opacity: 0.4;">
-            &copy; 2026 INAUS Ecosystem | <a href="legales.html" class="text-white text-decoration-none">Aviso Legal</a>
+    <footer class="bg-black text-white" style="border-top: 1px solid rgba(179, 75, 12, 0.15);" >
+        <div class="container">
+            <div class="row pt-5 pb-4 border-top border-secondary">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h5 class="text-white"><span class="status-dot"></span> INAUS TECHNOLOGIES</h5>
+                    <p class="small mb-3 text-white opacity-75">Ecosistema integral de Auditoría Colegiada, Ingeniería de Software y Hardware Avanzado.</p>
+                    <div class="d-flex gap-3 mt-4">
+                        <a href="https://github.com/Miguel-Audit-IT" target="_blank" class="text-white opacity-75 hover-opacity-100"><i class="fa-brands fa-github fa-2x"></i></a>
+                        <a href="https://www.facebook.com/share/14Up2mfVqqa/" target="_blank" class="text-white opacity-75 hover-opacity-100"><i class="fa-brands fa-facebook fa-2x"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h5 class="text-white">Nodos Operativos</h5>
+                    <ul class="list-unstyled small text-white opacity-75">
+                        <li class="mb-2"><i class="fa-solid fa-location-dot me-2" style="color: var(--acento-cobre);"></i> <strong>Sede Central:</strong> La Paz, Bolivia</li>
+                        <li class="mb-2"><i class="fa-solid fa-location-dot me-2" style="color: var(--acento-cobre);"></i> <strong>Sede Industrial:</strong> Calama - Antofagasta, Chile</li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4">
+                    <h5 class="text-white">Terminal de Contacto</h5>
+                    <ul class="list-unstyled small font-code text-white opacity-75">
+                        <li class="mb-2">
+                            <a href="https://wa.me/59167076448" target="_blank" class="d-block text-white text-decoration-none hover-opacity-100">
+                                <i class="fa-brands fa-whatsapp text-success me-2"></i>Bolivia: +591 6707 6448
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="https://wa.me/56926244266" target="_blank" class="d-block text-white text-decoration-none hover-opacity-100">
+                                <i class="fa-brands fa-whatsapp text-success me-2"></i>Chile: +56 9 2624 4266
+                            </a>
+                        </li>
+                        <li class="mt-3"><i class="fa-solid fa-envelope text-muted me-2"></i>miguelaud.inf@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="text-center pt-4 pb-4 border-top border-secondary small font-code text-white" style="opacity: 0.6;">
+                &copy; 2026 INAUS Ecosystem. Todos los derechos reservados. | <a href="legales.html" class="text-white fw-bold">Aviso Legal</a>
+            </div>
         </div>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>AOS.init();</script>
+    <script src="js/main.js"></script>
 </body>
 </html>

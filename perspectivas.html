@@ -4,230 +4,213 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Perspectivas Corporativas | INAUS Technologies</title>
-    <meta name="description" content="Análisis profundo sobre auditoría, IA y tecnología en la industria minera y corporativa binacional.">
+
+    <meta name="description" content="INAUS Technologies: Firma de Consultoría Estratégica, Auditoría 4.0 Forense y Arquitectura Multicloud.">
+    <meta name="keywords" content="Auditoría, NIA, NIIF, Multicloud, AWS, Azure, PostgreSQL, Ciberseguridad, Bolivia, Chile">
+    <meta name="author" content="Miguel Jorge - INAUS Technologies">
+    <meta property="og:title" content="INAUS Technologies - Fe Pública & Ingeniería">
+    <meta property="og:description" content="La Fe Pública codificada en arquitecturas inmutables.">
+    <meta property="og:image" content="img/logo_inaus.png">
+    <title>Perspectivas & Research | INAUS Technologies</title>
+    
+
+    
+    
+    
+    
     
     <link rel="icon" type="image/x-icon" href="img/favicon.ico">
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;900&family=Fira+Code:wght@300;400;600&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Montserrat:wght@300;400;700;900&family=Fira+Code:wght@300;400;600&family=Open+Sans:wght@300;400;600&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    
-    <link rel="stylesheet" href="css/style.css">
 
-    <!-- Google tag (gtag.js) - INAUS Telemetry -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-5CMP6FFY3T"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-5CMP6FFY3T');
-    </script>
+    <link rel="stylesheet" href="css/style.css">
+    <meta name="theme-color" content="#111211">
 </head>
 
-<body style="background-color: #030303; color: white;">
+<body style="background-color: var(--carbon-dark); color: var(--luz-clara);">
+
+    <div id="preloader">
+        <div class="loader-content">
+            <img src="img/logo_inaus.png" alt="INAUS" class="loader-logo">
+            <div class="loader-bar-container">
+                <div class="loader-bar"></div>
+            </div>
+            <div class="loader-text font-code">CARGANDO_MÓDULO_RESEARCH...</div>
+        </div>
+    </div>
 
     <!-- EL MENÚ DEFINITIVO (SINCRONIZADO) -->
-    <nav class="navbar navbar-expand-lg navbar-dark fixed-top py-2" style="background-color: rgba(3, 3, 3, 0.98); border-bottom: 1px solid rgba(255,255,255,0.05);">
-        <div class="container-fluid px-lg-5">
-            <a class="navbar-brand d-flex align-items-center" href="index.html">
-                <img src="img/logo-inaus.png" alt="INAUS Technologies" height="95" class="me-3" style="filter: drop-shadow(0 2px 5px rgba(0,0,0,0.5)); transform: translateY(-2px);">
-            </a>
-            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#megaNavbar">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="megaNavbar">
-                <ul class="navbar-nav ms-auto align-items-center">
-                    <li class="nav-item dropdown has-megamenu">
-                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Nuestra Firma</a>
-                        <div class="dropdown-menu megamenu shadow-lg" role="menu">
-                            <div class="row g-0">
-                                <div class="col-lg-3 megamenu-sidebar">
-                                    <h5 class="mega-title">Conoce INAUS</h5>
-                                    <a href="nosotros.html" class="mega-link">Directorio Ejecutivo</a>
-                                    <a href="nodos.html" class="mega-link">Nodos Operativos (Bolivia-Chile)</a>
-                                    <a href="legales.html" class="mega-link">Gobernanza & Legal</a>
-                                </div>
-                                <div class="col-lg-9 megamenu-content">
-                                    <h5 class="mega-title text-gold font-code mb-4">LIDERAZGO</h5>
-                                    <p class="text-white opacity-75 mb-4">"El Auditor que programa el futuro." Conoce la visión arquitectónica de Miguel Jorge.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </li>
-                    <li class="nav-item dropdown has-megamenu">
-                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Servicios</a>
-                        <div class="dropdown-menu megamenu shadow-lg" role="menu">
-                            <div class="row g-0">
-                                <div class="col-lg-3 megamenu-sidebar">
-                                    <h5 class="mega-title text-gold">Áreas de Especialidad</h5>
-                                    <a href="auditoria.html" class="mega-link">Auditoría 4.0 & Forense</a>
-                                    <a href="informatica.html" class="mega-link">Sistemas Multicloud</a>
-                                    <a href="laboratorio.html" class="mega-link">Hardware Sandbox</a>
-                                </div>
-                                <div class="col-lg-9 megamenu-content">
-                                    <div class="row g-4">
-                                        <div class="col-md-6">
-                                            <div class="mega-featured-card d-flex flex-column" style="border-color: var(--gold-data);">
-                                                <i class="fa-solid fa-file-invoice-dollar fa-2x text-gold mb-3"></i>
-                                                <h6 class="text-white">División Activa: Compliance & Tax</h6>
-                                                <p class="small text-white opacity-75 mb-0 mt-2">Validación de estados financieros binacionales.</p>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div class="mega-featured-card d-flex flex-column">
-                                                <i class="fa-brands fa-python fa-2x text-gold mb-3"></i>
-                                                <h6 class="text-white">Desarrollo SaaS In-house</h6>
-                                                <p class="small text-white opacity-75 mb-0 mt-2">Motores contables propietarios desarrollados en Python y MongoDB.</p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </li>
-                    <li class="nav-item dropdown has-megamenu">
-                        <a class="nav-link dropdown-toggle text-gold" href="#" data-bs-toggle="dropdown">Perspectivas</a>
-                        <div class="dropdown-menu megamenu shadow-lg" role="menu">
-                            <div class="row g-0">
-                                <div class="col-lg-3 megamenu-sidebar">
-                                    <h5 class="mega-title">Publicaciones</h5>
-                                    <a href="perspectivas.html" class="mega-link text-white">El Fin del Muestreo (IA) <i class="fa-solid fa-chevron-right ms-2" style="font-size: 0.7rem;"></i></a>
-                                </div>
-                                <div class="col-lg-9 megamenu-content">
-                                    <h4 class="text-white mb-3">Impacto de la IA en la Auditoría de la Industria Minera</h4>
-                                    <a href="perspectivas.html" class="btn btn-sm btn-outline-light font-code">LEER INFORME</a>
-                                </div>
-                            </div>
-                        </div>
-                    </li>
-                    <li class="nav-item dropdown has-megamenu">
-                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown"><i class="fa-solid fa-store me-1"></i> Store</a>
-                        <div class="dropdown-menu megamenu shadow-lg" role="menu">
-                            <div class="row g-0">
-                                <div class="col-lg-3 megamenu-sidebar">
-                                    <h5 class="mega-title text-gold">Tienda Hardware</h5>
-                                    <span class="mega-link text-muted" style="cursor: not-allowed;">Equipos Apple (Próximamente)</span>
-                                    <span class="mega-link text-muted" style="cursor: not-allowed;">Workstations (Próximamente)</span>
-                                </div>
-                                <div class="col-lg-9 megamenu-content">
-                                    <div class="d-flex align-items-center h-100 p-4 border border-secondary rounded" style="background: rgba(245, 158, 11, 0.05);">
-                                        <div>
-                                            <span class="tech-tag bg-dark text-white border-secondary mb-3">FASE DE DESPLIEGUE</span>
-                                            <h4 class="text-white">INAUS Premium Store</h4>
-                                            <p class="text-white opacity-75 mb-0">La plataforma de distribución de hardware de élite y dispositivos móviles está en construcción.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </li>
-                    <li class="nav-item d-flex align-items-center ms-lg-2">
-                        <a class="nav-link font-code text-white" href="academia.html"><i class="fa-solid fa-graduation-cap text-gold me-1"></i> ACADEMY</a>
-                    </li>
-                    <li class="nav-item ms-lg-4 mt-3 mt-lg-0">
-                        <a href="contacto.html" class="btn btn-nav-cta haptic-btn"><span class="status-dot"></span>PORTAL CLIENTES</a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </nav>
+        <nav class="navbar navbar-expand-lg fixed-top navbar-glass-master">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand" href="index.html">
+      <img src="img/logo_inaus.png" alt="INAUS Technologies" style="height: 42px; object-fit: contain;">
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav gap-3 align-items-center">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-white" href="#" data-bs-toggle="dropdown">NUESTRA FIRMA</a>
+          <ul class="dropdown-menu dropdown-menu-dark bg-dark">
+            <li><a class="dropdown-item" href="nosotros.html">Perfil Corporativo</a></li>
+            <li><a class="dropdown-item" href="nodos.html">Nodos Operativos</a></li>
+            <li><a class="dropdown-item" href="legales.html">Aviso Legal</a></li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-white" href="#" data-bs-toggle="dropdown">SERVICIOS</a>
+          <ul class="dropdown-menu dropdown-menu-dark bg-dark">
+            <li><a class="dropdown-item" href="auditoria.html">Auditoría 4.0 Forense</a></li>
+            <li><a class="dropdown-item" href="laboratorio.html">Hardware Sandbox</a></li>
+            <li><a class="dropdown-item" href="informatica.html">Sistemas Multicloud</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a class="nav-link text-white" href="perspectivas.html">PERSPECTIVAS</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="academia.html"><i class="fa-solid fa-graduation-cap text-warning me-1"></i> ACADEMY</a></li>
+        <li class="nav-item"><a class="btn btn-sm text-white fw-bold px-3 py-2 ms-2" style="background-color: #B34B0C; border-radius: 4px;" href="contacto.html">PORTAL CLIENTES</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
     <!-- FIN DEL MENÚ DEFINITIVO -->
 
-    <!-- CABECERA DEL ARTÍCULO -->
-    <header style="padding-top: 180px; padding-bottom: 60px; background-color: #050505; border-bottom: 1px solid rgba(255,255,255,0.05);">
-        <div class="container">
+    <header class="hero-corporate-internal" style="padding: 130px 0 50px; background: linear-gradient(to bottom, #111211, #0a0a0a);">
+        <div class="container position-relative" style="z-index: 2;">
             <div class="row">
-                <div class="col-lg-8 mx-auto" data-aos="fade-up">
-                    <div class="d-flex align-items-center mb-4 small font-code opacity-75">
-                        <span class="text-gold">AUDITORÍA 4.0 & CLOUD</span>
-                        <span class="mx-3">|</span>
-                        <span>08 MAY 2026</span>
-                        <span class="mx-3">|</span>
-                        <span><i class="fa-regular fa-clock me-1"></i> 5 MIN DE LECTURA</span>
-                    </div>
-                    <h1 class="display-4 corporate-title mb-4" style="line-height: 1.2;">
-                        El Fin del Muestreo: <br>Cómo la Ingeniería de Software está <strong>Reescribiendo la Auditoría Minera</strong>
+                <div class="col-lg-8" data-aos="fade-up">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb font-code text-uppercase"
+                            style="font-size: 0.75rem; letter-spacing: 2px;">
+                            <li class="breadcrumb-item"><a href="index.html"
+                                    class="text-muted text-decoration-none">Home</a></li>
+                            <li class="breadcrumb-item active text-gold" aria-current="page">Perspectivas</li>
+                        </ol>
+                    </nav>
+                    <h1 class="display-3 corporate-title mt-4 mb-4 font-serif">
+                        Perspectivas y <br><strong class="font-serif">Research</strong>
                     </h1>
-                    <p class="lead opacity-75">La transición de las hojas de cálculo a arquitecturas Multicloud y bases de datos relacionales ya no es opcional para mitigar el riesgo fiscal en operaciones binacionales.</p>
+                    <p class="lead opacity-75 font-code">
+                        Pensamiento estratégico e innovación en auditoría corporativa y tecnología financiera.
+                    </p>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- CUERPO DEL ARTÍCULO -->
-    <main style="padding-top: 60px; padding-bottom: 100px;">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-8 mx-auto article-content" data-aos="fade-up" data-aos-delay="100">
-                    
-                    <div class="d-flex align-items-center mb-5 p-4 rounded" style="background: rgba(255,255,255,0.02); border-left: 3px solid var(--gold-data);">
-                        <img src="img/miguel-perfil.jpg" alt="Miguel Jorge" class="rounded-circle me-4 shadow" style="width: 70px; height: 70px; object-fit: cover; filter: grayscale(20%); border: 2px solid var(--gold-data);">
-                        <div>
-                            <h5 class="mb-1 text-white">Miguel Jorge</h5>
-                            <p class="small text-muted mb-2 font-code">Director Ejecutivo | Auditor Financiero (Unifranz) & Ingeniero de Sistemas</p>
-                            <p class="small opacity-75 mb-0" style="line-height: 1.4;">Especialista en integración de normativas NIIF/NIA con arquitecturas backend (Python/Django) y despliegue Multicloud (AWS/Azure) para operaciones de alta criticidad.</p>
+    <main class=" pt-5 pb-5" style="background-color: var(--carbon-dark);">
+        <div class="container py-5">
+            <div class="row mb-5 justify-content-center">
+                <div class="col-lg-10 text-center" data-aos="fade-up">
+                    <img loading="lazy" src="img/academy_boletin.png" alt="Boletín de Investigación INAUS" class="img-fluid rounded shadow-lg" style="max-height: 350px; border: 1px solid var(--cobre-vibrante);">
+                </div>
+            </div>
+            <div class="row g-4">
+                <!-- Card 1 -->
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="0">
+                    <div class="card h-100 shadow-lg" style="background: var(--carbon-light); border-radius: 12px; border: 1px solid var(--cobre-vibrante) !important;">
+                        <div style="border: 1px solid var(--cobre-vibrante) !important; background: var(--carbon-light);" class="card-body p-5 d-flex flex-column">
+                            <span class="d-inline-block px-2 py-1 bg-dark text-white font-code rounded mb-4" style="font-size: 0.7rem; width: fit-content; letter-spacing: 1px;">AUDITORÍA 4.0</span>
+                            <h4 class="card-title text-white mb-4 fw-bold" style="font-family: var(--font-titulos); line-height: 1.4;">El Fin del Muestreo: IA en la Auditoría</h4>
+                            <p class="card-text text-white opacity-75 mb-5" style="font-family: var(--font-textos); font-size: 1rem; line-height: 1.7;">Exploramos cómo los algoritmos de validación relacional permiten coberturas del 100%, eliminando los márgenes de error de los modelos de muestreo estadístico tradicionales en la minería.</p>
+                            <div class="mt-auto">
+                                <a href="#" class="text-decoration-none font-code fw-bold hover-opacity-100 transition-all" style="color: var(--acento-cobre); font-size: 0.85rem; letter-spacing: 1px;">LEER INFORME <i class="fa-solid fa-arrow-right ms-2"></i></a>
+                            </div>
                         </div>
                     </div>
-
-                    <p style="font-size: 1.15rem; line-height: 1.8; opacity: 0.9;" class="mb-4">
-                        Durante décadas, la normativa internacional (NIA 530) ha aceptado el <em>muestreo estadístico</em> como el estándar de facto para validar estados financieros. La lógica era simple: es humanamente imposible revisar 50,000 transacciones de inventario, activos fijos y nóminas en una operación minera en un solo ciclo de auditoría.
-                    </p>
-
-                    <p style="font-size: 1.15rem; line-height: 1.8; opacity: 0.9;" class="mb-5">
-                        Sin embargo, en la era de la Inteligencia Artificial y el Big Data, aceptar el riesgo de detección implícito del muestreo es una negligencia técnica. La programación y el despliegue en la nube han cambiado las reglas del juego de manera irreversible.
-                    </p>
-
-                    <h3 class="corporate-title text-gold mb-4 mt-5">El Cuello de Botella del Excel en la Industria</h3>
-                    <p style="font-size: 1.15rem; line-height: 1.8; opacity: 0.9;" class="mb-4">
-                        Operar en la industria minera exige una disciplina táctica impecable, donde el tiempo es el activo más escaso. A pesar de esto, la mayoría de los departamentos contables continúan operando en un ecosistema frágil: libros mayores descargados en hojas de cálculo pesadas que colapsan al superar el límite de filas. 
-                    </p>
-
-                    <p style="font-size: 1.15rem; line-height: 1.8; opacity: 0.9;" class="mb-4">
-                        Cuando un auditor tradicional interviene, su capacidad de encontrar una anomalía fiscal está limitada por la herramienta, no por su conocimiento normativo (NIA 200, 315, 600).
-                    </p>
-
-                    <!-- CAJA DE CITA O HIGHLIGHT -->
-                    <blockquote class="p-4 my-5 rounded border border-secondary" style="background: #080808; font-style: italic; font-size: 1.25rem;">
-                        "Un algoritmo estructurado en Python, consumiendo datos desde una instancia en la nube (AWS RDS o Azure), no hace muestreos. Audita el 100% de la población de datos transaccionales en 4.5 segundos."
-                    </blockquote>
-
-                    <h3 class="corporate-title text-gold mb-4 mt-5">La Tríada Operativa: Integrando el Código, la Ley y el Hardware</h3>
-                    <p style="font-size: 1.15rem; line-height: 1.8; opacity: 0.9;" class="mb-4">
-                        En INAUS Technologies, hemos desarrollado una metodología que rompe el silo tradicional del contador. Nuestro enfoque de intervención se sostiene en una arquitectura de tres capas:
-                    </p>
-
-                    <ol style="font-size: 1.15rem; line-height: 1.8; opacity: 0.9;" class="mb-5 px-4">
-                        <li class="mb-3"><strong>Arquitectura de Software (DIGITALCONTA & LabOps):</strong> Desarrollamos Productos Mínimos Viables (MVP) utilizando frameworks robustos como Django. Esto nos permite crear sistemas de gestión operativa que vinculan ventas, perfiles de clientes y reportes de auditoría generados en tiempo real.</li>
-                        <li class="mb-3"><strong>Procesamiento en SQL & Cloud:</strong> Volcamos los ERPs del cliente a bases de datos estructuradas, gestionando redes seguras (principios CCNA) y procesando la información normativa a través de máquinas virtuales escalables.</li>
-                        <li class="mb-3"><strong>Respaldo Físico (Microsoldadura):</strong> Comprendemos que el software reside en hardware. En escenarios extremos, nuestra capacidad de intervención técnica a nivel componente garantiza la recuperación de la data cruda, cerrando el ciclo de seguridad integral.</li>
-                    </ol>
-
-                    <h3 class="corporate-title text-gold mb-4 mt-5">El Veredicto Corporativo</h3>
-                    <p style="font-size: 1.15rem; line-height: 1.8; opacity: 0.9;" class="mb-5">
-                        El resultado final no es solo un dictamen limpio; es la tranquilidad gerencial de saber que la infraestructura financiera está sellada a nivel de código. El futuro exige profesionales con una visión metódica que no solo interpreten la ley, sino que construyan las herramientas para hacerla cumplir automatizadamente. La contabilidad ya no es una labor de teneduría de libros; hoy, es un ejercicio de ingeniería de sistemas.
-                    </p>
-
-                    <!-- SECCIÓN DE LLAMADA A LA ACCIÓN DEL ARTÍCULO -->
-                    <div class="p-5 text-center rounded border border-secondary mt-5" style="background: linear-gradient(145deg, #0a0a0a, #000000);">
-                        <i class="fa-solid fa-server fa-2x text-gold mb-3"></i>
-                        <h4 class="mb-3">Transicione hacia la Auditoría 4.0</h4>
-                        <p class="small opacity-75 mb-4 mx-auto" style="max-width: 400px;">Nuestros sistemas in-house están diseñados para automatizar su cumplimiento NIIF y fiscal.</p>
-                        <a href="contacto.html" class="btn btn-outline-light font-code">SOLICITAR EVALUACIÓN TÉCNICA</a>
+                </div>
+                <!-- Card 2 -->
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card h-100 shadow-lg" style="background: var(--carbon-light); border-radius: 12px; border: 1px solid var(--cobre-vibrante) !important;">
+                        <div style="border: 1px solid var(--cobre-vibrante) !important; background: var(--carbon-light);" class="card-body p-5 d-flex flex-column">
+                            <span class="d-inline-block px-2 py-1 bg-dark text-white font-code rounded mb-4" style="font-size: 0.7rem; width: fit-content; letter-spacing: 1px;">COMPLIANCE</span>
+                            <h4 class="card-title text-white mb-4 fw-bold" style="font-family: var(--font-titulos); line-height: 1.4;">NIIF y Smart Contracts</h4>
+                            <p class="card-text text-white opacity-75 mb-5" style="font-family: var(--font-textos); font-size: 1rem; line-height: 1.7;">Análisis técnico sobre la convergencia entre las Normas Internacionales de Información Financiera (NIIF) y la automatización contractual ejecutada sobre infraestructura Blockchain.</p>
+                            <div class="mt-auto">
+                                <a href="#" class="text-decoration-none font-code fw-bold hover-opacity-100 transition-all" style="color: var(--acento-cobre); font-size: 0.85rem; letter-spacing: 1px;">LEER INFORME <i class="fa-solid fa-arrow-right ms-2"></i></a>
+                            </div>
+                        </div>
                     </div>
-
+                </div>
+                <!-- Card 3 -->
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card h-100 shadow-lg" style="background: var(--carbon-light); border-radius: 12px; border: 1px solid var(--cobre-vibrante) !important;">
+                        <div style="border: 1px solid var(--cobre-vibrante) !important; background: var(--carbon-light);" class="card-body p-5 d-flex flex-column">
+                            <span class="d-inline-block px-2 py-1 bg-dark text-white font-code rounded mb-4" style="font-size: 0.7rem; width: fit-content; letter-spacing: 1px;">MULTICLOUD</span>
+                            <h4 class="card-title text-white mb-4 fw-bold" style="font-family: var(--font-titulos); line-height: 1.4;">Inmutabilidad en la Nube Híbrida</h4>
+                            <p class="card-text text-white opacity-75 mb-5" style="font-family: var(--font-textos); font-size: 1rem; line-height: 1.7;">Arquitecturas AWS y Azure orientadas al cumplimiento regulatorio estricto y la preservación forense de registros financieros para evitar alteraciones ilegítimas de la data corporativa.</p>
+                            <div class="mt-auto">
+                                <a href="#" class="text-decoration-none font-code fw-bold hover-opacity-100 transition-all" style="color: var(--acento-cobre); font-size: 0.85rem; letter-spacing: 1px;">LEER INFORME <i class="fa-solid fa-arrow-right ms-2"></i></a>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </main>
 
-    <footer class="text-center py-4 border-top border-secondary small font-code" style="opacity: 0.5;">
-        &copy; 2026 INAUS Ecosystem. Todos los derechos reservados.
+    <footer class="bg-black text-white" style="border-top: 1px solid rgba(179, 75, 12, 0.15);" >
+        <div class="container">
+            <div class="row pt-5 pb-4 border-top border-secondary">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h5 class="text-white"><span class="status-dot"></span> INAUS TECHNOLOGIES</h5>
+                    <p class="small mb-3 text-white opacity-75">Ecosistema integral de Auditoría Colegiada, Ingeniería de Software
+                        y Hardware Avanzado.</p>
+                    <div class="d-flex gap-3 mt-4">
+                        <a href="https://github.com/Miguel-Audit-IT" target="_blank"
+                            class="text-white opacity-75 hover-opacity-100"><i
+                                class="fa-brands fa-github fa-2x"></i></a>
+                        <a href="https://www.facebook.com/share/14Up2mfVqqa/" target="_blank"
+                            class="text-white opacity-75 hover-opacity-100"><i
+                                class="fa-brands fa-facebook fa-2x"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h5 class="text-white">Nodos Operativos</h5>
+                    <ul class="list-unstyled small text-white opacity-75">
+                        <li class="mb-2"><i class="fa-solid fa-location-dot me-2" style="color: var(--acento-cobre);"></i> <strong>Sede
+                                Central:</strong> La Paz, Bolivia</li>
+                        <li class="mb-2"><i class="fa-solid fa-location-dot me-2" style="color: var(--acento-cobre);"></i> <strong>Sede
+                                Industrial:</strong> Calama - Antofagasta, Chile</li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4">
+                    <h5 class="text-white">Terminal de Contacto</h5>
+                    <ul class="list-unstyled small font-code text-white opacity-75">
+                        <li class="mb-2">
+                            <a href="https://wa.me/59167076448" target="_blank"
+                                class="d-block text-white text-decoration-none hover-opacity-100">
+                                <i class="fa-brands fa-whatsapp text-success me-2"></i>Bolivia: +591 6707 6448
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="https://wa.me/56926244266" target="_blank"
+                                class="d-block text-white text-decoration-none hover-opacity-100">
+                                <i class="fa-brands fa-whatsapp text-success me-2"></i>Chile: +56 9 2624 4266
+                            </a>
+                        </li>
+                        <li class="mt-3"><i class="fa-solid fa-envelope text-muted me-2"></i>miguelaud.inf@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="text-center pt-4 pb-4 border-top border-secondary small font-code text-white" style="opacity: 0.6;">
+                &copy; 2026 INAUS Ecosystem. Todos los derechos reservados.
+            </div>
+        </div>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>AOS.init();</script>
+    <script src="js/main.js"></script>
 </body>
-
 </html>
