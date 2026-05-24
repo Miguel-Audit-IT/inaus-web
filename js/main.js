@@ -10,9 +10,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 1. ANIMACIONES (AOS) - CONFIGURACIÓN BIG 4
     if (typeof AOS !== 'undefined') {
-        AOS.init({ 
-            once: true, 
-            offset: 80, 
+        AOS.init({
+            once: true,
+            offset: 80,
             duration: 1200, /* 1.2s: Movimiento lento = Percepción de Alto Valor */
             easing: 'cubic-bezier(0.25, 1, 0.5, 1)', /* Fricción premium */
             delay: 100 /* Micro-pausa de suspenso */
@@ -168,6 +168,6 @@ window.addEventListener('load', () => {
             if (navigator.vibrate) {
                 navigator.vibrate(20);
             }
-        }, 1500); 
+        }, 1500);
     }
 });
