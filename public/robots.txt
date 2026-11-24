@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://miguel-audit-it.github.io/inaus-web/sitemap.xml

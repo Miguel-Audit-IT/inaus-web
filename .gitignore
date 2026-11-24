@@ -1,1 +1,23 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+dist/
+dist-ssr/
+*.local
+
+# Local environments & secrets
+venv/
+.venv/
+.env
+.env.*
+
+# Internal brand vault (confidential)
 Boveda_Interna/
+
+# Logs & OS files
+npm-debug.log*
+.DS_Store
+Thumbs.db
