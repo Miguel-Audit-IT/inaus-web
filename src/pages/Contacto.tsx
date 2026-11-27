@@ -1,14 +1,23 @@
 import React, { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { CheckCircle2, Mail, MapPin, MessageSquare, Send, ShieldCheck, AlertCircle } from 'lucide-react';
+import {
+  AlertCircle,
+  CheckCircle2,
+  Mail,
+  MapPin,
+  MessageSquare,
+  Send,
+  ShieldCheck,
+} from 'lucide-react';
+import { PRIVACY_POLICY_VERSION } from '../context/CookieConsentContext';
 import { assetUrl, buildWhatsAppUrl, SITE_LINKS } from '../utils/assets';
 
 export const Contacto: React.FC = () => {
   const [searchParams] = useSearchParams();
 
+  // Minimización de datos: solo campos estrictamente necesarios (sin RUT, dirección ni teléfono obligatorio)
   const [nombre, setNombre] = useState('');
   const [email, setEmail] = useState('');
-  const [empresa, setEmpresa] = useState('');
   const [jurisdiccion, setJurisdiccion] = useState(
     searchParams.get('jurisdiccion') || 'Operación Binacional (Chile + Bolivia)'
   );
@@ -16,7 +25,10 @@ export const Contacto: React.FC = () => {
     searchParams.get('area') || 'Auditoría Forense, Contabilidad & Compliance Fiscal/Laboral'
   );
   const [mensaje, setMensaje] = useState(searchParams.get('mensaje') || '');
-  const [consent, setConsent] = useState(false);
+
+  // Checkboxes granulares desmarcados por defecto (Privacy by Design - Ley N° 21.719)
+  const [consentService, setConsentService] = useState(false);
+  const [consentMarketing, setConsentMarketing] = useState(false);
   const [gotcha, setGotcha] = useState('');
 
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
@@ -25,9 +37,12 @@ export const Contacto: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (gotcha) return;
-    if (!consent) {
+
+    if (!consentService) {
       setStatus('error');
-      setFeedback('Debe aceptar la Política de Privacidad (Ley N° 21.719) para enviar su solicitud.');
+      setFeedback(
+        'Debe aceptar la Política de Privacidad para gestionar su consulta técnica (Ley N° 21.719).'
+      );
       return;
     }
 
@@ -35,34 +50,43 @@ export const Contacto: React.FC = () => {
     setFeedback('');
 
     try {
-      const formData = new FormData();
-      formData.append('nombre', nombre.trim());
-      formData.append('email', email.trim());
-      formData.append('empresa', empresa.trim());
-      formData.append('jurisdiccion', jurisdiccion);
-      formData.append('servicio', servicio);
-      formData.append('message', mensaje.trim());
-      formData.append('consentimiento_ley_21719', 'ACEPTADO');
+      const payload = {
+        nombre: nombre.trim(),
+        email: email.trim(),
+        jurisdiccion,
+        servicio,
+        message: mensaje.trim(),
+        // Log de auditoría inmutable para cumplimiento Ley N° 21.719
+        consent_timestamp_utc: new Date().toISOString(),
+        privacy_policy_version: PRIVACY_POLICY_VERSION,
+        consent_service_inquiry: true,
+        consent_marketing: consentMarketing,
+      };
 
       const response = await fetch(SITE_LINKS.formspree, {
         method: 'POST',
-        body: formData,
-        headers: { Accept: 'application/json' },
+        body: JSON.stringify(payload),
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
       });
 
       if (response.ok) {
         setStatus('success');
         setFeedback(
-          '[200 OK] Solicitud transmitida exitosamente. Nuestro equipo responderá a su correo corporativo a la brevedad.'
+          '[200 OK] Solicitud transmitida con registro auditable de consentimiento. Responderemos a su correo a la brevedad.'
         );
         setNombre('');
         setEmail('');
-        setEmpresa('');
         setMensaje('');
-        setConsent(false);
+        setConsentService(false);
+        setConsentMarketing(false);
       } else {
         setStatus('error');
-        setFeedback('No fue posible procesar el envío. Verifique los campos o contáctenos vía WhatsApp.');
+        setFeedback(
+          'No fue posible procesar el envío. Verifique los campos o contáctenos vía WhatsApp.'
+        );
       }
     } catch {
       setStatus('error');
@@ -74,13 +98,14 @@ export const Contacto: React.FC = () => {
     <div className="py-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="max-w-3xl">
-          <span className="copper-badge">PORTAL CLIENTES // COMUNICACIÓN CIFRADA</span>
+          <span className="copper-badge">PORTAL CLIENTES // PRIVACY BY DESIGN</span>
           <h1 className="mt-4 font-display text-4xl font-extrabold text-slate-900 dark:text-[#F5F5F7] sm:text-5xl">
             Contacto <span className="copper-accent-text">Institucional</span>
           </h1>
           <p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-400">
-            Coordine una sesión de diagnóstico ejecutivo para auditoría, cumplimiento SII/SIN,
-            arquitectura SaaS Multicloud, ciberseguridad ISO 27001 o Hardware Sandbox.
+            Coordine una evaluación ejecutiva en auditoría, cumplimiento SII/SIN, ingeniería
+            Multicloud, ciberseguridad ISO 27001, Hardware Sandbox o ejerza sus{' '}
+            <strong>Derechos ARSOP+</strong>.
           </p>
         </div>
 
@@ -91,7 +116,8 @@ export const Contacto: React.FC = () => {
               Canal de Solicitud Directa
             </h2>
             <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-              Transmisión segura vía Formspree con resguardo de confidencialidad profesional.
+              Aplicamos minimización de datos (Ley N° 21.719): solo solicitamos la información
+              estrictamente necesaria para atender su requerimiento.
             </p>
 
             <form onSubmit={handleSubmit} className="mt-6 space-y-4">
@@ -113,7 +139,7 @@ export const Contacto: React.FC = () => {
                     htmlFor="nombre"
                     className="mb-1.5 block font-mono text-[11px] font-bold uppercase text-slate-700 dark:text-slate-300"
                   >
-                    Nombre y Apellido *
+                    Nombre *
                   </label>
                   <input
                     id="nombre"
@@ -122,7 +148,7 @@ export const Contacto: React.FC = () => {
                     maxLength={100}
                     value={nombre}
                     onChange={(e) => setNombre(e.target.value)}
-                    placeholder="Ej. Carolina Mendoza"
+                    placeholder="Nombre y Apellido"
                     className="w-full rounded-lg border border-alabaster-border bg-alabaster-bg px-3.5 py-2.5 text-sm text-slate-900 focus:border-copper-deep focus:outline-none dark:border-[rgba(227,195,157,0.18)] dark:bg-obsidian-bg dark:text-white dark:focus:border-copper-light"
                   />
                 </div>
@@ -132,7 +158,7 @@ export const Contacto: React.FC = () => {
                     htmlFor="email"
                     className="mb-1.5 block font-mono text-[11px] font-bold uppercase text-slate-700 dark:text-slate-300"
                   >
-                    Correo Corporativo *
+                    Correo Electrónico *
                   </label>
                   <input
                     id="email"
@@ -150,29 +176,10 @@ export const Contacto: React.FC = () => {
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label
-                    htmlFor="empresa"
-                    className="mb-1.5 block font-mono text-[11px] font-bold uppercase text-slate-700 dark:text-slate-300"
-                  >
-                    Empresa / Razón Social *
-                  </label>
-                  <input
-                    id="empresa"
-                    type="text"
-                    required
-                    maxLength={120}
-                    value={empresa}
-                    onChange={(e) => setEmpresa(e.target.value)}
-                    placeholder="Razón Social u Organización"
-                    className="w-full rounded-lg border border-alabaster-border bg-alabaster-bg px-3.5 py-2.5 text-sm text-slate-900 focus:border-copper-deep focus:outline-none dark:border-[rgba(227,195,157,0.18)] dark:bg-obsidian-bg dark:text-white dark:focus:border-copper-light"
-                  />
-                </div>
-
-                <div>
-                  <label
                     htmlFor="jurisdiccion"
                     className="mb-1.5 block font-mono text-[11px] font-bold uppercase text-slate-700 dark:text-slate-300"
                   >
-                    Nodo / Jurisdicción
+                    Jurisdicción / Nodo
                   </label>
                   <select
                     id="jurisdiccion"
@@ -191,37 +198,40 @@ export const Contacto: React.FC = () => {
                     </option>
                   </select>
                 </div>
-              </div>
 
-              <div>
-                <label
-                  htmlFor="servicio"
-                  className="mb-1.5 block font-mono text-[11px] font-bold uppercase text-slate-700 dark:text-slate-300"
-                >
-                  Pilar / Área de Interés
-                </label>
-                <select
-                  id="servicio"
-                  value={servicio}
-                  onChange={(e) => setServicio(e.target.value)}
-                  className="w-full rounded-lg border border-alabaster-border bg-alabaster-bg px-3.5 py-2.5 text-sm text-slate-900 focus:border-copper-deep focus:outline-none dark:border-[rgba(227,195,157,0.18)] dark:bg-obsidian-bg dark:text-white dark:focus:border-copper-light"
-                >
-                  <option value="Auditoría Forense, Contabilidad & Compliance Fiscal/Laboral">
-                    01 / 02 — Auditoría Forense (NIIF/NIA) &amp; Gestión IFRS/SII/Laboral
-                  </option>
-                  <option value="Backend SaaS, DevOps Multicloud & PostgreSQL Tuning">
-                    03 / 04 — Arquitectura Backend SaaS, Multicloud &amp; PostgreSQL Tuning
-                  </option>
-                  <option value="Ciberseguridad, ITGC, ISO 27001 & Protección de Datos">
-                    05 — Ciberseguridad, ITGC, ISO 27001 &amp; Ley N° 21.719
-                  </option>
-                  <option value="Hardware Sandbox, Microsoldadura & Recuperación Pericial">
-                    06 — Hardware Sandbox, Microsoldadura &amp; Electrónica Forense
-                  </option>
-                  <option value="INAUS Academy (Educación Ejecutiva)">
-                    INAUS Academy — Admisión a Programas Ejecutivos
-                  </option>
-                </select>
+                <div>
+                  <label
+                    htmlFor="servicio"
+                    className="mb-1.5 block font-mono text-[11px] font-bold uppercase text-slate-700 dark:text-slate-300"
+                  >
+                    Motivo / Servicio
+                  </label>
+                  <select
+                    id="servicio"
+                    value={servicio}
+                    onChange={(e) => setServicio(e.target.value)}
+                    className="w-full rounded-lg border border-alabaster-border bg-alabaster-bg px-3.5 py-2.5 text-sm text-slate-900 focus:border-copper-deep focus:outline-none dark:border-[rgba(227,195,157,0.18)] dark:bg-obsidian-bg dark:text-white dark:focus:border-copper-light"
+                  >
+                    <option value="Auditoría Forense, Contabilidad & Compliance Fiscal/Laboral">
+                      01 / 02 — Auditoría Forense &amp; IFRS/SII/Laboral
+                    </option>
+                    <option value="Backend SaaS, DevOps Multicloud & PostgreSQL Tuning">
+                      03 / 04 — Backend SaaS, Multicloud &amp; PostgreSQL
+                    </option>
+                    <option value="Ciberseguridad, ITGC, ISO 27001 & Protección de Datos">
+                      05 — Ciberseguridad, ITGC &amp; ISO 27001
+                    </option>
+                    <option value="Hardware Sandbox, Microsoldadura & Recuperación Pericial">
+                      06 — Hardware Sandbox &amp; Electrónica Forense
+                    </option>
+                    <option value="INAUS Academy (Educación Ejecutiva)">
+                      INAUS Academy — Admisión a Programas
+                    </option>
+                    <option value="Solicitud de Privacidad / Derechos ARSOP+">
+                      Solicitud de Privacidad / Derechos ARSOP+
+                    </option>
+                  </select>
+                </div>
               </div>
 
               <div>
@@ -229,7 +239,7 @@ export const Contacto: React.FC = () => {
                   htmlFor="mensaje"
                   className="mb-1.5 block font-mono text-[11px] font-bold uppercase text-slate-700 dark:text-slate-300"
                 >
-                  Detalle del Requerimiento *
+                  Mensaje *
                 </label>
                 <textarea
                   id="mensaje"
@@ -238,31 +248,55 @@ export const Contacto: React.FC = () => {
                   maxLength={2000}
                   value={mensaje}
                   onChange={(e) => setMensaje(e.target.value)}
-                  placeholder="Describa alcance, plazos o sistemas involucrados..."
+                  placeholder="Describa su consulta técnica o solicitud de derechos ARSOP+..."
                   className="w-full resize-none rounded-lg border border-alabaster-border bg-alabaster-bg px-3.5 py-2.5 text-sm text-slate-900 focus:border-copper-deep focus:outline-none dark:border-[rgba(227,195,157,0.18)] dark:bg-obsidian-bg dark:text-white dark:focus:border-copper-light"
                 />
               </div>
 
-              {/* Ley 21.719 Explicit Consent */}
-              <div className="flex items-start gap-2.5 rounded-xl border border-alabaster-border bg-alabaster-bg p-3.5 dark:border-[rgba(227,195,157,0.14)] dark:bg-obsidian-bg">
-                <input
-                  id="consent"
-                  type="checkbox"
-                  checked={consent}
-                  onChange={(e) => setConsent(e.target.checked)}
-                  className="mt-1 h-4 w-4 accent-copper-deep dark:accent-copper-metallic"
-                />
-                <label htmlFor="consent" className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                  Autorizo expresamente el tratamiento de mis datos personales para gestionar esta
-                  consulta conforme a la{' '}
-                  <Link
-                    to="/legales"
-                    className="font-semibold text-copper-deep underline dark:text-copper-light"
+              {/* Checkboxes Granulares (ambos desmarcados por defecto) */}
+              <div className="space-y-3 rounded-xl border border-alabaster-border bg-alabaster-bg p-4 dark:border-[rgba(227,195,157,0.14)] dark:bg-obsidian-bg">
+                <div className="flex items-start gap-2.5">
+                  <input
+                    id="consent-service"
+                    type="checkbox"
+                    checked={consentService}
+                    onChange={(e) => setConsentService(e.target.checked)}
+                    className="mt-1 h-4 w-4 shrink-0 accent-copper-deep dark:accent-copper-metallic"
+                  />
+                  <label
+                    htmlFor="consent-service"
+                    className="text-xs leading-relaxed text-slate-700 dark:text-slate-300"
                   >
-                    Política de Privacidad y Ley N° 21.719 (Chile)
-                  </Link>
-                  , tomando conocimiento del envío seguro a través de Formspree.
-                </label>
+                    <span className="font-semibold text-copper-deep dark:text-copper-light">
+                      [Obligatorio]
+                    </span>{' '}
+                    He leído y acepto la{' '}
+                    <Link
+                      to="/legales"
+                      className="font-semibold text-copper-deep underline underline-offset-2 dark:text-copper-light"
+                    >
+                      Política de Privacidad
+                    </Link>{' '}
+                    para la gestión de mi consulta técnica.
+                  </label>
+                </div>
+
+                <div className="flex items-start gap-2.5 border-t border-alabaster-border pt-3 dark:border-[rgba(227,195,157,0.1)]">
+                  <input
+                    id="consent-marketing"
+                    type="checkbox"
+                    checked={consentMarketing}
+                    onChange={(e) => setConsentMarketing(e.target.checked)}
+                    className="mt-1 h-4 w-4 shrink-0 accent-copper-deep dark:accent-copper-metallic"
+                  />
+                  <label
+                    htmlFor="consent-marketing"
+                    className="text-xs leading-relaxed text-slate-600 dark:text-slate-400"
+                  >
+                    <span className="font-semibold">[Opcional]</span> Autorizo recibir boletines
+                    técnicos, novedades de INAUS Academy y comunicaciones comerciales.
+                  </label>
+                </div>
               </div>
 
               {feedback && (
@@ -285,8 +319,8 @@ export const Contacto: React.FC = () => {
 
               <button
                 type="submit"
-                disabled={status === 'submitting'}
-                className="btn-copper-primary w-full py-3 text-xs disabled:opacity-60"
+                disabled={status === 'submitting' || !consentService}
+                className="btn-copper-primary w-full py-3 text-xs disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <Send className="h-4 w-4" />
                 {status === 'submitting' ? 'TRANSMITIENDO SOLICITUD...' : 'ENVIAR SOLICITUD AL SISTEMA'}
@@ -328,10 +362,10 @@ export const Contacto: React.FC = () => {
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-copper-deep dark:text-copper-light" />
                   <div>
                     <span className="block font-semibold text-slate-900 dark:text-[#F5F5F7]">
-                      Sede Central (Bolivia)
+                      Hub Industrial (Chile)
                     </span>
                     <span className="text-xs text-slate-600 dark:text-slate-400">
-                      La Paz, Bolivia — Gobernanza Financiera
+                      Calama — Antofagasta, Chile
                     </span>
                   </div>
                 </div>
@@ -339,10 +373,10 @@ export const Contacto: React.FC = () => {
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-copper-deep dark:text-copper-light" />
                   <div>
                     <span className="block font-semibold text-slate-900 dark:text-[#F5F5F7]">
-                      Hub Industrial (Chile)
+                      Sede Central (Bolivia)
                     </span>
                     <span className="text-xs text-slate-600 dark:text-slate-400">
-                      Calama — Antofagasta, Chile
+                      La Paz, Bolivia — Gobernanza Financiera
                     </span>
                   </div>
                 </div>
@@ -377,7 +411,7 @@ export const Contacto: React.FC = () => {
 
               <div className="flex items-center gap-2 pt-2 font-mono text-[11px] text-slate-500">
                 <ShieldCheck className="h-4 w-4 text-copper-deep dark:text-copper-light" />
-                Protegido bajo Secreto Profesional CAUB &amp; Ley N° 21.719
+                Versión Política: {PRIVACY_POLICY_VERSION} · Ley N° 21.719
               </div>
             </div>
           </div>

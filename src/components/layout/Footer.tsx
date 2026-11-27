@@ -1,9 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Github, Linkedin, Mail, MapPin, MessageSquare, ShieldCheck } from 'lucide-react';
+import { Cookie, Github, Linkedin, Mail, MapPin, MessageSquare, ShieldCheck } from 'lucide-react';
+import { useCookieConsent } from '../../context/CookieConsentContext';
 import { assetUrl, buildWhatsAppUrl, SITE_LINKS } from '../../utils/assets';
 
 export const Footer: React.FC = () => {
+  const { openSettings } = useCookieConsent();
   return (
     <footer className="border-t border-alabaster-border bg-white text-slate-600 transition-colors dark:border-[rgba(227,195,157,0.14)] dark:bg-[#050507] dark:text-slate-400">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
@@ -152,7 +154,16 @@ export const Footer: React.FC = () => {
 
         <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-alabaster-border pt-6 font-mono text-[11px] text-slate-500 dark:border-[rgba(227,195,157,0.1)] dark:text-slate-500 sm:flex-row">
           <p>&copy; {new Date().getFullYear()} INAUS Technologies &amp; INAUS Academy. Todos los derechos reservados.</p>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-4">
+            <button
+              type="button"
+              onClick={openSettings}
+              className="inline-flex items-center gap-1.5 font-semibold text-slate-700 hover:text-copper-deep dark:text-slate-300 dark:hover:text-copper-light"
+            >
+              <Cookie className="h-3.5 w-3.5" />
+              Configuración de Cookies
+            </button>
+            <span>•</span>
             <Link to="/legales" className="hover:text-copper-deep dark:hover:text-copper-light">
               Aviso Legal
             </Link>
