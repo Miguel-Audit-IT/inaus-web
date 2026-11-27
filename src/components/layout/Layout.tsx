@@ -12,7 +12,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
   }, [pathname]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-alabaster-bg text-slate-900 transition-colors duration-300 dark:bg-obsidian-bg dark:text-[#F5F5F7]">
+    <div className="flex min-h-screen flex-col bg-[#F8FAFC] text-[#071739] transition-colors duration-300 dark:bg-[#071739] dark:text-[#F8FAFC]">
       <Navbar />
       <main className="flex-1">{children}</main>
       <Footer />

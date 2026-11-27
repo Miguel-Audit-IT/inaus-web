@@ -27,7 +27,7 @@ export const STRATEGIC_PILLARS: StrategicPillar[] = [
     category: 'Auditoria',
     standards: ['NIIF', 'NIA 315/600', 'SIN Bolivia', 'CAUB / CAULP'],
     summary:
-      'Sustituimos el muestreo manual por validación algorítmica del 100% de las transacciones. Dictámenes externos con Fe Pública colegiada, reconstrucción forense y blindaje ante fiscalizaciones del SIN.',
+      'Evite sorpresas en fiscalizaciones y tome decisiones con números en los que realmente puede confiar. Revisamos el 100% de sus transacciones con respaldo colegiado (NIIF / NIA y Fe Pública CAUB/CAULP) frente al SIN.',
     deliverables: [
       'Auditoría Externa de Estados Financieros (NIIF / NIA)',
       'Detección algorítmica de anomalías y fraude transaccional',
@@ -49,7 +49,7 @@ export const STRATEGIC_PILLARS: StrategicPillar[] = [
     category: 'Auditoria',
     standards: ['IFRS', 'SII Chile', 'F29 / Renta', 'Código del Trabajo'],
     summary:
-      'Gobernanza contable, tributaria y laboral integral para operaciones en Chile. Control de cumplimiento ante el SII, remuneraciones, leyes sociales y cierres IFRS auditables de extremo a extremo.',
+      'Olvídese de las multas, atrasos en declaraciones y dolores de cabeza con remuneraciones. Ordenamos su contabilidad, impuestos y gestión laboral en Chile bajo estándares IFRS y cumplimiento oportuno ante el SII.',
     deliverables: [
       'Cumplimiento tributario SII (F29, DJs, Operación Renta)',
       'Gestión laboral, liquidaciones y auditoría de cumplimiento previsional',
@@ -71,7 +71,7 @@ export const STRATEGIC_PILLARS: StrategicPillar[] = [
     category: 'Ingenieria',
     standards: ['Python / Django', 'AWS RDS', 'Microsoft Azure', 'Docker CI/CD'],
     summary:
-      'Diseño e ingeniería de plataformas SaaS financieras y ERPs de alta disponibilidad. Despliegues inmutables en contenedores Docker sobre AWS y Microsoft Azure con pipelines CI/CD auditables.',
+      'Deje atrás las caídas de sistema y el software que frena el crecimiento de su empresa. Construimos plataformas a medida rápidas y confiables con Python/Django, Docker, AWS y Microsoft Azure.',
     deliverables: [
       'APIs y motores SaaS corporativos en Python / Django',
       'Infraestructura híbrida resiliente en AWS (RDS, EC2) y Azure',
@@ -93,7 +93,7 @@ export const STRATEGIC_PILLARS: StrategicPillar[] = [
     category: 'Ingenieria',
     standards: ['PostgreSQL Enterprise', 'EXPLAIN ANALYZE', 'ETL Forense', 'ACID'],
     summary:
-      'Modelado relacional inmutable y optimización profunda de consultas sobre PostgreSQL para volúmenes masivos (>80,000 registros/mes), asegurando tiempos de respuesta en milisegundos.',
+      'Recupere la velocidad de sus reportes gerenciales y evite bloqueos cuando su operación crece. Optimizamos y ordenamos sus bases de datos PostgreSQL para procesar grandes volúmenes de información en segundos.',
     deliverables: [
       'Tuning de índices, particionamiento y planes de ejecución SQL',
       'Pipelines de conciliación masiva de libros diarios y ERP',
@@ -115,7 +115,7 @@ export const STRATEGIC_PILLARS: StrategicPillar[] = [
     category: 'Ciberseguridad',
     standards: ['ISO/IEC 27001', 'ITGC', 'Ley N° 21.719', 'Zero Trust'],
     summary:
-      'Auditoría de Controles Generales de TI (ITGC), implementación de marcos ISO 27001 y adecuación técnica-legal a la Ley N° 21.719 de Protección de Datos Personales en Chile.',
+      'Proteja la información de sus clientes y la reputación de su negocio frente a filtraciones o sanciones. Implementamos controles prácticos alineados a ITGC, ISO/IEC 27001 y la Ley N° 21.719 en Chile.',
     deliverables: [
       'Evaluación de Controles Generales de TI (ITGC) para auditoría financiera',
       'Gap Analysis y hoja de ruta de certificación ISO/IEC 27001',
@@ -137,7 +137,7 @@ export const STRATEGIC_PILLARS: StrategicPillar[] = [
     category: 'Hardware',
     standards: ['BGA Rework', 'NAND Forensics', 'Protocolo ESD', 'Sugon Lab'],
     summary:
-      'Intervención física de misión crítica sobre placas base, controladores industriales y memorias NAND flash para recuperación pericial de datos en escenarios de contingencia minera y corporativa.',
+      'Cuando un equipo crítico falla y pone en riesgo datos irremplazables, actuamos con precisión. Recuperamos información y reparamos electrónica compleja mediante microsoldadura BGA/SMD y análisis NAND en laboratorio.',
     deliverables: [
       'Microsoldadura SMD/BGA de precisión nanométrica bajo microscopio',
       'Extracción y recuperación pericial de datos desde memorias NAND',

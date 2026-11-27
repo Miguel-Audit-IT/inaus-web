@@ -1,74 +1,70 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, MapPin, Plane } from 'lucide-react';
+import { ArrowRight, MapPin, Users } from 'lucide-react';
 import { assetUrl } from '../../utils/assets';
 
 export const BinationalNodes: React.FC = () => {
   return (
-    <section className="py-20">
+    <section className="bg-[#F8FAFC] py-20 transition-colors dark:bg-[#071739]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="obsidian-card overflow-hidden rounded-2xl">
           <div className="grid lg:grid-cols-12">
             <div className="p-6 sm:p-10 lg:col-span-7">
-              <span className="font-mono text-xs font-semibold uppercase tracking-widest text-copper-deep dark:text-copper-light">
-                // CORREDOR BINACIONAL BOLIVIA – CHILE
-              </span>
-              <h2 className="mt-2 font-display text-3xl font-extrabold text-slate-900 dark:text-[#F5F5F7]">
-                Presencia estratégica e intervención táctica in situ
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#A68868] dark:text-[#E3C39D]">
+                Dónde Operamos
+              </p>
+              <h2 className="mt-2 font-serif text-3xl font-medium text-[#071739] dark:text-[#F8FAFC]">
+                Presencia directa en Chile y Bolivia, cerca de su operación
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                Conectamos la gobernanza financiera y Fe Pública desde La Paz con el hub industrial,
-                minero y de ingeniería en Calama y Antofagasta, con capacidad de despliegue en
-                terreno donde la criticidad operativa lo exija.
+              <p className="mt-3 text-sm leading-relaxed text-[#4B6382] dark:text-[#CDD5DB]">
+                Trabajamos cara a cara con equipos en Calama, Antofagasta y La Paz, combinando
+                atención presencial y acompañamiento remoto para que siempre cuente con alguien que
+                entiende la normativa y la realidad de ambos países.
               </p>
 
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                <div className="rounded-xl border border-alabaster-border bg-alabaster-bg p-4 dark:border-[rgba(227,195,157,0.14)] dark:bg-obsidian-bg">
-                  <div className="flex items-center gap-2 font-mono text-xs font-bold text-copper-deep dark:text-copper-light">
-                    <MapPin className="h-4 w-4" />
-                    LA PAZ, BOLIVIA
+                <div className="rounded-xl border border-[#CDD5DB] bg-[#F8FAFC] p-4 dark:border-[rgba(205,213,219,0.14)] dark:bg-[#071739]">
+                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#071739] dark:text-[#E3C39D]">
+                    <MapPin className="h-4 w-4 text-[#A68868] dark:text-[#E3C39D]" />
+                    Calama — Antofagasta, Chile
                   </div>
-                  <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                    Sede de Gobernanza Financiera: Auditoría Colegiada CAUB/CAULP, NIIF/NIA y
-                    defensa fiscal ante el SIN.
+                  <p className="mt-2 text-xs leading-relaxed text-[#4B6382] dark:text-[#CDD5DB]">
+                    Atención cercana a empresas y operación minera: gestión contable/SII/laboral,
+                    ingeniería Cloud y laboratorio de electrónica forense.
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-alabaster-border bg-alabaster-bg p-4 dark:border-[rgba(227,195,157,0.14)] dark:bg-obsidian-bg">
-                  <div className="flex items-center gap-2 font-mono text-xs font-bold text-copper-deep dark:text-copper-light">
-                    <MapPin className="h-4 w-4" />
-                    CALAMA — ANTOFAGASTA, CHILE
+                <div className="rounded-xl border border-[#CDD5DB] bg-[#F8FAFC] p-4 dark:border-[rgba(205,213,219,0.14)] dark:bg-[#071739]">
+                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#071739] dark:text-[#E3C39D]">
+                    <MapPin className="h-4 w-4 text-[#A68868] dark:text-[#E3C39D]" />
+                    La Paz, Bolivia
                   </div>
-                  <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                    Hub Tecnológico &amp; Minero: Gestión IFRS/SII/Laboral, Ingeniería SaaS
-                    Multicloud y Hardware Sandbox Lab.
+                  <p className="mt-2 text-xs leading-relaxed text-[#4B6382] dark:text-[#CDD5DB]">
+                    Respaldo colegiado (CAUB/CAULP), auditoría externa bajo NIIF/NIA y acompañamiento
+                    tributario directo ante el SIN.
                   </p>
                 </div>
               </div>
 
               <div className="mt-7 flex flex-wrap items-center gap-4">
                 <Link to="/nodos" className="btn-copper-primary py-2.5 text-xs">
-                  Ver Detalle de Nodos
+                  Conocer nuestra presencia regional
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
-                <span className="inline-flex items-center gap-2 font-mono text-xs text-slate-500 dark:text-slate-400">
-                  <Plane className="h-4 w-4 text-copper-deep dark:text-copper-light" />
-                  Despliegue en faenas y corporaciones
+                <span className="inline-flex items-center gap-2 text-xs text-[#4B6382] dark:text-[#A4B5C4]">
+                  <Users className="h-4 w-4 text-[#A68868] dark:text-[#E3C39D]" />
+                  Atención presencial y remota en ambos países
                 </span>
               </div>
             </div>
 
-            <div className="relative min-h-[280px] bg-slate-950 lg:col-span-5">
+            <div className="relative min-h-[280px] border-t border-[#CDD5DB] bg-[#F1F5F9] dark:border-[rgba(205,213,219,0.14)] dark:bg-[#071739] lg:col-span-5 lg:border-l lg:border-t-0">
               <img
                 loading="lazy"
                 src={assetUrl('img/tech_nodos.png')}
-                alt="Red Binacional de Nodos Operativos INAUS"
-                className="h-full w-full object-cover opacity-85"
+                alt="Presencia regional de INAUS en Chile y Bolivia"
+                className="h-full w-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#070709]/80 via-transparent to-transparent" />
-              <div className="absolute bottom-4 left-4 right-4 rounded-xl border border-copper-light/25 bg-[#070709]/85 p-3 font-mono text-[11px] text-copper-light backdrop-blur">
-                NODE_SYNC: LA_PAZ &lt;==&gt; CALAMA_ANTOFAGASTA [ONLINE]
-              </div>
             </div>
           </div>
         </div>

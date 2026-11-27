@@ -1,121 +1,123 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { ArrowRight, ShieldCheck, Terminal, CheckCircle2 } from 'lucide-react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { ArrowRight, CheckCircle2, ShieldCheck } from 'lucide-react';
 import { FOUNDER_PROFILE } from '../../data/credentials';
 import { assetUrl } from '../../utils/assets';
 
 export const HeroExecutive: React.FC = () => {
-  return (
-    <section className="tech-grid-bg relative overflow-hidden border-b border-alabaster-border py-16 dark:border-[rgba(227,195,157,0.12)] lg:py-24">
-      {/* Ambient glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-copper-metallic/10 blur-3xl dark:bg-copper-metallic/15"
-      />
+  const sectionRef = useRef<HTMLElement>(null);
+  const prefersReducedMotion = useReducedMotion();
+  const [isDesktop, setIsDesktop] = useState(false);
 
+  useEffect(() => {
+    const media = window.matchMedia('(min-width: 768px)');
+    const update = () => setIsDesktop(media.matches);
+    update();
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, []);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start'],
+  });
+
+  const portraitY = useTransform(scrollYProgress, [0, 1], [0, -28]);
+  const copyY = useTransform(scrollYProgress, [0, 1], [0, -10]);
+  const enableParallax = isDesktop && !prefersReducedMotion;
+
+  return (
+    <section
+      ref={sectionRef}
+      className="border-b border-[#CDD5DB] bg-[#F8FAFC] py-16 transition-colors dark:border-[rgba(205,213,219,0.14)] dark:bg-[#071739] lg:py-24"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="grid items-center gap-12 lg:grid-cols-12">
-          {/* Left Executive Copy */}
+          {/* Narrativa Editorial B2B con leve desfase parallax en desktop */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            style={enableParallax ? { y: copyY } : undefined}
             className="lg:col-span-7"
           >
-            <div className="mb-6 flex flex-wrap items-center gap-2.5">
-              <span className="copper-badge">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                BOLIVIA // LA PAZ • CHILE // CALAMA - ANTOFAGASTA
-              </span>
-              <span className="rounded-full border border-alabaster-border bg-white px-3 py-1 font-mono text-[11px] font-medium text-slate-600 dark:border-[rgba(227,195,157,0.14)] dark:bg-obsidian-surface dark:text-slate-400">
-                v2.0 ENTERPRISE
-              </span>
-            </div>
-
-            <h1 className="font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-slate-900 dark:text-[#F5F5F7] sm:text-5xl lg:text-6xl">
-              La Fe Pública codificada en{' '}
-              <span className="copper-accent-text">arquitecturas inmutables.</span>
-            </h1>
-
-            <p className="mt-6 max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg">
-              Firma binacional de consultoría estratégica liderada por{' '}
-              <strong className="font-semibold text-slate-900 dark:text-white">
-                {FOUNDER_PROFILE.fullName}
-              </strong>{' '}
-              (Contador Auditor Colegiado UNIFRANZ &amp; Ingeniero en Informática INACAP). Fusionamos
-              auditoría financiera 4.0, ingeniería SaaS Multicloud, ciberseguridad ISO 27001 y
-              electrónica forense para la industria minera y corporativa.
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#A68868] dark:text-[#E3C39D]">
+              Consultoría Binacional · Chile &amp; Bolivia
             </p>
 
-            {/* Quick Authority Pills */}
-            <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs text-slate-600 dark:text-slate-400">
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-3.5 w-3.5 text-copper-deep dark:text-copper-light" />
-                NIIF / NIA / IFRS / SII
+            <h1 className="mt-4 font-serif text-4xl font-medium leading-[1.08] tracking-tight text-[#071739] dark:text-[#F8FAFC] sm:text-5xl lg:text-[3.5rem]">
+              Protegemos sus finanzas y su tecnología para que su operación{' '}
+              <span className="italic text-[#A68868] dark:text-[#E3C39D]">
+                nunca se detenga.
               </span>
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-3.5 w-3.5 text-copper-deep dark:text-copper-light" />
-                Python · Django · PostgreSQL · AWS/Azure
+            </h1>
+
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#4B6382] dark:text-[#CDD5DB] sm:text-lg">
+              Acompañamos a empresas en Chile y Bolivia a cumplir con el SII y el SIN sin
+              sobresaltos, blindar sus sistemas críticos y tomar decisiones con información real y
+              auditable.
+            </p>
+
+            <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2.5 text-sm text-[#071739] dark:text-[#CDD5DB]">
+              <span className="inline-flex items-center gap-2">
+                <CheckCircle2 className="h-4 w-4 text-[#A68868] dark:text-[#E3C39D]" />
+                Revisión completa de sus números
               </span>
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-3.5 w-3.5 text-copper-deep dark:text-copper-light" />
-                ITGC · ISO 27001 · Ley N° 21.719
+              <span className="inline-flex items-center gap-2">
+                <CheckCircle2 className="h-4 w-4 text-[#A68868] dark:text-[#E3C39D]" />
+                Tranquilidad ante el SII, SIN y Ley N° 21.719
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <CheckCircle2 className="h-4 w-4 text-[#A68868] dark:text-[#E3C39D]" />
+                Sistemas estables y soporte cercano
               </span>
             </div>
 
-            {/* Dual CTA */}
             <div className="mt-9 flex flex-wrap items-center gap-4">
-              <Link to="/contacto" className="btn-copper-primary">
-                Agendar Consultoría Ejecutiva
+              <Link
+                to="/contacto"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#071739] px-6 py-3.5 font-sans text-sm font-semibold text-white shadow-md transition-all hover:bg-[#0C214D] focus:outline-none focus:ring-2 focus:ring-[#A68868] dark:bg-[#E3C39D] dark:text-[#071739] dark:hover:bg-[#A68868]"
+              >
+                Agendar una conversación
                 <ArrowRight className="h-4 w-4" />
               </Link>
-              <a href="#diagnostico" className="btn-copper-outline">
-                <Terminal className="h-4 w-4 text-copper-deep dark:text-copper-light" />
-                Simulador de Diagnóstico
+              <a href="#diagnostico" className="btn-copper-outline px-5 py-3.5 text-sm">
+                Evaluar mi caso ahora
               </a>
             </div>
           </motion.div>
 
-          {/* Right Executive Portrait Card */}
+          {/* Retrato Corporativo con Parallax Vertical Sutil (0px a -28px en desktop) */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.65, delay: 0.12 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            style={enableParallax ? { y: portraitY } : undefined}
             className="lg:col-span-5"
           >
-            <div className="obsidian-card relative overflow-hidden rounded-2xl p-4 sm:p-5">
-              <div className="relative overflow-hidden rounded-xl bg-slate-100 dark:bg-obsidian-elevated">
+            <div className="obsidian-card overflow-hidden rounded-2xl p-4 sm:p-5">
+              <div className="overflow-hidden rounded-xl bg-[#F1F5F9] dark:bg-[#071739]">
                 <img
                   src={assetUrl('img/miguel_traje_corporativo.png')}
                   alt="Miguel Angel Jorge C. — Socio Director INAUS Technologies"
-                  className="h-[420px] w-full object-cover object-top transition-transform duration-500 hover:scale-[1.02]"
+                  className="h-[400px] w-full object-cover object-top"
                 />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#070709] via-[#070709]/80 to-transparent p-5 text-white">
-                  <div className="flex items-center gap-2 font-mono text-[11px] text-copper-light">
-                    <ShieldCheck className="h-3.5 w-3.5" />
-                    SOCIO DIRECTOR · FE PÚBLICA ACTIVA
-                  </div>
-                  <p className="mt-1 font-display text-lg font-bold">{FOUNDER_PROFILE.fullName}</p>
-                  <p className="text-xs text-slate-300">
-                    Contador Auditor (CAUB/CAULP) · Ing. en Informática
-                  </p>
-                </div>
               </div>
 
-              <div className="mt-4 grid grid-cols-2 gap-3 font-mono text-[11px]">
-                <div className="rounded-lg border border-alabaster-border bg-alabaster-bg px-3 py-2.5 dark:border-[rgba(227,195,157,0.12)] dark:bg-obsidian-bg">
-                  <span className="block text-slate-500 dark:text-slate-400">TRAYECTORIA</span>
-                  <span className="font-semibold text-slate-900 dark:text-[#F5F5F7]">
-                    PwC · HLB · FANUC
-                  </span>
+              <div className="mt-4 flex items-start justify-between gap-4 border-t border-[#CDD5DB] pt-4 dark:border-[rgba(205,213,219,0.14)]">
+                <div>
+                  <p className="font-serif text-lg font-medium text-[#071739] dark:text-[#F8FAFC]">
+                    {FOUNDER_PROFILE.fullName}
+                  </p>
+                  <p className="mt-0.5 text-xs text-[#4B6382] dark:text-[#A4B5C4]">
+                    Socio Director · Auditoría Colegiada &amp; Arquitectura TI
+                  </p>
                 </div>
-                <div className="rounded-lg border border-alabaster-border bg-alabaster-bg px-3 py-2.5 dark:border-[rgba(227,195,157,0.12)] dark:bg-obsidian-bg">
-                  <span className="block text-slate-500 dark:text-slate-400">COBERTURA</span>
-                  <span className="font-semibold text-copper-deep dark:text-copper-light">
-                    100% Transaccional
-                  </span>
-                </div>
+                <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#CDD5DB] bg-[#F8FAFC] px-3 py-1 text-xs font-medium text-[#071739] dark:border-[rgba(205,213,219,0.2)] dark:bg-[#071739] dark:text-[#E3C39D]">
+                  <ShieldCheck className="h-3.5 w-3.5 text-[#A68868] dark:text-[#E3C39D]" />
+                  Fe Pública
+                </span>
               </div>
             </div>
           </motion.div>

@@ -14,40 +14,68 @@
   h4,
   h5,
   h6 {
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-family: 'Newsreader', Georgia, serif;
+    font-weight: 500;
     letter-spacing: -0.02em;
   }
 }
 
 @layer utilities {
   .obsidian-card {
-    @apply bg-alabaster-surface border border-alabaster-border shadow-executive dark:bg-obsidian-surface dark:border-[rgba(227,195,157,0.14)] dark:shadow-none;
+    @apply border border-[#CDD5DB] bg-white shadow-executive transition-colors dark:border-[rgba(205,213,219,0.14)] dark:bg-[#0C214D] dark:shadow-none;
   }
 
   .copper-accent-text {
-    @apply text-copper-deep dark:text-copper-light;
+    @apply text-[#A68868] dark:text-[#E3C39D];
   }
 
   .copper-badge {
-    @apply inline-flex items-center gap-1.5 rounded-full border border-copper-deep/25 bg-copper-deep/10 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-copper-deep dark:border-copper-light/25 dark:bg-copper-metallic/15 dark:text-copper-light;
+    @apply inline-flex items-center gap-2 rounded-full border border-[#CDD5DB] bg-[#F8FAFC] px-3.5 py-1 font-sans text-xs font-medium tracking-wide text-[#4B6382] dark:border-[rgba(205,213,219,0.2)] dark:bg-[#0C214D] dark:text-[#E3C39D];
   }
 
   .btn-copper-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-copper-deep px-5 py-3 font-display text-sm font-semibold text-white transition-all hover:bg-copper-hover focus:outline-none focus:ring-2 focus:ring-copper-metallic/50 dark:bg-copper-metallic dark:text-[#070709] dark:hover:bg-copper-light;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-[#071739] px-5 py-3 font-sans text-sm font-semibold text-white transition-all hover:bg-[#0C214D] focus:outline-none focus:ring-2 focus:ring-[#A68868]/60 dark:bg-[#E3C39D] dark:text-[#071739] dark:hover:bg-[#A68868] dark:hover:text-[#071739];
   }
 
   .btn-copper-outline {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-transparent px-5 py-3 font-display text-sm font-semibold text-slate-900 transition-all hover:border-copper-deep hover:text-copper-deep dark:border-[rgba(227,195,157,0.28)] dark:text-[#F5F5F7] dark:hover:border-copper-light dark:hover:text-copper-light;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-[#071739]/25 bg-transparent px-5 py-3 font-sans text-sm font-semibold text-[#071739] transition-all hover:border-[#071739] hover:bg-[#071739]/5 focus:outline-none focus:ring-2 focus:ring-[#A68868]/50 dark:border-[rgba(205,213,219,0.28)] dark:text-[#F8FAFC] dark:hover:border-[#E3C39D] dark:hover:text-[#E3C39D];
   }
 
   .tech-grid-bg {
-    background-size: 44px 44px;
-    background-image: linear-gradient(to right, rgba(154, 59, 18, 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(154, 59, 18, 0.05) 1px, transparent 1px);
+    @apply bg-[#F8FAFC] dark:bg-[#071739];
   }
 
-  .dark .tech-grid-bg {
-    background-image: linear-gradient(to right, rgba(227, 195, 157, 0.04) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(227, 195, 157, 0.04) 1px, transparent 1px);
+  .spotlight-card {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .spotlight-card::before {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 280ms ease;
+    background: radial-gradient(
+      380px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+      rgba(166, 136, 104, 0.14),
+      transparent 70%
+    );
+  }
+
+  .dark .spotlight-card::before {
+    background: radial-gradient(
+      380px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+      rgba(227, 195, 157, 0.14),
+      transparent 70%
+    );
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
   }
 }

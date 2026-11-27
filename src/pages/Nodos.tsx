@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, MapPin, MessageSquare, Plane } from 'lucide-react';
+import { ArrowRight, CheckCircle2, MapPin, MessageSquare, Users } from 'lucide-react';
 import { assetUrl, buildWhatsAppUrl } from '../utils/assets';
 
 export const Nodos: React.FC = () => {
@@ -8,144 +8,147 @@ export const Nodos: React.FC = () => {
     <div className="py-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="max-w-3xl">
-          <span className="copper-badge">CORREDOR BINACIONAL // BOLIVIA – CHILE</span>
-          <h1 className="mt-4 font-display text-4xl font-extrabold text-slate-900 dark:text-[#F5F5F7] sm:text-5xl">
-            Nodos Operativos <span className="copper-accent-text">La Paz &amp; Calama</span>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#A68868] dark:text-[#E3C39D]">
+            Dónde Operamos
+          </p>
+          <h1 className="mt-3 font-serif text-4xl font-medium text-[#071739] dark:text-[#F8FAFC] sm:text-5xl">
+            Presencia en <span className="italic text-[#A68868] dark:text-[#E3C39D]">Chile y Bolivia</span>
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-400">
-            Enlazamos la matriz financiera y legal colegiada en Bolivia con el hub tecnológico,
-            tributario e industrial minero del norte de Chile.
+          <p className="mt-4 text-base leading-relaxed text-[#4B6382] dark:text-[#CDD5DB]">
+            Acompañamos de forma directa —presencial y remota— a empresas y equipos en Calama,
+            Antofagasta y La Paz, integrando conocimiento normativo local con soporte tecnológico
+            cercano.
           </p>
         </div>
 
         <div className="mt-10 grid gap-6 lg:grid-cols-2">
-          {/* Bolivia Node */}
+          {/* Chile */}
           <div className="obsidian-card flex flex-col justify-between rounded-2xl p-6 sm:p-8">
             <div>
               <div className="flex items-center justify-between">
-                <span className="font-mono text-xs font-bold text-copper-deep dark:text-copper-light">
-                  NODO BO // GOBERNANZA FINANCIERA
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#A68868] dark:text-[#E3C39D]">
+                  Atención en Chile
                 </span>
-                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-emerald-600 dark:text-emerald-400">
+                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-400">
                   <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                  ACTIVO
+                  Presencial y remoto
                 </span>
               </div>
-              <h2 className="mt-3 flex items-center gap-2 font-display text-2xl font-bold text-slate-900 dark:text-[#F5F5F7]">
-                <MapPin className="h-5 w-5 text-copper-deep dark:text-copper-light" />
-                La Paz, Bolivia
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                Epicentro de nuestra práctica de Fe Pública, auditoría colegiada y estructuración
-                fiscal corporativa.
-              </p>
-              <ul className="mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
-                {[
-                  'Auditoría Externa bajo NIIF y NIA con Matrícula CAUB / CAULP vigente.',
-                  'Estrategia y defensa tributaria ante el Servicio de Impuestos Nacionales (SIN).',
-                  'Auditoría Forense y validación algorítmica de estados financieros.',
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-copper-deep dark:text-copper-light" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="mt-7 border-t border-alabaster-border pt-5 dark:border-[rgba(227,195,157,0.12)]">
-              <a
-                href={buildWhatsAppUrl(
-                  'BO',
-                  'Hola INAUS Nodo Bolivia, solicito coordinación para servicios de auditoría o consultoría en La Paz.'
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-copper-outline w-full py-2.5 text-xs"
-              >
-                <MessageSquare className="h-3.5 w-3.5 text-emerald-500" />
-                WhatsApp Nodo Bolivia (+591 6707 6448)
-              </a>
-            </div>
-          </div>
-
-          {/* Chile Node */}
-          <div className="obsidian-card flex flex-col justify-between rounded-2xl p-6 sm:p-8">
-            <div>
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-xs font-bold text-copper-deep dark:text-copper-light">
-                  NODO CL // HUB INDUSTRIAL &amp; TECH
-                </span>
-                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-emerald-600 dark:text-emerald-400">
-                  <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                  ACTIVO
-                </span>
-              </div>
-              <h2 className="mt-3 flex items-center gap-2 font-display text-2xl font-bold text-slate-900 dark:text-[#F5F5F7]">
-                <MapPin className="h-5 w-5 text-copper-deep dark:text-copper-light" />
+              <h2 className="mt-3 flex items-center gap-2 font-serif text-2xl font-medium text-[#071739] dark:text-[#F8FAFC]">
+                <MapPin className="h-5 w-5 text-[#A68868] dark:text-[#E3C39D]" />
                 Calama — Antofagasta, Chile
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                Centro neurálgico para gestión contable-tributaria SII, ingeniería SaaS Multicloud y
-                laboratorio de electrónica forense en la capital minera.
+              <p className="mt-3 text-sm leading-relaxed text-[#4B6382] dark:text-[#CDD5DB]">
+                Acompañamiento cercano para empresas de servicios, industria y proveedores mineros
+                en el norte de Chile.
               </p>
-              <ul className="mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
+              <ul className="mt-5 space-y-2.5 text-sm text-[#071739] dark:text-[#CDD5DB]">
                 {[
-                  'Gestión Contable, Tributaria y Laboral bajo IFRS, SII y Código del Trabajo.',
-                  'Ingeniería Backend SaaS (Python/Django), PostgreSQL Tuning y AWS/Azure.',
-                  'Ciberseguridad ISO 27001 / Ley N° 21.719 y Hardware Sandbox Lab.',
+                  'Gestión contable, tributaria y laboral al día frente al SII y normativa chilena.',
+                  'Desarrollo de plataformas a medida en la nube y optimización de bases de datos.',
+                  'Adecuación a Ley N° 21.719, ISO 27001 y laboratorio de electrónica forense.',
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-copper-deep dark:text-copper-light" />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#A68868] dark:text-[#E3C39D]" />
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="mt-7 border-t border-alabaster-border pt-5 dark:border-[rgba(227,195,157,0.12)]">
+            <div className="mt-7 border-t border-[#CDD5DB] pt-5 dark:border-[rgba(205,213,219,0.14)]">
               <a
                 href={buildWhatsAppUrl(
                   'CL',
-                  'Hola INAUS Nodo Chile, solicito coordinación para servicios en Calama / Antofagasta.'
+                  'Hola INAUS Chile, me gustaría conversar sobre cómo pueden apoyar a nuestra empresa en Calama / Antofagasta.'
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-copper-primary w-full py-2.5 text-xs"
               >
                 <MessageSquare className="h-3.5 w-3.5" />
-                WhatsApp Nodo Chile (+56 9 2624 4266)
+                Conversar por WhatsApp Chile (+56 9 2624 4266)
+              </a>
+            </div>
+          </div>
+
+          {/* Bolivia */}
+          <div className="obsidian-card flex flex-col justify-between rounded-2xl p-6 sm:p-8">
+            <div>
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#A68868] dark:text-[#E3C39D]">
+                  Atención en Bolivia
+                </span>
+                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-400">
+                  <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                  Presencial y remoto
+                </span>
+              </div>
+              <h2 className="mt-3 flex items-center gap-2 font-serif text-2xl font-medium text-[#071739] dark:text-[#F8FAFC]">
+                <MapPin className="h-5 w-5 text-[#A68868] dark:text-[#E3C39D]" />
+                La Paz, Bolivia
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-[#4B6382] dark:text-[#CDD5DB]">
+                Nuestra base de auditoría colegiada y asesoría fiscal con Fe Pública para empresas
+                y grupos con operaciones en Bolivia.
+              </p>
+              <ul className="mt-5 space-y-2.5 text-sm text-[#071739] dark:text-[#CDD5DB]">
+                {[
+                  'Auditoría externa y dictámenes con matrícula profesional CAUB / CAULP vigente.',
+                  'Acompañamiento tributario y defensa ante revisiones del SIN.',
+                  'Revisión profunda de controles internos y estados financieros bajo NIIF / NIA.',
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-2.5">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#A68868] dark:text-[#E3C39D]" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="mt-7 border-t border-[#CDD5DB] pt-5 dark:border-[rgba(205,213,219,0.14)]">
+              <a
+                href={buildWhatsAppUrl(
+                  'BO',
+                  'Hola INAUS Bolivia, me gustaría conversar sobre servicios de auditoría o consultoría en La Paz.'
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-copper-outline w-full py-2.5 text-xs"
+              >
+                <MessageSquare className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                Conversar por WhatsApp Bolivia (+591 6707 6448)
               </a>
             </div>
           </div>
         </div>
 
-        {/* Tactical Deployment */}
+        {/* Cercanía y acompañamiento en terreno */}
         <div className="obsidian-card mt-10 overflow-hidden rounded-2xl">
           <div className="grid items-center lg:grid-cols-12">
             <div className="p-6 sm:p-10 lg:col-span-7">
               <span className="copper-badge">
-                <Plane className="h-3.5 w-3.5" />
-                INTERVENCIÓN TÁCTICA IN SITU
+                <Users className="h-3.5 w-3.5 text-[#A68868] dark:text-[#E3C39D]" />
+                Acompañamiento Presencial y Remoto
               </span>
-              <h2 className="mt-4 font-display text-2xl font-bold text-slate-900 dark:text-[#F5F5F7] sm:text-3xl">
-                Despliegue directo donde la criticidad lo requiera
+              <h2 className="mt-4 font-serif text-2xl font-medium text-[#071739] dark:text-[#F8FAFC] sm:text-3xl">
+                Estamos donde su equipo nos necesita
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                Operamos con flexibilidad logística para desplegar auditorías en terreno, diagnósticos
-                de bases de datos o intervenciones de hardware crítico directamente en faenas
-                mineras y oficinas corporativas en toda la región andina.
+              <p className="mt-3 text-sm leading-relaxed text-[#4B6382] dark:text-[#CDD5DB]">
+                Ya sea mediante reuniones presenciales en sus oficinas o faenas, o en sesiones
+                remotas ágiles con sus áreas financiera y de TI, nos integramos como un aliado
+                cercano para resolver problemas reales sin burocracia.
               </p>
               <Link to="/contacto" className="btn-copper-primary mt-6 py-2.5 text-xs">
-                Solicitar Despliegue In Situ
+                Agendar una conversación
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
-            <div className="lg:col-span-5">
+            <div className="border-t border-[#CDD5DB] bg-[#F1F5F9] dark:border-[rgba(205,213,219,0.14)] dark:bg-[#071739] lg:col-span-5 lg:border-l lg:border-t-0">
               <img
                 loading="lazy"
                 src={assetUrl('img/tech_nodos.png')}
-                alt="Mapa de Red de Nodos Binacionales"
+                alt="Presencia regional de INAUS en Chile y Bolivia"
                 className="h-72 w-full object-cover lg:h-full"
               />
             </div>

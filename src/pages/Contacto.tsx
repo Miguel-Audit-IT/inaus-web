@@ -2,11 +2,11 @@ import React, { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   AlertCircle,
+  ArrowRight,
   CheckCircle2,
   Mail,
   MapPin,
   MessageSquare,
-  Send,
   ShieldCheck,
 } from 'lucide-react';
 import { PRIVACY_POLICY_VERSION } from '../context/CookieConsentContext';
@@ -15,7 +15,7 @@ import { assetUrl, buildWhatsAppUrl, SITE_LINKS } from '../utils/assets';
 export const Contacto: React.FC = () => {
   const [searchParams] = useSearchParams();
 
-  // Minimización de datos: solo campos estrictamente necesarios (sin RUT, dirección ni teléfono obligatorio)
+  // Minimización de datos (Ley N° 21.719): solo campos estrictamente necesarios
   const [nombre, setNombre] = useState('');
   const [email, setEmail] = useState('');
   const [jurisdiccion, setJurisdiccion] = useState(
@@ -75,7 +75,7 @@ export const Contacto: React.FC = () => {
       if (response.ok) {
         setStatus('success');
         setFeedback(
-          '[200 OK] Solicitud transmitida con registro auditable de consentimiento. Responderemos a su correo a la brevedad.'
+          'Solicitud transmitida exitosamente con registro auditable de consentimiento. Responderemos a su correo a la brevedad.'
         );
         setNombre('');
         setEmail('');
@@ -98,11 +98,13 @@ export const Contacto: React.FC = () => {
     <div className="py-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="max-w-3xl">
-          <span className="copper-badge">PORTAL CLIENTES // PRIVACY BY DESIGN</span>
-          <h1 className="mt-4 font-display text-4xl font-extrabold text-slate-900 dark:text-[#F5F5F7] sm:text-5xl">
-            Contacto <span className="copper-accent-text">Institucional</span>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#A68868] dark:text-[#E3C39D]">
+            Portal Clientes · Privacidad desde el Diseño
+          </p>
+          <h1 className="mt-3 font-serif text-4xl font-medium text-[#071739] dark:text-[#F8FAFC] sm:text-5xl">
+            Contacto <span className="italic text-[#A68868] dark:text-[#E3C39D]">Institucional</span>
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-400">
+          <p className="mt-4 text-base leading-relaxed text-[#4B6382] dark:text-[#CDD5DB]">
             Coordine una evaluación ejecutiva en auditoría, cumplimiento SII/SIN, ingeniería
             Multicloud, ciberseguridad ISO 27001, Hardware Sandbox o ejerza sus{' '}
             <strong>Derechos ARSOP+</strong>.
@@ -110,17 +112,17 @@ export const Contacto: React.FC = () => {
         </div>
 
         <div className="mt-10 grid gap-8 lg:grid-cols-12">
-          {/* Form Column */}
+          {/* Columna Formulario */}
           <div className="obsidian-card rounded-2xl p-6 sm:p-8 lg:col-span-7">
-            <h2 className="font-display text-xl font-bold text-slate-900 dark:text-[#F5F5F7]">
-              Canal de Solicitud Directa
+            <h2 className="font-serif text-2xl font-medium text-[#071739] dark:text-[#F8FAFC]">
+              Cuéntenos en qué podemos ayudarle
             </h2>
-            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-              Aplicamos minimización de datos (Ley N° 21.719): solo solicitamos la información
-              estrictamente necesaria para atender su requerimiento.
+            <p className="mt-1 text-xs text-[#4B6382] dark:text-[#A4B5C4]">
+              Respetamos su privacidad desde el primer contacto (Ley N° 21.719): solo le pedimos
+              los datos estrictamente necesarios para responderle.
             </p>
 
-            <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+            <form onSubmit={handleSubmit} className="mt-6 space-y-5">
               {/* Honeypot anti-spam */}
               <input
                 type="text"
@@ -137,7 +139,7 @@ export const Contacto: React.FC = () => {
                 <div>
                   <label
                     htmlFor="nombre"
-                    className="mb-1.5 block font-mono text-[11px] font-bold uppercase text-slate-700 dark:text-slate-300"
+                    className="mb-1.5 block text-xs font-semibold text-[#071739] dark:text-[#CDD5DB]"
                   >
                     Nombre *
                   </label>
@@ -149,14 +151,14 @@ export const Contacto: React.FC = () => {
                     value={nombre}
                     onChange={(e) => setNombre(e.target.value)}
                     placeholder="Nombre y Apellido"
-                    className="w-full rounded-lg border border-alabaster-border bg-alabaster-bg px-3.5 py-2.5 text-sm text-slate-900 focus:border-copper-deep focus:outline-none dark:border-[rgba(227,195,157,0.18)] dark:bg-obsidian-bg dark:text-white dark:focus:border-copper-light"
+                    className="w-full rounded-lg border border-[#CDD5DB] bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-[#071739] placeholder:text-[#4B6382]/60 focus:border-[#071739] focus:outline-none dark:border-[rgba(205,213,219,0.2)] dark:bg-[#071739] dark:text-[#F8FAFC] dark:placeholder:text-[#A4B5C4]/60 dark:focus:border-[#E3C39D]"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="email"
-                    className="mb-1.5 block font-mono text-[11px] font-bold uppercase text-slate-700 dark:text-slate-300"
+                    className="mb-1.5 block text-xs font-semibold text-[#071739] dark:text-[#CDD5DB]"
                   >
                     Correo Electrónico *
                   </label>
@@ -168,7 +170,7 @@ export const Contacto: React.FC = () => {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="nombre@empresa.cl"
-                    className="w-full rounded-lg border border-alabaster-border bg-alabaster-bg px-3.5 py-2.5 text-sm text-slate-900 focus:border-copper-deep focus:outline-none dark:border-[rgba(227,195,157,0.18)] dark:bg-obsidian-bg dark:text-white dark:focus:border-copper-light"
+                    className="w-full rounded-lg border border-[#CDD5DB] bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-[#071739] placeholder:text-[#4B6382]/60 focus:border-[#071739] focus:outline-none dark:border-[rgba(205,213,219,0.2)] dark:bg-[#071739] dark:text-[#F8FAFC] dark:placeholder:text-[#A4B5C4]/60 dark:focus:border-[#E3C39D]"
                   />
                 </div>
               </div>
@@ -177,32 +179,28 @@ export const Contacto: React.FC = () => {
                 <div>
                   <label
                     htmlFor="jurisdiccion"
-                    className="mb-1.5 block font-mono text-[11px] font-bold uppercase text-slate-700 dark:text-slate-300"
+                    className="mb-1.5 block text-xs font-semibold text-[#071739] dark:text-[#CDD5DB]"
                   >
-                    Jurisdicción / Nodo
+                    País de operación
                   </label>
                   <select
                     id="jurisdiccion"
                     value={jurisdiccion}
                     onChange={(e) => setJurisdiccion(e.target.value)}
-                    className="w-full rounded-lg border border-alabaster-border bg-alabaster-bg px-3.5 py-2.5 text-sm text-slate-900 focus:border-copper-deep focus:outline-none dark:border-[rgba(227,195,157,0.18)] dark:bg-obsidian-bg dark:text-white dark:focus:border-copper-light"
+                    className="w-full truncate rounded-lg border border-[#CDD5DB] bg-[#F8FAFC] py-2.5 pl-3.5 pr-10 text-sm text-[#071739] focus:border-[#071739] focus:outline-none dark:border-[rgba(205,213,219,0.2)] dark:bg-[#071739] dark:text-[#F8FAFC] dark:focus:border-[#E3C39D]"
                   >
                     <option value="Operación Binacional (Chile + Bolivia)">
-                      Operación Binacional (Chile + Bolivia)
+                      Binacional (CL + BO)
                     </option>
-                    <option value="Chile (SII / IFRS / Ley 21.719)">
-                      Chile (SII / IFRS / Ley 21.719)
-                    </option>
-                    <option value="Bolivia (SIN / NIIF / CAUB)">
-                      Bolivia (SIN / NIIF / CAUB)
-                    </option>
+                    <option value="Chile (SII / IFRS / Ley 21.719)">Chile (SII / IFRS)</option>
+                    <option value="Bolivia (SIN / NIIF / CAUB)">Bolivia (SIN / NIIF)</option>
                   </select>
                 </div>
 
                 <div>
                   <label
                     htmlFor="servicio"
-                    className="mb-1.5 block font-mono text-[11px] font-bold uppercase text-slate-700 dark:text-slate-300"
+                    className="mb-1.5 block text-xs font-semibold text-[#071739] dark:text-[#CDD5DB]"
                   >
                     Motivo / Servicio
                   </label>
@@ -210,25 +208,25 @@ export const Contacto: React.FC = () => {
                     id="servicio"
                     value={servicio}
                     onChange={(e) => setServicio(e.target.value)}
-                    className="w-full rounded-lg border border-alabaster-border bg-alabaster-bg px-3.5 py-2.5 text-sm text-slate-900 focus:border-copper-deep focus:outline-none dark:border-[rgba(227,195,157,0.18)] dark:bg-obsidian-bg dark:text-white dark:focus:border-copper-light"
+                    className="w-full truncate rounded-lg border border-[#CDD5DB] bg-[#F8FAFC] py-2.5 pl-3.5 pr-10 text-sm text-[#071739] focus:border-[#071739] focus:outline-none dark:border-[rgba(205,213,219,0.2)] dark:bg-[#071739] dark:text-[#F8FAFC] dark:focus:border-[#E3C39D]"
                   >
                     <option value="Auditoría Forense, Contabilidad & Compliance Fiscal/Laboral">
-                      01 / 02 — Auditoría Forense &amp; IFRS/SII/Laboral
+                      Auditoría 4.0 &amp; IFRS / SII
                     </option>
                     <option value="Backend SaaS, DevOps Multicloud & PostgreSQL Tuning">
-                      03 / 04 — Backend SaaS, Multicloud &amp; PostgreSQL
+                      SaaS Multicloud &amp; PostgreSQL
                     </option>
                     <option value="Ciberseguridad, ITGC, ISO 27001 & Protección de Datos">
-                      05 — Ciberseguridad, ITGC &amp; ISO 27001
+                      Ciberseguridad &amp; ISO 27001
                     </option>
                     <option value="Hardware Sandbox, Microsoldadura & Recuperación Pericial">
-                      06 — Hardware Sandbox &amp; Electrónica Forense
+                      Hardware Lab &amp; Forense
                     </option>
                     <option value="INAUS Academy (Educación Ejecutiva)">
-                      INAUS Academy — Admisión a Programas
+                      INAUS Academy (Admisión)
                     </option>
                     <option value="Solicitud de Privacidad / Derechos ARSOP+">
-                      Solicitud de Privacidad / Derechos ARSOP+
+                      Privacidad / Derechos ARSOP+
                     </option>
                   </select>
                 </div>
@@ -237,7 +235,7 @@ export const Contacto: React.FC = () => {
               <div>
                 <label
                   htmlFor="mensaje"
-                  className="mb-1.5 block font-mono text-[11px] font-bold uppercase text-slate-700 dark:text-slate-300"
+                  className="mb-1.5 block text-xs font-semibold text-[#071739] dark:text-[#CDD5DB]"
                 >
                   Mensaje *
                 </label>
@@ -249,31 +247,31 @@ export const Contacto: React.FC = () => {
                   value={mensaje}
                   onChange={(e) => setMensaje(e.target.value)}
                   placeholder="Describa su consulta técnica o solicitud de derechos ARSOP+..."
-                  className="w-full resize-none rounded-lg border border-alabaster-border bg-alabaster-bg px-3.5 py-2.5 text-sm text-slate-900 focus:border-copper-deep focus:outline-none dark:border-[rgba(227,195,157,0.18)] dark:bg-obsidian-bg dark:text-white dark:focus:border-copper-light"
+                  className="w-full resize-none rounded-lg border border-[#CDD5DB] bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-[#071739] placeholder:text-[#4B6382]/60 focus:border-[#071739] focus:outline-none dark:border-[rgba(205,213,219,0.2)] dark:bg-[#071739] dark:text-[#F8FAFC] dark:placeholder:text-[#A4B5C4]/60 dark:focus:border-[#E3C39D]"
                 />
               </div>
 
               {/* Checkboxes Granulares (ambos desmarcados por defecto) */}
-              <div className="space-y-3 rounded-xl border border-alabaster-border bg-alabaster-bg p-4 dark:border-[rgba(227,195,157,0.14)] dark:bg-obsidian-bg">
+              <div className="space-y-3 rounded-xl border border-[#CDD5DB] bg-[#F8FAFC] p-4 dark:border-[rgba(205,213,219,0.16)] dark:bg-[#071739]">
                 <div className="flex items-start gap-2.5">
                   <input
                     id="consent-service"
                     type="checkbox"
                     checked={consentService}
                     onChange={(e) => setConsentService(e.target.checked)}
-                    className="mt-1 h-4 w-4 shrink-0 accent-copper-deep dark:accent-copper-metallic"
+                    className="mt-0.5 h-4 w-4 shrink-0 accent-[#071739] dark:accent-[#E3C39D]"
                   />
                   <label
                     htmlFor="consent-service"
-                    className="text-xs leading-relaxed text-slate-700 dark:text-slate-300"
+                    className="text-xs leading-relaxed text-[#071739] dark:text-[#F8FAFC]"
                   >
-                    <span className="font-semibold text-copper-deep dark:text-copper-light">
+                    <span className="font-semibold text-[#A68868] dark:text-[#E3C39D]">
                       [Obligatorio]
                     </span>{' '}
                     He leído y acepto la{' '}
                     <Link
                       to="/legales"
-                      className="font-semibold text-copper-deep underline underline-offset-2 dark:text-copper-light"
+                      className="font-semibold text-[#071739] underline decoration-[#A68868] underline-offset-2 dark:text-[#E3C39D]"
                     >
                       Política de Privacidad
                     </Link>{' '}
@@ -281,17 +279,17 @@ export const Contacto: React.FC = () => {
                   </label>
                 </div>
 
-                <div className="flex items-start gap-2.5 border-t border-alabaster-border pt-3 dark:border-[rgba(227,195,157,0.1)]">
+                <div className="flex items-start gap-2.5 border-t border-[#CDD5DB] pt-3 dark:border-[rgba(205,213,219,0.12)]">
                   <input
                     id="consent-marketing"
                     type="checkbox"
                     checked={consentMarketing}
                     onChange={(e) => setConsentMarketing(e.target.checked)}
-                    className="mt-1 h-4 w-4 shrink-0 accent-copper-deep dark:accent-copper-metallic"
+                    className="mt-0.5 h-4 w-4 shrink-0 accent-[#071739] dark:accent-[#E3C39D]"
                   />
                   <label
                     htmlFor="consent-marketing"
-                    className="text-xs leading-relaxed text-slate-600 dark:text-slate-400"
+                    className="text-xs leading-relaxed text-[#4B6382] dark:text-[#CDD5DB]"
                   >
                     <span className="font-semibold">[Opcional]</span> Autorizo recibir boletines
                     técnicos, novedades de INAUS Academy y comunicaciones comerciales.
@@ -302,10 +300,10 @@ export const Contacto: React.FC = () => {
               {feedback && (
                 <div
                   role="status"
-                  className={`flex items-start gap-2 rounded-xl border p-3.5 font-mono text-xs ${
+                  className={`flex items-start gap-2 rounded-xl border p-3.5 text-xs ${
                     status === 'success'
-                      ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
-                      : 'border-red-500/40 bg-red-500/10 text-red-700 dark:text-red-400'
+                      ? 'border-emerald-600/40 bg-emerald-600/10 text-emerald-800 dark:text-emerald-300'
+                      : 'border-red-600/40 bg-red-600/10 text-red-800 dark:text-red-300'
                   }`}
                 >
                   {status === 'success' ? (
@@ -317,30 +315,43 @@ export const Contacto: React.FC = () => {
                 </div>
               )}
 
-              <button
-                type="submit"
-                disabled={status === 'submitting' || !consentService}
-                className="btn-copper-primary w-full py-3 text-xs disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                <Send className="h-4 w-4" />
-                {status === 'submitting' ? 'TRANSMITIENDO SOLICITUD...' : 'ENVIAR SOLICITUD AL SISTEMA'}
-              </button>
+              <div>
+                <button
+                  type="submit"
+                  disabled={status === 'submitting' || !consentService}
+                  className={`inline-flex w-full items-center justify-center gap-2 rounded-lg px-5 py-3.5 font-sans text-sm font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-[#A68868] ${
+                    consentService && status !== 'submitting'
+                      ? 'bg-[#071739] text-white shadow-md hover:bg-[#0C214D] dark:bg-[#E3C39D] dark:text-[#071739] dark:hover:bg-[#A68868]'
+                      : 'cursor-not-allowed bg-[#071739]/60 text-white opacity-50 dark:bg-[#E3C39D]/50 dark:text-[#071739]'
+                  }`}
+                >
+                  {status === 'submitting'
+                    ? 'Enviando solicitud...'
+                    : 'Solicitar Evaluación Ejecutiva'}
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+                {!consentService && (
+                  <p className="mt-2 text-center text-xs text-[#4B6382] dark:text-[#A4B5C4]">
+                    Acepte la Política de Privacidad para habilitar el envío
+                  </p>
+                )}
+              </div>
             </form>
           </div>
 
-          {/* Info Column */}
+          {/* Columna Información */}
           <div className="space-y-6 lg:col-span-5">
             <div className="obsidian-card overflow-hidden rounded-2xl p-3">
               <img
                 loading="lazy"
                 src={assetUrl('img/tech_terminal.png')}
-                alt="Terminal de Operaciones INAUS"
+                alt="Operaciones y Consultoría INAUS"
                 className="h-52 w-full rounded-xl object-cover"
               />
             </div>
 
             <div className="obsidian-card space-y-4 rounded-2xl p-6">
-              <div className="flex items-center gap-3 border-b border-alabaster-border pb-4 dark:border-[rgba(227,195,157,0.12)]">
+              <div className="flex items-center gap-3 border-b border-[#CDD5DB] pb-4 dark:border-[rgba(205,213,219,0.14)]">
                 <img
                   loading="lazy"
                   src={assetUrl('img/miguel_perfil.jpg')}
@@ -348,10 +359,10 @@ export const Contacto: React.FC = () => {
                   className="h-12 w-12 rounded-full object-cover"
                 />
                 <div>
-                  <p className="font-display text-sm font-bold text-slate-900 dark:text-[#F5F5F7]">
+                  <p className="font-serif text-base font-medium text-[#071739] dark:text-[#F8FAFC]">
                     Miguel Angel Jorge C.
                   </p>
-                  <p className="font-mono text-[11px] text-copper-deep dark:text-copper-light">
+                  <p className="text-xs font-medium text-[#A68868] dark:text-[#E3C39D]">
                     Socio Director · Atención Directa
                   </p>
                 </div>
@@ -359,30 +370,30 @@ export const Contacto: React.FC = () => {
 
               <div className="space-y-3 text-sm">
                 <div className="flex items-start gap-3">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-copper-deep dark:text-copper-light" />
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#A68868] dark:text-[#E3C39D]" />
                   <div>
-                    <span className="block font-semibold text-slate-900 dark:text-[#F5F5F7]">
+                    <span className="block font-semibold text-[#071739] dark:text-[#F8FAFC]">
                       Hub Industrial (Chile)
                     </span>
-                    <span className="text-xs text-slate-600 dark:text-slate-400">
+                    <span className="text-xs text-[#4B6382] dark:text-[#CDD5DB]">
                       Calama — Antofagasta, Chile
                     </span>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-copper-deep dark:text-copper-light" />
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#A68868] dark:text-[#E3C39D]" />
                   <div>
-                    <span className="block font-semibold text-slate-900 dark:text-[#F5F5F7]">
+                    <span className="block font-semibold text-[#071739] dark:text-[#F8FAFC]">
                       Sede Central (Bolivia)
                     </span>
-                    <span className="text-xs text-slate-600 dark:text-slate-400">
+                    <span className="text-xs text-[#4B6382] dark:text-[#CDD5DB]">
                       La Paz, Bolivia — Gobernanza Financiera
                     </span>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-copper-deep dark:text-copper-light" />
-                  <span className="font-mono text-xs text-slate-700 dark:text-slate-300">
+                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#A68868] dark:text-[#E3C39D]" />
+                  <span className="text-xs font-medium text-[#071739] dark:text-[#CDD5DB]">
                     {SITE_LINKS.email}
                   </span>
                 </div>
@@ -390,28 +401,35 @@ export const Contacto: React.FC = () => {
 
               <div className="grid gap-2.5 pt-2">
                 <a
-                  href={buildWhatsAppUrl('CL', 'Hola INAUS Chile, solicito agendar una consultoría ejecutiva.')}
+                  href={buildWhatsAppUrl(
+                    'CL',
+                    'Hola INAUS Chile, solicito agendar una consultoría ejecutiva.'
+                  )}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-copper-outline w-full py-2.5 text-xs"
                 >
-                  <MessageSquare className="h-3.5 w-3.5 text-emerald-500" />
+                  <MessageSquare className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
                   WhatsApp Chile (+56 9 2624 4266)
                 </a>
                 <a
-                  href={buildWhatsAppUrl('BO', 'Hola INAUS Bolivia, solicito agendar una consultoría ejecutiva.')}
+                  href={buildWhatsAppUrl(
+                    'BO',
+                    'Hola INAUS Bolivia, solicito agendar una consultoría ejecutiva.'
+                  )}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-copper-outline w-full py-2.5 text-xs"
                 >
-                  <MessageSquare className="h-3.5 w-3.5 text-emerald-500" />
+                  <MessageSquare className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
                   WhatsApp Bolivia (+591 6707 6448)
                 </a>
               </div>
 
-              <div className="flex items-center gap-2 pt-2 font-mono text-[11px] text-slate-500">
-                <ShieldCheck className="h-4 w-4 text-copper-deep dark:text-copper-light" />
-                Versión Política: {PRIVACY_POLICY_VERSION} · Ley N° 21.719
+              <div className="flex items-center gap-2 pt-2 text-xs text-[#4B6382] dark:text-[#A4B5C4]">
+                <ShieldCheck className="h-4 w-4 shrink-0 text-[#A68868] dark:text-[#E3C39D]" />
+                Política{' '}
+                <span className="font-mono text-xs">{PRIVACY_POLICY_VERSION}</span> · Ley N° 21.719
               </div>
             </div>
           </div>

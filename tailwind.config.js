@@ -5,31 +5,52 @@ export default {
   theme: {
     extend: {
       colors: {
+        navy: {
+          bg: '#071739',
+          surface: '#0C214D',
+          elevated: '#112B63',
+          deep: '#051029',
+        },
+        paper: {
+          bg: '#F8FAFC',
+          surface: '#FFFFFF',
+          border: '#CDD5DB',
+        },
+        sand: {
+          light: '#E3C39D',
+          bronze: '#A68868',
+        },
+        editorial: {
+          secondary: '#4B6382',
+          muted: '#A4B5C4',
+        },
+        // Alias semánticos sincronizados a la paleta Editorial Navy & Sand Copper
         obsidian: {
-          bg: '#070709',
-          surface: '#0E0E12',
-          elevated: '#14141A',
+          bg: '#071739',
+          surface: '#0C214D',
+          elevated: '#112B63',
         },
         alabaster: {
-          bg: '#F8F9FA',
+          bg: '#F8FAFC',
           surface: '#FFFFFF',
-          border: '#E2E8F0',
+          border: '#CDD5DB',
         },
         copper: {
-          metallic: '#C86D3B',
+          metallic: '#E3C39D',
           light: '#E3C39D',
-          deep: '#9A3B12',
-          hover: '#B55B2A',
+          deep: '#071739',
+          hover: '#A68868',
         },
       },
       fontFamily: {
-        display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        serif: ['Newsreader', 'Georgia', 'serif'],
+        display: ['Newsreader', 'Georgia', 'serif'],
         sans: ['Inter', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'monospace'],
       },
       boxShadow: {
-        copper: '0 0 30px rgba(200, 109, 59, 0.16)',
-        executive: '0 10px 30px -10px rgba(15, 23, 42, 0.08)',
+        copper: '0 10px 30px -12px rgba(7, 23, 57, 0.25)',
+        executive: '0 8px 28px -12px rgba(7, 23, 57, 0.08)',
       },
     },
   },
