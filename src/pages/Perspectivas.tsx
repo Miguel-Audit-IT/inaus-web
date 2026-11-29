@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { BookOpen, CheckCircle2, X } from 'lucide-react';
+import { SeoHead } from '../components/common/SeoHead';
 import { PERSPECTIVE_ARTICLES, PerspectiveArticle } from '../data/perspectives';
 import { FOUNDER_PROFILE } from '../data/credentials';
 import { assetUrl } from '../utils/assets';
@@ -9,6 +10,12 @@ export const Perspectivas: React.FC = () => {
 
   return (
     <div className="py-14">
+      <SeoHead
+        title="Perspectivas y Artículos Técnicos"
+        description="Informes y análisis técnicos sobre auditoría algorítmica, Ley N° 21.719, controles ITGC, ISO 27001 y arquitecturas cloud en Chile y Bolivia."
+        path="/perspectivas"
+        ogImage="img/academy_boletin2.png"
+      />
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-3xl">

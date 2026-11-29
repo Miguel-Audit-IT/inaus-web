@@ -26,9 +26,9 @@ export const Footer: React.FC = () => {
               </span>
             </Link>
             <p className="text-sm leading-relaxed">
-              Acompañamos de cerca a empresas en Chile y Bolivia uniendo la tranquilidad de una
-              auditoría colegiada con tecnología confiable, segura y pensada para el día a día de su
-              operación.
+              Empresa tecnológica con base en Calama y Antofagasta. Desarrollamos software,
+              digitalizamos procesos e implementamos servicios TI integrando auditoría y controles
+              desde el diseño.
             </p>
             <div className="mt-5 flex items-center gap-3">
               <a
@@ -82,6 +82,11 @@ export const Footer: React.FC = () => {
                 </Link>
               </li>
               <li>
+                <Link to="/proyectos" className="hover:text-[#071739] dark:hover:text-[#E3C39D]">
+                  Proyectos y Demos
+                </Link>
+              </li>
+              <li>
                 <Link to="/perspectivas" className="hover:text-[#071739] dark:hover:text-[#E3C39D]">
                   Perspectivas &amp; Research
                 </Link>
@@ -99,18 +104,18 @@ export const Footer: React.FC = () => {
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#A68868] dark:text-[#E3C39D]" />
                 <div>
                   <span className="block font-semibold text-[#071739] dark:text-[#F8FAFC]">
-                    Atención en Bolivia
+                    Base Operativa y Comercial (Chile)
                   </span>
-                  <span>La Paz — Auditoría y Fe Pública (CAUB / CAULP)</span>
+                  <span>Calama y Antofagasta — Empresas y Contratistas</span>
                 </div>
               </li>
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#A68868] dark:text-[#E3C39D]" />
                 <div>
                   <span className="block font-semibold text-[#071739] dark:text-[#F8FAFC]">
-                    Atención en Chile
+                    Cobertura Regional (Bolivia)
                   </span>
-                  <span>Calama y Antofagasta — Empresas y Minería</span>
+                  <span>La Paz — Respaldo en Auditoría y Contabilidad (CAUB / CAULP)</span>
                 </div>
               </li>
             </ul>
@@ -185,7 +190,7 @@ export const Footer: React.FC = () => {
             </Link>
             <span>•</span>
             <Link to="/contacto" className="hover:text-[#071739] dark:hover:text-[#E3C39D]">
-              Portal Clientes
+              Contacto
             </Link>
           </div>
         </div>

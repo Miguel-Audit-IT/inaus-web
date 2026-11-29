@@ -11,37 +11,37 @@ export const BinationalNodes: React.FC = () => {
           <div className="grid lg:grid-cols-12">
             <div className="p-6 sm:p-10 lg:col-span-7">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#A68868] dark:text-[#E3C39D]">
-                Dónde Operamos
+                Presencia y Cobertura
               </p>
               <h2 className="mt-2 font-serif text-3xl font-medium text-[#071739] dark:text-[#F8FAFC]">
-                Presencia directa en Chile y Bolivia, cerca de su operación
+                Base comercial en Calama y Antofagasta, con cobertura regional
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-[#4B6382] dark:text-[#CDD5DB]">
-                Trabajamos cara a cara con equipos en Calama, Antofagasta y La Paz, combinando
-                atención presencial y acompañamiento remoto para que siempre cuente con alguien que
-                entiende la normativa y la realidad de ambos países.
+                Operamos de forma directa desde Calama y Antofagasta atendiendo a empresas y
+                contratistas con soporte presencial y remoto, y mantenemos cobertura y experiencia
+                regional disponible en La Paz, Bolivia para encargos de auditoría y contabilidad.
               </p>
 
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
                 <div className="rounded-xl border border-[#CDD5DB] bg-[#F8FAFC] p-4 dark:border-[rgba(205,213,219,0.14)] dark:bg-[#071739]">
                   <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#071739] dark:text-[#E3C39D]">
                     <MapPin className="h-4 w-4 text-[#A68868] dark:text-[#E3C39D]" />
-                    Calama — Antofagasta, Chile
+                    Base Principal · Calama / Antofagasta
                   </div>
                   <p className="mt-2 text-xs leading-relaxed text-[#4B6382] dark:text-[#CDD5DB]">
-                    Atención cercana a empresas y operación minera: gestión contable/SII/laboral,
-                    ingeniería Cloud y laboratorio de electrónica forense.
+                    Desarrollo de software, digitalización de procesos, infraestructura TI,
+                    tecnología para contratistas y laboratorio de electrónica.
                   </p>
                 </div>
 
                 <div className="rounded-xl border border-[#CDD5DB] bg-[#F8FAFC] p-4 dark:border-[rgba(205,213,219,0.14)] dark:bg-[#071739]">
                   <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#071739] dark:text-[#E3C39D]">
                     <MapPin className="h-4 w-4 text-[#A68868] dark:text-[#E3C39D]" />
-                    La Paz, Bolivia
+                    Cobertura Regional · La Paz, Bolivia
                   </div>
                   <p className="mt-2 text-xs leading-relaxed text-[#4B6382] dark:text-[#CDD5DB]">
-                    Respaldo colegiado (CAUB/CAULP), auditoría externa bajo NIIF/NIA y acompañamiento
-                    tributario directo ante el SIN.
+                    Experiencia y respaldo colegiado disponible (CAUB/CAULP) en auditoría financiera,
+                    NIIF/NIA y cumplimiento ante el SIN.
                   </p>
                 </div>
               </div>

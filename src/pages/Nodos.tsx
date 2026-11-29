@@ -1,11 +1,18 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, MapPin, MessageSquare, Users } from 'lucide-react';
+import { SeoHead } from '../components/common/SeoHead';
 import { assetUrl, buildWhatsAppUrl } from '../utils/assets';
 
 export const Nodos: React.FC = () => {
   return (
     <div className="py-14">
+      <SeoHead
+        title="Presencia en Calama, Antofagasta y Cobertura Regional"
+        description="Base operativa y comercial en Calama y Antofagasta con soporte presencial y remoto, más cobertura regional en La Paz, Bolivia para auditoría y control TI."
+        path="/nodos"
+        ogImage="img/tech_nodos.png"
+      />
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="max-w-3xl">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#A68868] dark:text-[#E3C39D]">

@@ -62,8 +62,9 @@ export const MetricsImpact: React.FC = () => {
             </h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-[#4B6382] dark:text-[#CDD5DB]">
-            Más que teoría, traemos a su empresa la experiencia directa obtenida en faenas mineras,
-            auditoría internacional y grandes equipos tributarios.
+            Indicadores correspondientes a experiencia profesional verificable en operación
+            industrial, auditoría interna y validación masiva de datos — no promesas comerciales
+            genéricas.
           </p>
         </div>
 

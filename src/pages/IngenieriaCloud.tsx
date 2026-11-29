@@ -1,11 +1,18 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Cloud, Database, Server, CheckCircle2 } from 'lucide-react';
+import { SeoHead } from '../components/common/SeoHead';
 import { assetUrl, buildWhatsAppUrl, SITE_LINKS } from '../utils/assets';
 
 export const IngenieriaCloud: React.FC = () => {
   return (
     <div className="py-14">
+      <SeoHead
+        title="Desarrollo de Software, Cloud y Datos"
+        description="Ingeniería de software empresarial, automatización, AWS, Microsoft Azure y optimización PostgreSQL para empresas y contratistas en Calama y Antofagasta."
+        path="/ingenieria-cloud"
+        ogImage="img/tech_multicloud.png"
+      />
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="max-w-3xl">
           <span className="copper-badge">PILARES 03 · 04 // SAAS, MULTICLOUD &amp; POSTGRESQL</span>

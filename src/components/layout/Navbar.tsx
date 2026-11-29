@@ -6,19 +6,24 @@ import { assetUrl } from '../../utils/assets';
 
 const SOLUTIONS_LINKS = [
   {
-    label: 'Auditoría 4.0 & Compliance',
-    description: 'NIIF/NIA, IFRS/SII, ITGC e ISO 27001',
-    to: '/auditoria',
-  },
-  {
     label: 'Ingeniería & Cloud',
-    description: 'Backend SaaS, AWS/Azure y PostgreSQL',
+    description: 'Software, digitalización, infraestructura TI y operaciones',
     to: '/ingenieria-cloud',
   },
   {
+    label: 'Auditoría 4.0',
+    description: 'Controles TI (ITGC), ISO 27001, Ley N° 21.719 y NIIF/IFRS',
+    to: '/auditoria',
+  },
+  {
     label: 'Hardware Lab',
-    description: 'Microsoldadura y electrónica forense B2B',
+    description: 'Diagnóstico y reparación selectiva de electrónica',
     to: '/laboratorio',
+  },
+  {
+    label: 'Perspectivas',
+    description: 'Informes técnicos y análisis normativo',
+    to: '/perspectivas',
   },
 ];
 
@@ -30,7 +35,10 @@ export const Navbar: React.FC = () => {
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   const isSolutionsActive =
-    pathname === '/auditoria' || pathname === '/ingenieria-cloud' || pathname === '/laboratorio';
+    pathname === '/auditoria' ||
+    pathname === '/ingenieria-cloud' ||
+    pathname === '/laboratorio' ||
+    pathname === '/perspectivas';
 
   useEffect(() => {
     setSolutionsOpen(false);
@@ -71,7 +79,7 @@ export const Navbar: React.FC = () => {
               INAUS <span className="text-[#A68868] dark:text-[#E3C39D]">Technologies</span>
             </span>
             <span className="mt-1 block font-sans text-xs text-[#4B6382] dark:text-[#A4B5C4]">
-              Fe Pública &amp; Ingeniería
+              Tecnología &amp; Control TI
             </span>
           </div>
         </Link>
@@ -127,11 +135,11 @@ export const Navbar: React.FC = () => {
             )}
           </div>
 
+          <NavLink to="/proyectos" className={navLinkClass}>
+            Proyectos
+          </NavLink>
           <NavLink to="/academia" className={navLinkClass}>
             Academy
-          </NavLink>
-          <NavLink to="/perspectivas" className={navLinkClass}>
-            Perspectivas
           </NavLink>
           <NavLink to="/nodos" className={navLinkClass}>
             Presencia
@@ -155,7 +163,7 @@ export const Navbar: React.FC = () => {
             to="/contacto"
             className="btn-copper-outline hidden whitespace-nowrap px-4 py-2 text-xs sm:inline-flex"
           >
-            Portal Clientes
+            Contacto
           </Link>
 
           <button
@@ -197,16 +205,16 @@ export const Navbar: React.FC = () => {
             </div>
 
             <NavLink
+              to="/proyectos"
+              className="rounded-lg px-3 py-2.5 text-sm font-medium text-[#071739] hover:bg-[#F8FAFC] dark:text-[#F8FAFC] dark:hover:bg-[#112B63]"
+            >
+              Proyectos
+            </NavLink>
+            <NavLink
               to="/academia"
               className="rounded-lg px-3 py-2.5 text-sm font-medium text-[#071739] hover:bg-[#F8FAFC] dark:text-[#F8FAFC] dark:hover:bg-[#112B63]"
             >
               Academy
-            </NavLink>
-            <NavLink
-              to="/perspectivas"
-              className="rounded-lg px-3 py-2.5 text-sm font-medium text-[#071739] hover:bg-[#F8FAFC] dark:text-[#F8FAFC] dark:hover:bg-[#112B63]"
-            >
-              Perspectivas
             </NavLink>
             <NavLink
               to="/nodos"
@@ -217,7 +225,7 @@ export const Navbar: React.FC = () => {
 
             <div className="mt-3 flex flex-col gap-2 border-t border-[#CDD5DB] pt-3 dark:border-[rgba(205,213,219,0.12)]">
               <Link to="/contacto" className="btn-copper-outline w-full py-2.5 text-center text-xs">
-                Portal Clientes
+                Contacto
               </Link>
               <Link
                 to="/legales"

@@ -12,6 +12,7 @@ import {
   UserCheck,
 } from 'lucide-react';
 import { PRIVACY_POLICY_VERSION, useCookieConsent } from '../context/CookieConsentContext';
+import { SeoHead } from '../components/common/SeoHead';
 import { assetUrl, SITE_LINKS } from '../utils/assets';
 
 export const Legales: React.FC = () => {
@@ -19,6 +20,11 @@ export const Legales: React.FC = () => {
 
   return (
     <div className="py-14">
+      <SeoHead
+        title="Política de Privacidad y Cumplimiento Ley N° 21.719"
+        description="Política de privacidad transparente conforme al Art. 14 ter de la Ley N° 21.719 (Chile), gestión de cookies, transferencias internacionales y derechos ARSOP+."
+        path="/legales"
+      />
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <div className="max-w-3xl">
           <span className="copper-badge">

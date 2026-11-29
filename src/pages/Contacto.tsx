@@ -10,6 +10,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { PRIVACY_POLICY_VERSION } from '../context/CookieConsentContext';
+import { SeoHead } from '../components/common/SeoHead';
 import { assetUrl, buildWhatsAppUrl, SITE_LINKS } from '../utils/assets';
 
 export const Contacto: React.FC = () => {
@@ -96,10 +97,15 @@ export const Contacto: React.FC = () => {
 
   return (
     <div className="py-14">
+      <SeoHead
+        title="Conversemos sobre tu Proceso — Contacto Directo"
+        description="Contacta a INAUS Technologies en Calama y Antofagasta o Bolivia para evaluar tu proyecto de software, digitalización, servicios TI o derechos ARSOP+."
+        path="/contacto"
+      />
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="max-w-3xl">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#A68868] dark:text-[#E3C39D]">
-            Portal Clientes · Privacidad desde el Diseño
+            Contacto · Privacidad desde el Diseño
           </p>
           <h1 className="mt-3 font-serif text-4xl font-medium text-[#071739] dark:text-[#F8FAFC] sm:text-5xl">
             Contacto <span className="italic text-[#A68868] dark:text-[#E3C39D]">Institucional</span>
@@ -373,7 +379,7 @@ export const Contacto: React.FC = () => {
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#A68868] dark:text-[#E3C39D]" />
                   <div>
                     <span className="block font-semibold text-[#071739] dark:text-[#F8FAFC]">
-                      Hub Industrial (Chile)
+                      Base Operativa y Comercial (Chile)
                     </span>
                     <span className="text-xs text-[#4B6382] dark:text-[#CDD5DB]">
                       Calama — Antofagasta, Chile
@@ -384,10 +390,10 @@ export const Contacto: React.FC = () => {
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#A68868] dark:text-[#E3C39D]" />
                   <div>
                     <span className="block font-semibold text-[#071739] dark:text-[#F8FAFC]">
-                      Sede Central (Bolivia)
+                      Cobertura Regional (Bolivia)
                     </span>
                     <span className="text-xs text-[#4B6382] dark:text-[#CDD5DB]">
-                      La Paz, Bolivia — Gobernanza Financiera
+                      La Paz, Bolivia — Respaldo Auditoría &amp; Contabilidad
                     </span>
                   </div>
                 </div>

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, FileCheck2, ShieldAlert, Scale } from 'lucide-react';
+import { SeoHead } from '../components/common/SeoHead';
 import { STRATEGIC_PILLARS } from '../data/pillars';
 import { OFFICIAL_CREDENTIALS } from '../data/credentials';
 import { assetUrl, buildWhatsAppUrl } from '../utils/assets';
@@ -12,6 +13,12 @@ export const Auditoria: React.FC = () => {
 
   return (
     <div className="py-14">
+      <SeoHead
+        title="Auditoría y Controles TI — Diferenciador Transversal"
+        description="Auditoría y controles TI (ITGC, ISO 27001, Ley N° 21.719) integrados con respaldo contable NIIF/NIA e IFRS/SII para operaciones en Chile y Bolivia."
+        path="/auditoria"
+        ogImage="img/tech_auditoria.png"
+      />
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         {/* Header */}
         <div className="max-w-3xl">

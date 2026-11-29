@@ -1,11 +1,18 @@
 import React from 'react';
 import { GraduationCap, CheckCircle2, MessageSquare } from 'lucide-react';
+import { SeoHead } from '../components/common/SeoHead';
 import { STRATEGIC_PILLARS } from '../data/pillars';
 import { assetUrl, buildWhatsAppUrl } from '../utils/assets';
 
 export const Academia: React.FC = () => {
   return (
     <div className="py-14">
+      <SeoHead
+        title="INAUS Academy — Formación Técnica y Aplicada"
+        description="Programas prácticos y bootcamps aplicados en auditoría moderna, Python/Django, PostgreSQL, ciberseguridad ISO 27001 y electrónica para Chile y Bolivia."
+        path="/academia"
+        ogImage="img/academy_boletin.png"
+      />
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         {/* Header */}
         <div className="mx-auto max-w-3xl text-center">

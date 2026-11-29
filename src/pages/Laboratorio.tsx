@@ -1,11 +1,18 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Cpu, ShieldCheck, Wrench, ArrowRight, MessageSquare } from 'lucide-react';
+import { SeoHead } from '../components/common/SeoHead';
 import { assetUrl, buildWhatsAppUrl } from '../utils/assets';
 
 export const Laboratorio: React.FC = () => {
   return (
     <div className="py-14">
+      <SeoHead
+        title="INAUS Lab — Diagnóstico y Electrónica Selectiva"
+        description="Laboratorio técnico en Calama especializado en diagnóstico electrónico, microsoldadura BGA/SMD y recuperación selectiva de hardware y datos críticos."
+        path="/laboratorio"
+        ogImage="img/hardware_sandbox.png"
+      />
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="max-w-3xl">
           <span className="copper-badge">PILAR 06 // HARDWARE SANDBOX LAB — CALAMA, CHILE</span>
