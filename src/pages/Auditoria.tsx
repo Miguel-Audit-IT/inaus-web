@@ -35,7 +35,7 @@ const PRIMARY_CARDS = [
     ],
     ctaLabel: 'Evaluar mi empresa',
     ctaTo:
-      '/contacto?jurisdiccion=Bolivia%20(SIN%20%2F%20NIIF%20%2F%20CAUB)&area=Contabilidad%20y%20Outsourcing%20Contable&mensaje=Hola%20INAUS%2C%20busco%20estructurar%20u%20ordenar%20la%20gesti%C3%B3n%20contable%20y%20administrativa%20de%20mi%20empresa%20en%20Bolivia.',
+      '/contacto?area=auditoria&sub=empresa&mensaje=Hola%20INAUS%2C%20busco%20estructurar%20u%20ordenar%20la%20gesti%C3%B3n%20contable%20y%20administrativa%20de%20mi%20empresa%20en%20Bolivia.',
     icon: Building2,
     isDark: false,
   },
@@ -53,7 +53,7 @@ const PRIMARY_CARDS = [
     ],
     ctaLabel: 'Solicitar Contabilidad o Auditoría',
     ctaTo:
-      '/contacto?jurisdiccion=Bolivia%20(SIN%20%2F%20NIIF%20%2F%20CAUB)&area=Auditor%C3%ADa%20(Operativa%2C%20Forense%20o%20de%20Sistemas)&mensaje=Hola%20INAUS%2C%20necesito%20evaluar%20servicios%20de%20Contabilidad%2C%20An%C3%A1lisis%20Tributario%20o%20Auditor%C3%ADa%20en%20Bolivia.',
+      '/contacto?area=auditoria&sub=auditoria&mensaje=Hola%20INAUS%2C%20necesito%20evaluar%20servicios%20de%20Contabilidad%2C%20An%C3%A1lisis%20Tributario%20o%20Auditor%C3%ADa%20en%20Bolivia.',
     icon: ShieldCheck,
     isDark: false,
   },
@@ -72,7 +72,7 @@ const PRIMARY_CARDS = [
     ctaLabel: 'Explorar Área de Desarrollo Informático',
     ctaTo: '/ingenieria-cloud',
     secondaryTo:
-      '/contacto?jurisdiccion=Bolivia%20(SIN%20%2F%20NIIF%20%2F%20CAUB)&area=Sistema%20Listo%20o%20Desarrollo%20a%20la%20Medida%20(%C3%81rea%20de%20Desarrollo%20Inform%C3%A1tico)&mensaje=Hola%20INAUS%2C%20quiero%20evaluar%20un%20sistema%20listo%20o%20a%20la%20medida%20para%20apoyar%20mi%20operaci%C3%B3n.',
+      '/contacto?area=software&sub=medida&jurisdiccion=Bolivia&mensaje=Hola%20INAUS%2C%20quiero%20evaluar%20un%20sistema%20listo%20o%20a%20la%20medida%20para%20apoyar%20mi%20operaci%C3%B3n.',
     icon: Code2,
     isDark: true,
   },
@@ -446,7 +446,7 @@ export const Auditoria: React.FC = () => {
 
               <div className="flex shrink-0 flex-wrap items-center gap-3.5">
                 <Link
-                  to="/contacto?jurisdiccion=Bolivia%20(SIN%20%2F%20NIIF%20%2F%20CAUB)"
+                  to="/contacto?area=auditoria"
                   className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#E3C39D] px-6 py-2.5 font-sans text-sm font-semibold text-[#071739] shadow-md transition-colors duration-200 hover:bg-[#A68868] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E3C39D] focus-visible:ring-offset-2 focus-visible:ring-offset-[#071739]"
                 >
                   <Calculator className="h-4 w-4" />

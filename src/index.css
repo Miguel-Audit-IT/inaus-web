@@ -96,4 +96,34 @@
       opacity: 1;
     }
   }
+
+  .stack-marquee-mask {
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  }
+
+  .stack-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: stack-marquee 34s linear infinite;
+  }
+
+  .stack-marquee-container:hover .stack-marquee-track {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stack-marquee-track {
+      animation: none;
+    }
+  }
+}
+
+@keyframes stack-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
 }

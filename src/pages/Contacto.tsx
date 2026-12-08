@@ -1,9 +1,13 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import { motion, useReducedMotion } from 'framer-motion';
 import {
   AlertCircle,
   ArrowRight,
+  Calculator,
   CheckCircle2,
+  Code2,
+  Cpu,
   Mail,
   MapPin,
   MessageSquare,
@@ -11,22 +15,252 @@ import {
 } from 'lucide-react';
 import { PRIVACY_POLICY_VERSION } from '../context/CookieConsentContext';
 import { SeoHead } from '../components/common/SeoHead';
-import { CLIENT_PROFILES } from '../data/pillars';
 import { assetUrl, buildWhatsAppUrl, SITE_LINKS } from '../utils/assets';
 
+type ContactAreaId = 'auditoria' | 'software' | 'lab' | 'general';
+
+interface AreaConfig {
+  id: ContactAreaId;
+  title: string;
+  subtitle: string;
+  icon: React.ComponentType<{ className?: string }>;
+  subLabel: string;
+  subOptions: { value: string; label: string }[];
+  defaultCountry: string;
+  countryOptions: { value: string; label: string }[];
+  submitLabel: string;
+  messagePlaceholder: string;
+  sideImage: string;
+  sideImageAlt: string;
+}
+
+const AREA_CONFIGS: Record<ContactAreaId, AreaConfig> = {
+  auditoria: {
+    id: 'auditoria',
+    title: 'Auditoría y Contabilidad',
+    subtitle: 'Bolivia · CAUB/CAULP',
+    icon: Calculator,
+    subLabel: 'Servicio requerido',
+    subOptions: [
+      { value: 'Empresa / Inicio', label: 'Empresa / Inicio' },
+      {
+        value: 'Contabilidad y Análisis Tributario',
+        label: 'Contabilidad y Análisis Tributario',
+      },
+      {
+        value: 'Auditoría Operativa, Forense o de Sistemas',
+        label: 'Auditoría Operativa, Forense o de Sistemas',
+      },
+    ],
+    defaultCountry: 'Bolivia (Remoto Digital / La Paz)',
+    countryOptions: [
+      { value: 'Bolivia (Remoto Digital / La Paz)', label: 'Bolivia (Remoto Digital / La Paz)' },
+      {
+        value: 'Empresa Extranjera / Inversionista en Bolivia',
+        label: 'Empresa Extranjera / Inversionista en Bolivia',
+      },
+    ],
+    submitLabel: 'Solicitar Evaluación Contable o Auditoría',
+    messagePlaceholder:
+      'Cuéntenos brevemente sobre su empresa en Bolivia y el servicio que necesita...',
+    sideImage: 'img/tech_auditoria.png',
+    sideImageAlt: 'Auditoría y Contabilidad Colegiada en Bolivia',
+  },
+  software: {
+    id: 'software',
+    title: 'Desarrollo Informático',
+    subtitle: 'Sistemas listos o a la medida',
+    icon: Code2,
+    subLabel: 'Tipo de solución',
+    subOptions: [
+      { value: 'Sistema listo para operar', label: 'Sistema listo para operar' },
+      { value: 'Desarrollo a la medida', label: 'Desarrollo a la medida' },
+      { value: 'Automatización e Integraciones', label: 'Automatización e Integraciones' },
+    ],
+    defaultCountry: 'Chile (Calama / Nacional)',
+    countryOptions: [
+      { value: 'Chile (Calama / Nacional)', label: 'Chile (Calama / Nacional)' },
+      { value: 'Bolivia (Remoto Digital / La Paz)', label: 'Bolivia (Remoto Digital / La Paz)' },
+      { value: 'Operación Binacional (Chile + Bolivia)', label: 'Binacional (Chile + Bolivia)' },
+      { value: 'Otro país / Remoto Internacional', label: 'Otro país / Remoto Internacional' },
+    ],
+    submitLabel: 'Solicitar Evaluación de Software',
+    messagePlaceholder:
+      'Describa el proceso que desea sistematizar, automatizar o integrar...',
+    sideImage: 'img/tech_terminal.png',
+    sideImageAlt: 'Área de Desarrollo Informático INAUS',
+  },
+  lab: {
+    id: 'lab',
+    title: 'INAUS Lab (Gama Alta)',
+    subtitle: 'Smartphones, Laptops/MacBook, PCs y Rescate',
+    icon: Cpu,
+    subLabel: 'Tipo de equipo',
+    subOptions: [
+      { value: 'Smartphone Gama Alta', label: 'Smartphone Gama Alta' },
+      { value: 'Laptop / MacBook', label: 'Laptop / MacBook' },
+      { value: 'PC / Workstation', label: 'PC / Workstation' },
+      { value: 'Microsoldadura / Rescate de Datos', label: 'Microsoldadura / Rescate de Datos' },
+    ],
+    defaultCountry: 'Chile (Calama)',
+    countryOptions: [{ value: 'Chile (Calama)', label: 'Chile (Calama)' }],
+    submitLabel: 'Agendar Diagnóstico en Lab',
+    messagePlaceholder:
+      'Indique la marca, modelo exacto del equipo y la falla principal que presenta...',
+    sideImage: 'img/hardware_sandbox.png',
+    sideImageAlt: 'INAUS Lab · Microelectrónica y Reparación de Gama Alta en Calama',
+  },
+  general: {
+    id: 'general',
+    title: 'Consulta General / Derechos ARSOP+',
+    subtitle: 'Atención institucional y privacidad',
+    icon: ShieldCheck,
+    subLabel: 'Motivo de la consulta',
+    subOptions: [
+      { value: 'Consulta Institucional General', label: 'Consulta Institucional General' },
+      {
+        value: 'Ejercicio de Derechos ARSOP+ (Ley N° 21.719)',
+        label: 'Ejercicio de Derechos ARSOP+ (Ley N° 21.719)',
+      },
+      { value: 'INAUS Academy / Capacitación', label: 'INAUS Academy / Capacitación' },
+    ],
+    defaultCountry: 'Chile (Calama / Nacional)',
+    countryOptions: [
+      { value: 'Chile (Calama / Nacional)', label: 'Chile (Calama / Nacional)' },
+      { value: 'Bolivia (Remoto Digital / La Paz)', label: 'Bolivia (Remoto Digital / La Paz)' },
+      { value: 'Operación Binacional (Chile + Bolivia)', label: 'Binacional (Chile + Bolivia)' },
+      { value: 'Otro país / Remoto Internacional', label: 'Otro país / Remoto Internacional' },
+    ],
+    submitLabel: 'Enviar Consulta',
+    messagePlaceholder:
+      'Describa su consulta general o solicitud de derechos ARSOP+...',
+    sideImage: 'img/tech_terminal.png',
+    sideImageAlt: 'Operaciones y Consultoría INAUS',
+  },
+};
+
+const AREA_LIST: AreaConfig[] = [
+  AREA_CONFIGS.auditoria,
+  AREA_CONFIGS.software,
+  AREA_CONFIGS.lab,
+  AREA_CONFIGS.general,
+];
+
+function resolveInitialFromParams(searchParams: URLSearchParams): {
+  area: ContactAreaId;
+  subOption: string;
+  country: string;
+  message: string;
+} {
+  const rawArea = (searchParams.get('area') || '').toLowerCase();
+  const rawSub = (searchParams.get('sub') || '').toLowerCase();
+  const rawEquipo = (searchParams.get('equipo') || '').toLowerCase();
+  const rawJurisdiccion = (searchParams.get('jurisdiccion') || '').toLowerCase();
+  const rawMessage = searchParams.get('mensaje') || '';
+
+  let area: ContactAreaId = 'auditoria';
+
+  if (
+    rawArea === 'lab' ||
+    rawArea.includes('hardware') ||
+    rawArea.includes('microsoldadura') ||
+    rawArea.includes('lab') ||
+    rawEquipo !== ''
+  ) {
+    area = 'lab';
+  } else if (
+    rawArea === 'software' ||
+    rawArea.includes('sistema') ||
+    rawArea.includes('desarrollo') ||
+    rawArea.includes('software') ||
+    rawArea.includes('backend') ||
+    rawArea.includes('cloud') ||
+    rawArea.includes('ciberseguridad')
+  ) {
+    area = 'software';
+  } else if (
+    rawArea === 'general' ||
+    rawArea.includes('arsop') ||
+    rawArea.includes('privacidad') ||
+    rawArea.includes('academy')
+  ) {
+    area = 'general';
+  } else if (
+    rawArea === 'auditoria' ||
+    rawArea.includes('auditor') ||
+    rawArea.includes('contabil') ||
+    rawArea.includes('tribut') ||
+    rawJurisdiccion.includes('bolivia')
+  ) {
+    area = 'auditoria';
+  }
+
+  const config = AREA_CONFIGS[area];
+  let subOption = config.subOptions[0].value;
+
+  if (area === 'lab') {
+    if (rawEquipo.includes('laptop') || rawEquipo.includes('mac')) {
+      subOption = 'Laptop / MacBook';
+    } else if (rawEquipo.includes('pc') || rawEquipo.includes('workstation')) {
+      subOption = 'PC / Workstation';
+    } else if (rawEquipo.includes('micro') || rawEquipo.includes('rescate')) {
+      subOption = 'Microsoldadura / Rescate de Datos';
+    } else {
+      subOption = 'Smartphone Gama Alta';
+    }
+  } else if (area === 'auditoria') {
+    if (rawSub === 'empresa') {
+      subOption = 'Empresa / Inicio';
+    } else if (rawSub === 'auditoria' || rawArea.includes('auditor')) {
+      subOption = 'Auditoría Operativa, Forense o de Sistemas';
+    } else {
+      subOption = 'Contabilidad y Análisis Tributario';
+    }
+  } else if (area === 'software') {
+    if (rawSub === 'medida') {
+      subOption = 'Desarrollo a la medida';
+    } else if (rawSub === 'automatizacion') {
+      subOption = 'Automatización e Integraciones';
+    } else {
+      subOption = 'Sistema listo para operar';
+    }
+  } else if (area === 'general') {
+    if (rawArea.includes('arsop') || rawArea.includes('privacidad')) {
+      subOption = 'Ejercicio de Derechos ARSOP+ (Ley N° 21.719)';
+    } else if (rawArea.includes('academy')) {
+      subOption = 'INAUS Academy / Capacitación';
+    } else {
+      subOption = 'Consulta Institucional General';
+    }
+  }
+
+  let country = config.defaultCountry;
+  if (area === 'software' || area === 'general') {
+    if (rawJurisdiccion.includes('bolivia') && !rawJurisdiccion.includes('chile')) {
+      country = 'Bolivia (Remoto Digital / La Paz)';
+    } else if (rawJurisdiccion.includes('binacional')) {
+      country = 'Operación Binacional (Chile + Bolivia)';
+    } else if (rawJurisdiccion.includes('chile')) {
+      country = 'Chile (Calama / Nacional)';
+    }
+  }
+
+  return { area, subOption, country, message: rawMessage };
+}
+
 export const Contacto: React.FC = () => {
+  const prefersReducedMotion = useReducedMotion();
   const [searchParams] = useSearchParams();
 
+  const initial = resolveInitialFromParams(searchParams);
+
   // Minimización de datos (Ley N° 21.719): solo campos estrictamente necesarios
+  const [activeArea, setActiveArea] = useState<ContactAreaId>(initial.area);
+  const [subOption, setSubOption] = useState<string>(initial.subOption);
+  const [pais, setPais] = useState<string>(initial.country);
   const [nombre, setNombre] = useState('');
   const [email, setEmail] = useState('');
-  const [jurisdiccion, setJurisdiccion] = useState(
-    searchParams.get('jurisdiccion') || 'Operación Binacional (Chile + Bolivia)'
-  );
-  const [servicio, setServicio] = useState(
-    searchParams.get('area') || 'Contabilidad y Análisis Tributario'
-  );
-  const [mensaje, setMensaje] = useState(searchParams.get('mensaje') || '');
+  const [mensaje, setMensaje] = useState(initial.message);
 
   // Checkboxes granulares desmarcados por defecto (Privacy by Design - Ley N° 21.719)
   const [consentService, setConsentService] = useState(false);
@@ -35,6 +269,30 @@ export const Contacto: React.FC = () => {
 
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [feedback, setFeedback] = useState('');
+
+  // Sincroniza si cambian los parámetros de la URL al navegar hacia /contacto
+  useEffect(() => {
+    const resolved = resolveInitialFromParams(searchParams);
+    setActiveArea(resolved.area);
+    setSubOption(resolved.subOption);
+    setPais(resolved.country);
+    if (resolved.message) {
+      setMensaje(resolved.message);
+    }
+  }, [searchParams]);
+
+  const currentConfig = AREA_CONFIGS[activeArea];
+
+  const handleSelectArea = (areaId: ContactAreaId) => {
+    const nextConfig = AREA_CONFIGS[areaId];
+    setActiveArea(areaId);
+    setSubOption(
+      areaId === 'auditoria'
+        ? 'Contabilidad y Análisis Tributario'
+        : nextConfig.subOptions[0].value
+    );
+    setPais(nextConfig.defaultCountry);
+  };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -55,8 +313,10 @@ export const Contacto: React.FC = () => {
       const payload = {
         nombre: nombre.trim(),
         email: email.trim(),
-        jurisdiccion,
-        servicio,
+        area: currentConfig.title,
+        detalle_area: subOption,
+        jurisdiccion: pais,
+        servicio: `${currentConfig.title} — ${subOption}`,
         message: mensaje.trim(),
         // Log de auditoría inmutable para cumplimiento Ley N° 21.719
         consent_timestamp_utc: new Date().toISOString(),
@@ -96,64 +356,101 @@ export const Contacto: React.FC = () => {
     }
   };
 
+  const highlightChile = activeArea === 'lab';
+  const highlightBolivia = activeArea === 'auditoria';
+
+  const whatsappChileMsg =
+    activeArea === 'lab'
+      ? `Hola INAUS Lab, necesito agendar diagnóstico para ${subOption} en Calama.`
+      : activeArea === 'software'
+        ? `Hola INAUS Chile, quiero evaluar una solución de ${subOption}.`
+        : 'Hola INAUS Chile, solicito agendar una evaluación ejecutiva.';
+
+  const whatsappBoliviaMsg =
+    activeArea === 'auditoria'
+      ? `Hola INAUS Bolivia, solicito evaluación para ${subOption} con respaldo CAUB/CAULP.`
+      : 'Hola INAUS Bolivia, solicito agendar una evaluación ejecutiva.';
+
   return (
-    <div className="py-14">
+    <div className="hyphens-none break-normal py-14">
       <SeoHead
-        title="Conversemos sobre tu Proceso — Contacto Directo"
-        description="Contacta a INAUS Technologies en Calama y Antofagasta o Bolivia para evaluar tu proyecto de software, digitalización, servicios TI o derechos ARSOP+."
+        title="Contacto Institucional — Evaluación Directa y Confidencial"
+        description="Contacta a INAUS Technologies según el área que necesitas: Auditoría y Contabilidad en Bolivia, Desarrollo Informático, INAUS Lab en Calama o Derechos ARSOP+."
         path="/contacto"
       />
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="max-w-3xl">
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
+          className="max-w-3xl"
+        >
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#A68868] dark:text-[#E3C39D]">
             Contacto · Privacidad desde el Diseño
           </p>
           <h1 className="mt-3 font-serif text-4xl font-medium text-[#071739] dark:text-[#F8FAFC] sm:text-5xl">
-            Contacto <span className="italic text-[#A68868] dark:text-[#E3C39D]">Institucional</span>
+            Contacto{' '}
+            <span className="italic text-[#A68868] dark:text-[#E3C39D]">Institucional</span>
           </h1>
           <p className="mt-4 text-base leading-relaxed text-[#4B6382] dark:text-[#CDD5DB]">
-            Coordine una evaluación ejecutiva en auditoría, cumplimiento SII/SIN, ingeniería
-            Multicloud, ciberseguridad ISO 27001, Hardware Sandbox o ejerza sus{' '}
-            <strong>Derechos ARSOP+</strong>.
+            Seleccione el área que necesita y le responderemos con una evaluación directa y
+            confidencial.
           </p>
-        </div>
+        </motion.div>
 
         <div className="mt-10 grid gap-8 lg:grid-cols-12">
           {/* Columna Formulario */}
           <div className="obsidian-card rounded-2xl p-6 sm:p-8 lg:col-span-7">
             <h2 className="font-serif text-2xl font-medium text-[#071739] dark:text-[#F8FAFC]">
-              Cuéntenos en qué podemos ayudarle
+              ¿En qué área podemos ayudarle?
             </h2>
             <p className="mt-1 text-xs text-[#4B6382] dark:text-[#A4B5C4]">
-              Respetamos su privacidad desde el primer contacto (Ley N° 21.719): solo le pedimos
+              Respetamos su privacidad desde el primer contacto (Ley N° 21.719): solo solicitamos
               los datos estrictamente necesarios para responderle.
             </p>
 
-            {/* Acceso rápido por los 3 perfiles de cliente */}
-            <div className="mt-5">
-              <span className="mb-2 block text-xs font-semibold text-[#071739] dark:text-[#CDD5DB]">
-                Seleccione su necesidad principal:
-              </span>
-              <div className="grid gap-2 sm:grid-cols-3">
-                {CLIENT_PROFILES.map((profile) => {
-                  const active = servicio === profile.areaValue;
+            {/* Selector Único de 4 Áreas */}
+            <div className="mt-5" role="radiogroup" aria-label="Área de atención">
+              <div className="grid gap-2.5 sm:grid-cols-2">
+                {AREA_LIST.map((area) => {
+                  const Icon = area.icon;
+                  const isActive = activeArea === area.id;
                   return (
                     <button
-                      key={profile.id}
+                      key={area.id}
                       type="button"
-                      onClick={() => {
-                        setServicio(profile.areaValue);
-                        if (!mensaje.trim()) {
-                          setMensaje(profile.defaultMessage);
-                        }
-                      }}
-                      className={`rounded-lg border px-3 py-2 text-left text-xs font-semibold transition-colors ${
-                        active
-                          ? 'border-[#071739] bg-[#071739] text-white dark:border-[#E3C39D] dark:bg-[#E3C39D] dark:text-[#071739]'
-                          : 'border-[#CDD5DB] bg-[#F8FAFC] text-[#071739] hover:border-[#A68868] dark:border-[rgba(205,213,219,0.2)] dark:bg-[#071739] dark:text-[#CDD5DB] dark:hover:border-[#E3C39D]'
+                      role="radio"
+                      aria-checked={isActive}
+                      onClick={() => handleSelectArea(area.id)}
+                      className={`flex items-start gap-3 rounded-xl border p-3.5 text-left transition-all duration-200 ${
+                        isActive
+                          ? 'border-[#071739] bg-[#071739] text-white shadow-sm dark:border-[#E3C39D] dark:bg-[#E3C39D] dark:text-[#071739]'
+                          : 'border-[#CDD5DB] bg-[#F8FAFC] text-[#071739] hover:border-[#A68868] dark:border-[rgba(205,213,219,0.2)] dark:bg-[#071739] dark:text-[#F8FAFC] dark:hover:border-[#E3C39D]/70'
                       }`}
                     >
-                      {profile.title}
+                      <span
+                        className={`mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border ${
+                          isActive
+                            ? 'border-white/20 bg-white/10 text-[#E3C39D] dark:border-[#071739]/20 dark:bg-[#071739]/10 dark:text-[#071739]'
+                            : 'border-[#CDD5DB] bg-white text-[#A68868] dark:border-[rgba(205,213,219,0.18)] dark:bg-[#0C214D] dark:text-[#E3C39D]'
+                        }`}
+                      >
+                        <Icon className="h-4 w-4" />
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block text-xs font-semibold leading-snug">
+                          {area.title}
+                        </span>
+                        <span
+                          className={`mt-0.5 block text-[11px] leading-snug ${
+                            isActive
+                              ? 'text-[#CDD5DB] dark:text-[#071739]/80'
+                              : 'text-[#4B6382] dark:text-[#A4B5C4]'
+                          }`}
+                        >
+                          {area.subtitle}
+                        </span>
+                      </span>
                     </button>
                   );
                 })}
@@ -172,6 +469,61 @@ export const Contacto: React.FC = () => {
                 className="hidden"
                 aria-hidden="true"
               />
+
+              {/* Campos dinámicos según el área activa */}
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label
+                    htmlFor="sub-option"
+                    className="mb-1.5 block text-xs font-semibold text-[#071739] dark:text-[#CDD5DB]"
+                  >
+                    {currentConfig.subLabel}
+                  </label>
+                  <select
+                    id="sub-option"
+                    value={subOption}
+                    onChange={(e) => setSubOption(e.target.value)}
+                    className="w-full truncate rounded-lg border border-[#CDD5DB] bg-[#F8FAFC] py-2.5 pl-3.5 pr-10 text-sm text-[#071739] focus:border-[#071739] focus:outline-none dark:border-[rgba(205,213,219,0.2)] dark:bg-[#071739] dark:text-[#F8FAFC] dark:focus:border-[#E3C39D]"
+                  >
+                    {currentConfig.subOptions.map((opt) => (
+                      <option key={opt.value} value={opt.value}>
+                        {opt.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="pais"
+                    className="mb-1.5 block text-xs font-semibold text-[#071739] dark:text-[#CDD5DB]"
+                  >
+                    {activeArea === 'lab' ? 'Ubicación del laboratorio' : 'País / Modalidad'}
+                  </label>
+                  {activeArea === 'lab' ? (
+                    <div
+                      id="pais"
+                      className="flex items-center gap-2 rounded-lg border border-[#A68868]/45 bg-[#F8FAFC] px-3.5 py-2.5 text-sm font-medium text-[#071739] dark:border-[#E3C39D]/40 dark:bg-[#071739] dark:text-[#F8FAFC]"
+                    >
+                      <MapPin className="h-4 w-4 shrink-0 text-[#A68868] dark:text-[#E3C39D]" />
+                      <span>Chile (Calama)</span>
+                    </div>
+                  ) : (
+                    <select
+                      id="pais"
+                      value={pais}
+                      onChange={(e) => setPais(e.target.value)}
+                      className="w-full truncate rounded-lg border border-[#CDD5DB] bg-[#F8FAFC] py-2.5 pl-3.5 pr-10 text-sm text-[#071739] focus:border-[#071739] focus:outline-none dark:border-[rgba(205,213,219,0.2)] dark:bg-[#071739] dark:text-[#F8FAFC] dark:focus:border-[#E3C39D]"
+                    >
+                      {currentConfig.countryOptions.map((opt) => (
+                        <option key={opt.value} value={opt.value}>
+                          {opt.label}
+                        </option>
+                      ))}
+                    </select>
+                  )}
+                </div>
+              </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
@@ -207,82 +559,9 @@ export const Contacto: React.FC = () => {
                     maxLength={120}
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="nombre@empresa.cl"
+                    placeholder={activeArea === 'auditoria' ? 'nombre@empresa.bo' : 'nombre@empresa.cl'}
                     className="w-full rounded-lg border border-[#CDD5DB] bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-[#071739] placeholder:text-[#4B6382]/60 focus:border-[#071739] focus:outline-none dark:border-[rgba(205,213,219,0.2)] dark:bg-[#071739] dark:text-[#F8FAFC] dark:placeholder:text-[#A4B5C4]/60 dark:focus:border-[#E3C39D]"
                   />
-                </div>
-              </div>
-
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div>
-                  <label
-                    htmlFor="jurisdiccion"
-                    className="mb-1.5 block text-xs font-semibold text-[#071739] dark:text-[#CDD5DB]"
-                  >
-                    País de operación
-                  </label>
-                  <select
-                    id="jurisdiccion"
-                    value={jurisdiccion}
-                    onChange={(e) => setJurisdiccion(e.target.value)}
-                    className="w-full truncate rounded-lg border border-[#CDD5DB] bg-[#F8FAFC] py-2.5 pl-3.5 pr-10 text-sm text-[#071739] focus:border-[#071739] focus:outline-none dark:border-[rgba(205,213,219,0.2)] dark:bg-[#071739] dark:text-[#F8FAFC] dark:focus:border-[#E3C39D]"
-                  >
-                    <option value="Operación Binacional (Chile + Bolivia)">
-                      Binacional (CL + BO)
-                    </option>
-                    <option value="Chile (SII / IFRS / Ley 21.719)">Chile (SII / IFRS)</option>
-                    <option value="Bolivia (SIN / NIIF / CAUB)">Bolivia (SIN / NIIF)</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="servicio"
-                    className="mb-1.5 block text-xs font-semibold text-[#071739] dark:text-[#CDD5DB]"
-                  >
-                    Motivo / Servicio
-                  </label>
-                  <select
-                    id="servicio"
-                    value={servicio}
-                    onChange={(e) => setServicio(e.target.value)}
-                    className="w-full truncate rounded-lg border border-[#CDD5DB] bg-[#F8FAFC] py-2.5 pl-3.5 pr-10 text-sm text-[#071739] focus:border-[#071739] focus:outline-none dark:border-[rgba(205,213,219,0.2)] dark:bg-[#071739] dark:text-[#F8FAFC] dark:focus:border-[#E3C39D]"
-                  >
-                    <option value="Contabilidad y Outsourcing Contable">
-                      Contabilidad y Outsourcing Contable
-                    </option>
-                    <option value="Análisis Tributario">Análisis Tributario</option>
-                    <option value="Auditoría (Operativa, Forense o de Sistemas)">
-                      Auditoría (Operativa, Forense o de Sistemas)
-                    </option>
-                    <option value="Sistema Listo o Desarrollo a la Medida (Área de Desarrollo Informático)">
-                      Sistema Listo o Desarrollo a la Medida (Área de Desarrollo Informático)
-                    </option>
-                    <option value="Contabilidad y Análisis Tributario">
-                      Contabilidad y Análisis Tributario
-                    </option>
-                    <option value="Sistema / Software (Listo o a la Medida)">
-                      Sistema / Software (Listo o a la Medida)
-                    </option>
-                    <option value="Auditoría Forense, Contabilidad & Compliance Fiscal/Laboral">
-                      Auditoría &amp; Cumplimiento Fiscal
-                    </option>
-                    <option value="Backend SaaS, DevOps Multicloud & PostgreSQL Tuning">
-                      Desarrollo Informático, Cloud &amp; Datos
-                    </option>
-                    <option value="Ciberseguridad, ITGC, ISO 27001 & Protección de Datos">
-                      Ciberseguridad &amp; ISO 27001
-                    </option>
-                    <option value="Hardware Sandbox, Microsoldadura & Recuperación Pericial">
-                      INAUS Lab (Electrónica)
-                    </option>
-                    <option value="INAUS Academy (Educación Ejecutiva)">
-                      INAUS Academy (Admisión)
-                    </option>
-                    <option value="Solicitud de Privacidad / Derechos ARSOP+">
-                      Privacidad / Derechos ARSOP+
-                    </option>
-                  </select>
                 </div>
               </div>
 
@@ -300,12 +579,12 @@ export const Contacto: React.FC = () => {
                   maxLength={2000}
                   value={mensaje}
                   onChange={(e) => setMensaje(e.target.value)}
-                  placeholder="Describa su consulta técnica o solicitud de derechos ARSOP+..."
+                  placeholder={currentConfig.messagePlaceholder}
                   className="w-full resize-none rounded-lg border border-[#CDD5DB] bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-[#071739] placeholder:text-[#4B6382]/60 focus:border-[#071739] focus:outline-none dark:border-[rgba(205,213,219,0.2)] dark:bg-[#071739] dark:text-[#F8FAFC] dark:placeholder:text-[#A4B5C4]/60 dark:focus:border-[#E3C39D]"
                 />
               </div>
 
-              {/* Checkboxes Granulares (ambos desmarcados por defecto) */}
+              {/* Checkboxes Granulares (ambos desmarcados por defecto - Ley N° 21.719) */}
               <div className="space-y-3 rounded-xl border border-[#CDD5DB] bg-[#F8FAFC] p-4 dark:border-[rgba(205,213,219,0.16)] dark:bg-[#071739]">
                 <div className="flex items-start gap-2.5">
                   <input
@@ -379,9 +658,7 @@ export const Contacto: React.FC = () => {
                       : 'cursor-not-allowed bg-[#071739]/60 text-white opacity-50 dark:bg-[#E3C39D]/50 dark:text-[#071739]'
                   }`}
                 >
-                  {status === 'submitting'
-                    ? 'Enviando solicitud...'
-                    : 'Solicitar Evaluación Ejecutiva'}
+                  {status === 'submitting' ? 'Enviando solicitud...' : currentConfig.submitLabel}
                   <ArrowRight className="h-4 w-4" />
                 </button>
                 {!consentService && (
@@ -398,9 +675,9 @@ export const Contacto: React.FC = () => {
             <div className="obsidian-card overflow-hidden rounded-2xl p-3">
               <img
                 loading="lazy"
-                src={assetUrl('img/tech_terminal.png')}
-                alt="Operaciones y Consultoría INAUS"
-                className="h-52 w-full rounded-xl object-cover"
+                src={assetUrl(currentConfig.sideImage)}
+                alt={currentConfig.sideImageAlt}
+                className="h-52 w-full rounded-xl object-cover object-top"
               />
             </div>
 
@@ -427,7 +704,7 @@ export const Contacto: React.FC = () => {
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#A68868] dark:text-[#E3C39D]" />
                   <div>
                     <span className="block font-semibold text-[#071739] dark:text-[#F8FAFC]">
-                      Base Operativa y Comercial (Chile)
+                      Base Operativa y Lab (Chile)
                     </span>
                     <span className="text-xs text-[#4B6382] dark:text-[#CDD5DB]">
                       Calama — Antofagasta, Chile
@@ -438,10 +715,10 @@ export const Contacto: React.FC = () => {
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#A68868] dark:text-[#E3C39D]" />
                   <div>
                     <span className="block font-semibold text-[#071739] dark:text-[#F8FAFC]">
-                      Cobertura Regional (Bolivia)
+                      Auditoría y Contabilidad (Bolivia)
                     </span>
                     <span className="text-xs text-[#4B6382] dark:text-[#CDD5DB]">
-                      La Paz, Bolivia — Respaldo Auditoría &amp; Contabilidad
+                      La Paz, Bolivia — Atención remota digital o presencial
                     </span>
                   </div>
                 </div>
@@ -455,28 +732,42 @@ export const Contacto: React.FC = () => {
 
               <div className="grid gap-2.5 pt-2">
                 <a
-                  href={buildWhatsAppUrl(
-                    'CL',
-                    'Hola INAUS Chile, solicito agendar una consultoría ejecutiva.'
-                  )}
+                  href={buildWhatsAppUrl('CL', whatsappChileMsg)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-copper-outline w-full py-2.5 text-xs"
+                  className={
+                    highlightChile
+                      ? 'btn-copper-primary w-full py-2.5 text-xs'
+                      : 'btn-copper-outline w-full py-2.5 text-xs'
+                  }
                 >
-                  <MessageSquare className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-                  WhatsApp Chile (+56 9 2624 4266)
+                  <MessageSquare
+                    className={`h-3.5 w-3.5 ${
+                      highlightChile ? 'text-current' : 'text-emerald-600 dark:text-emerald-400'
+                    }`}
+                  />
+                  {highlightChile
+                    ? 'WhatsApp Chile · INAUS Lab (+56 9 2624 4266)'
+                    : 'WhatsApp Chile (+56 9 2624 4266)'}
                 </a>
                 <a
-                  href={buildWhatsAppUrl(
-                    'BO',
-                    'Hola INAUS Bolivia, solicito agendar una consultoría ejecutiva.'
-                  )}
+                  href={buildWhatsAppUrl('BO', whatsappBoliviaMsg)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-copper-outline w-full py-2.5 text-xs"
+                  className={
+                    highlightBolivia
+                      ? 'btn-copper-primary w-full py-2.5 text-xs'
+                      : 'btn-copper-outline w-full py-2.5 text-xs'
+                  }
                 >
-                  <MessageSquare className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-                  WhatsApp Bolivia (+591 6707 6448)
+                  <MessageSquare
+                    className={`h-3.5 w-3.5 ${
+                      highlightBolivia ? 'text-current' : 'text-emerald-600 dark:text-emerald-400'
+                    }`}
+                  />
+                  {highlightBolivia
+                    ? 'WhatsApp Bolivia · CAUB/CAULP (+591 6707 6448)'
+                    : 'WhatsApp Bolivia (+591 6707 6448)'}
                 </a>
               </div>
 

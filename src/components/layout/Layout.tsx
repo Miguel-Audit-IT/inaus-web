@@ -16,7 +16,10 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
     <div className="flex min-h-screen flex-col bg-[#F8FAFC] text-[#071739] transition-colors duration-300 dark:bg-[#071739] dark:text-[#F8FAFC]">
       <Navbar />
       <main className="flex-1">{children}</main>
-      {pathname !== '/contacto' && pathname !== '/auditoria' && <ExecutiveClosingCta />}
+      {pathname !== '/contacto' &&
+        pathname !== '/auditoria' &&
+        pathname !== '/ingenieria-cloud' &&
+        pathname !== '/laboratorio' && <ExecutiveClosingCta />}
       <Footer />
       <CookieBanner />
     </div>
