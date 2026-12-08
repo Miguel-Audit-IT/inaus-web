@@ -346,8 +346,8 @@ export const CLIENT_PROFILES: ClientProfileItem[] = [
     title: 'Contabilidad y Análisis Tributario',
     subtitle: 'Orden contable continuo y prevención tributaria',
     description:
-      'Ideal para empresas que buscan llevar su contabilidad al día y validar sus datos tributarios antes de enfrentar observaciones.',
-    scopeNote: 'Bolivia (CAUB / CAULP · 100% digital vía DigitalConta SaaS o presencial en La Paz).',
+      'Contabilidad al día y validación preventiva de datos fiscales antes de cada declaración.',
+    scopeNote: 'Bolivia · CAUB / CAULP · Remoto digital o La Paz',
     areaValue: 'Contabilidad y Análisis Tributario',
     defaultMessage:
       'Hola INAUS, necesito apoyo en Contabilidad y Análisis Tributario para ordenar nuestros registros y prevenir contingencias.',
@@ -359,8 +359,8 @@ export const CLIENT_PROFILES: ClientProfileItem[] = [
     title: 'Auditoría (Operativa, Forense o de Sistemas)',
     subtitle: 'Control interno, evidencia y revisión independiente',
     description:
-      'Para organizaciones que requieren evaluar procesos operativos, investigar anomalías con trazabilidad o auditar controles y seguridad TI.',
-    scopeNote: 'Control interno y Auditoría de Sistemas desde Calama; Auditoría Colegiada en Bolivia.',
+      'Revisión independiente de procesos, trazabilidad de anomalías y controles de seguridad TI.',
+    scopeNote: 'Control interno y TI desde Calama · Colegiada en Bolivia',
     areaValue: 'Auditoría (Operativa, Forense o de Sistemas)',
     defaultMessage:
       'Hola INAUS, requiero evaluar una Auditoría (Operativa, Forense o de Sistemas) para nuestra organización.',
@@ -372,8 +372,8 @@ export const CLIENT_PROFILES: ClientProfileItem[] = [
     title: 'Sistema / Software (Listo o a la Medida)',
     subtitle: 'Área de Desarrollo Informático',
     description:
-      'Para empresas y contratistas que necesitan un sistema ya listo para operar o un desarrollo a la medida para automatizar y controlar su negocio.',
-    scopeNote: 'Base operativa y tecnológica en Calama, Chile (cobertura regional remota).',
+      'Implementación rápida de un sistema listo o desarrollo a la medida para automatizar su operación.',
+    scopeNote: 'Base tecnológica en Calama · Cobertura regional remota',
     areaValue: 'Sistema / Software (Listo o a la Medida)',
     defaultMessage:
       'Hola INAUS, busco implementar un sistema (ya listo o a la medida) para apoyar y automatizar nuestra operación.',

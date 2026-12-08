@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   AlertCircle,
   ArrowRight,
@@ -23,22 +23,28 @@ interface AreaConfig {
   id: ContactAreaId;
   title: string;
   subtitle: string;
+  formEyebrow: string;
   icon: React.ComponentType<{ className?: string }>;
   subLabel: string;
   subOptions: { value: string; label: string }[];
   defaultCountry: string;
   countryOptions: { value: string; label: string }[];
   submitLabel: string;
+  whatsappLabel: string;
+  whatsappNode: 'CL' | 'BO';
+  defaultMessage: string;
   messagePlaceholder: string;
-  sideImage: string;
-  sideImageAlt: string;
+  emailPlaceholder: string;
 }
+
+const EXECUTIVE_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 const AREA_CONFIGS: Record<ContactAreaId, AreaConfig> = {
   auditoria: {
     id: 'auditoria',
-    title: 'Auditoría y Contabilidad',
-    subtitle: 'Bolivia · CAUB/CAULP',
+    title: 'Contabilidad y Auditoría',
+    subtitle: 'Bolivia · CAUB / CAULP',
+    formEyebrow: 'Formulario dedicado · Contabilidad, Tributos y Auditoría (Bolivia)',
     icon: Calculator,
     subLabel: 'Servicio requerido',
     subOptions: [
@@ -60,16 +66,20 @@ const AREA_CONFIGS: Record<ContactAreaId, AreaConfig> = {
         label: 'Empresa Extranjera / Inversionista en Bolivia',
       },
     ],
-    submitLabel: 'Solicitar Evaluación Contable o Auditoría',
+    submitLabel: 'Solicitar Evaluación',
+    whatsappLabel: 'WhatsApp Bolivia',
+    whatsappNode: 'BO',
+    defaultMessage:
+      'Hola, quiero conversar sobre contabilidad, análisis tributario o auditoría.',
     messagePlaceholder:
       'Cuéntenos brevemente sobre su empresa en Bolivia y el servicio que necesita...',
-    sideImage: 'img/tech_auditoria.png',
-    sideImageAlt: 'Auditoría y Contabilidad Colegiada en Bolivia',
+    emailPlaceholder: 'nombre@empresa.bo',
   },
   software: {
     id: 'software',
     title: 'Desarrollo Informático',
     subtitle: 'Sistemas listos o a la medida',
+    formEyebrow: 'Formulario dedicado · Área de Desarrollo Informático',
     icon: Code2,
     subLabel: 'Tipo de solución',
     subOptions: [
@@ -84,43 +94,50 @@ const AREA_CONFIGS: Record<ContactAreaId, AreaConfig> = {
       { value: 'Operación Binacional (Chile + Bolivia)', label: 'Binacional (Chile + Bolivia)' },
       { value: 'Otro país / Remoto Internacional', label: 'Otro país / Remoto Internacional' },
     ],
-    submitLabel: 'Solicitar Evaluación de Software',
+    submitLabel: 'Solicitar Evaluación',
+    whatsappLabel: 'WhatsApp Desarrollo',
+    whatsappNode: 'CL',
+    defaultMessage:
+      'Hola, quiero consultar por un sistema listo o un desarrollo a la medida.',
     messagePlaceholder:
       'Describa el proceso que desea sistematizar, automatizar o integrar...',
-    sideImage: 'img/tech_terminal.png',
-    sideImageAlt: 'Área de Desarrollo Informático INAUS',
+    emailPlaceholder: 'nombre@empresa.cl',
   },
   lab: {
     id: 'lab',
-    title: 'INAUS Lab (Gama Alta)',
-    subtitle: 'Smartphones, Laptops/MacBook, PCs y Rescate',
+    title: 'INAUS Lab',
+    subtitle: 'Equipos y rescate · Calama',
+    formEyebrow: 'Formulario dedicado · INAUS Lab (Calama, Chile)',
     icon: Cpu,
     subLabel: 'Tipo de equipo',
     subOptions: [
-      { value: 'Smartphone Gama Alta', label: 'Smartphone Gama Alta' },
+      { value: 'Smartphone', label: 'Smartphone' },
       { value: 'Laptop / MacBook', label: 'Laptop / MacBook' },
       { value: 'PC / Workstation', label: 'PC / Workstation' },
-      { value: 'Microsoldadura / Rescate de Datos', label: 'Microsoldadura / Rescate de Datos' },
+      { value: 'Rescate de Datos', label: 'Rescate de Datos' },
     ],
     defaultCountry: 'Chile (Calama)',
     countryOptions: [{ value: 'Chile (Calama)', label: 'Chile (Calama)' }],
     submitLabel: 'Agendar Diagnóstico en Lab',
+    whatsappLabel: 'WhatsApp Lab',
+    whatsappNode: 'CL',
+    defaultMessage: 'Hola, quiero coordinar la revisión de mi equipo en INAUS Lab.',
     messagePlaceholder:
       'Indique la marca, modelo exacto del equipo y la falla principal que presenta...',
-    sideImage: 'img/hardware_sandbox.png',
-    sideImageAlt: 'INAUS Lab · Microelectrónica y Reparación de Gama Alta en Calama',
+    emailPlaceholder: 'nombre@correo.cl',
   },
   general: {
     id: 'general',
-    title: 'Consulta General / Derechos ARSOP+',
-    subtitle: 'Atención institucional y privacidad',
+    title: 'Consulta General / Privacidad',
+    subtitle: 'Consultas institucionales y derechos ARSOP+',
+    formEyebrow: 'Formulario secundario · Consulta General y Privacidad (Ley N° 21.719)',
     icon: ShieldCheck,
     subLabel: 'Motivo de la consulta',
     subOptions: [
-      { value: 'Consulta Institucional General', label: 'Consulta Institucional General' },
+      { value: 'Consulta General', label: 'Consulta General' },
       {
-        value: 'Ejercicio de Derechos ARSOP+ (Ley N° 21.719)',
-        label: 'Ejercicio de Derechos ARSOP+ (Ley N° 21.719)',
+        value: 'Privacidad y datos personales (ARSOP+)',
+        label: 'Privacidad y datos personales (ARSOP+)',
       },
       { value: 'INAUS Academy / Capacitación', label: 'INAUS Academy / Capacitación' },
     ],
@@ -132,19 +149,22 @@ const AREA_CONFIGS: Record<ContactAreaId, AreaConfig> = {
       { value: 'Otro país / Remoto Internacional', label: 'Otro país / Remoto Internacional' },
     ],
     submitLabel: 'Enviar Consulta',
+    whatsappLabel: 'WhatsApp Directo',
+    whatsappNode: 'CL',
+    defaultMessage: 'Hola, me gustaría realizar una consulta general.',
     messagePlaceholder:
-      'Describa su consulta general o solicitud de derechos ARSOP+...',
-    sideImage: 'img/tech_terminal.png',
-    sideImageAlt: 'Operaciones y Consultoría INAUS',
+      'Describa su consulta general o solicitud de privacidad y datos personales...',
+    emailPlaceholder: 'nombre@empresa.cl',
   },
 };
 
-const AREA_LIST: AreaConfig[] = [
+const PRIMARY_AREAS: AreaConfig[] = [
   AREA_CONFIGS.auditoria,
   AREA_CONFIGS.software,
   AREA_CONFIGS.lab,
-  AREA_CONFIGS.general,
 ];
+
+const ALL_AREAS: AreaConfig[] = [...PRIMARY_AREAS, AREA_CONFIGS.general];
 
 function resolveInitialFromParams(searchParams: URLSearchParams): {
   area: ContactAreaId;
@@ -204,9 +224,9 @@ function resolveInitialFromParams(searchParams: URLSearchParams): {
     } else if (rawEquipo.includes('pc') || rawEquipo.includes('workstation')) {
       subOption = 'PC / Workstation';
     } else if (rawEquipo.includes('micro') || rawEquipo.includes('rescate')) {
-      subOption = 'Microsoldadura / Rescate de Datos';
+      subOption = 'Rescate de Datos';
     } else {
-      subOption = 'Smartphone Gama Alta';
+      subOption = 'Smartphone';
     }
   } else if (area === 'auditoria') {
     if (rawSub === 'empresa') {
@@ -226,11 +246,11 @@ function resolveInitialFromParams(searchParams: URLSearchParams): {
     }
   } else if (area === 'general') {
     if (rawArea.includes('arsop') || rawArea.includes('privacidad')) {
-      subOption = 'Ejercicio de Derechos ARSOP+ (Ley N° 21.719)';
+      subOption = 'Privacidad y datos personales (ARSOP+)';
     } else if (rawArea.includes('academy')) {
       subOption = 'INAUS Academy / Capacitación';
     } else {
-      subOption = 'Consulta Institucional General';
+      subOption = 'Consulta General';
     }
   }
 
@@ -245,7 +265,9 @@ function resolveInitialFromParams(searchParams: URLSearchParams): {
     }
   }
 
-  return { area, subOption, country, message: rawMessage };
+  const message = rawMessage.trim() ? rawMessage : config.defaultMessage;
+
+  return { area, subOption, country, message };
 }
 
 export const Contacto: React.FC = () => {
@@ -261,6 +283,7 @@ export const Contacto: React.FC = () => {
   const [nombre, setNombre] = useState('');
   const [email, setEmail] = useState('');
   const [mensaje, setMensaje] = useState(initial.message);
+  const [isMessageCustomized, setIsMessageCustomized] = useState(false);
 
   // Checkboxes granulares desmarcados por defecto (Privacy by Design - Ley N° 21.719)
   const [consentService, setConsentService] = useState(false);
@@ -276,9 +299,8 @@ export const Contacto: React.FC = () => {
     setActiveArea(resolved.area);
     setSubOption(resolved.subOption);
     setPais(resolved.country);
-    if (resolved.message) {
-      setMensaje(resolved.message);
-    }
+    setMensaje(resolved.message);
+    setIsMessageCustomized(false);
   }, [searchParams]);
 
   const currentConfig = AREA_CONFIGS[activeArea];
@@ -292,6 +314,25 @@ export const Contacto: React.FC = () => {
         : nextConfig.subOptions[0].value
     );
     setPais(nextConfig.defaultCountry);
+    setStatus('idle');
+    setFeedback('');
+
+    // Si el usuario no escribió un texto personalizado (o lo dejó vacío), actualiza al mensaje base del área
+    if (!isMessageCustomized || !mensaje.trim()) {
+      setMensaje(nextConfig.defaultMessage);
+      setIsMessageCustomized(false);
+    }
+  };
+
+  const handleMessageChange = (value: string) => {
+    setMensaje(value);
+    const trimmed = value.trim();
+    if (!trimmed) {
+      setIsMessageCustomized(false);
+      return;
+    }
+    const matchesAnyDefault = ALL_AREAS.some((cfg) => cfg.defaultMessage === trimmed);
+    setIsMessageCustomized(!matchesAnyDefault);
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -342,6 +383,7 @@ export const Contacto: React.FC = () => {
         setNombre('');
         setEmail('');
         setMensaje('');
+        setIsMessageCustomized(false);
         setConsentService(false);
         setConsentMarketing(false);
       } else {
@@ -356,33 +398,43 @@ export const Contacto: React.FC = () => {
     }
   };
 
-  const highlightChile = activeArea === 'lab';
-  const highlightBolivia = activeArea === 'auditoria';
-
-  const whatsappChileMsg =
-    activeArea === 'lab'
-      ? `Hola INAUS Lab, necesito agendar diagnóstico para ${subOption} en Calama.`
-      : activeArea === 'software'
-        ? `Hola INAUS Chile, quiero evaluar una solución de ${subOption}.`
-        : 'Hola INAUS Chile, solicito agendar una evaluación ejecutiva.';
-
-  const whatsappBoliviaMsg =
+  // WhatsApp contextual sincronizado con el área activa, el servicio/equipo y el país seleccionado
+  const resolvedWhatsAppNode: 'CL' | 'BO' =
     activeArea === 'auditoria'
-      ? `Hola INAUS Bolivia, solicito evaluación para ${subOption} con respaldo CAUB/CAULP.`
-      : 'Hola INAUS Bolivia, solicito agendar una evaluación ejecutiva.';
+      ? 'BO'
+      : activeArea === 'lab'
+        ? 'CL'
+        : pais.toLowerCase().includes('bolivia') && !pais.toLowerCase().includes('chile')
+          ? 'BO'
+          : 'CL';
+
+  const contextualWhatsAppMessage = (() => {
+    if (activeArea === 'lab') {
+      return `Hola INAUS Lab, quiero coordinar la revisión de mi equipo (${subOption}) en Calama.`;
+    }
+    if (activeArea === 'auditoria') {
+      return `Hola INAUS Bolivia, quiero consultar por ${subOption} (${pais}).`;
+    }
+    if (activeArea === 'software') {
+      return `Hola INAUS, quiero consultar por ${subOption} en el Área de Desarrollo Informático (${pais}).`;
+    }
+    return `Hola INAUS, me gustaría realizar una consulta sobre ${subOption}.`;
+  })();
+
+  const contextualWhatsAppHref = buildWhatsAppUrl(resolvedWhatsAppNode, contextualWhatsAppMessage);
 
   return (
     <div className="hyphens-none break-normal py-14">
       <SeoHead
         title="Contacto Institucional — Evaluación Directa y Confidencial"
-        description="Contacta a INAUS Technologies según el área que necesitas: Auditoría y Contabilidad en Bolivia, Desarrollo Informático, INAUS Lab en Calama o Derechos ARSOP+."
+        description="Contacta a INAUS Technologies según el área que necesitas: Contabilidad y Auditoría en Bolivia, Desarrollo Informático o INAUS Lab en Calama."
         path="/contacto"
       />
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
+          transition={{ duration: 0.45, ease: EXECUTIVE_EASE }}
           className="max-w-3xl"
         >
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#A68868] dark:text-[#E3C39D]">
@@ -399,37 +451,37 @@ export const Contacto: React.FC = () => {
         </motion.div>
 
         <div className="mt-10 grid gap-8 lg:grid-cols-12">
-          {/* Columna Formulario */}
+          {/* Columna Formulario Dedicado */}
           <div className="obsidian-card rounded-2xl p-6 sm:p-8 lg:col-span-7">
             <h2 className="font-serif text-2xl font-medium text-[#071739] dark:text-[#F8FAFC]">
-              ¿En qué área podemos ayudarle?
+              Elija el área de atención
             </h2>
             <p className="mt-1 text-xs text-[#4B6382] dark:text-[#A4B5C4]">
-              Respetamos su privacidad desde el primer contacto (Ley N° 21.719): solo solicitamos
-              los datos estrictamente necesarios para responderle.
+              Cada área despliega solo los campos necesarios para responderle con precisión (Ley N°
+              21.719).
             </p>
 
-            {/* Selector Único de 4 Áreas */}
-            <div className="mt-5" role="radiogroup" aria-label="Área de atención">
-              <div className="grid gap-2.5 sm:grid-cols-2">
-                {AREA_LIST.map((area) => {
+            {/* Selector Principal de 3 Áreas Dedicadas */}
+            <div className="mt-5" role="tablist" aria-label="Área principal de atención">
+              <div className="grid gap-2.5 sm:grid-cols-3">
+                {PRIMARY_AREAS.map((area) => {
                   const Icon = area.icon;
                   const isActive = activeArea === area.id;
                   return (
                     <button
                       key={area.id}
                       type="button"
-                      role="radio"
-                      aria-checked={isActive}
+                      role="tab"
+                      aria-selected={isActive}
                       onClick={() => handleSelectArea(area.id)}
-                      className={`flex items-start gap-3 rounded-xl border p-3.5 text-left transition-all duration-200 ${
+                      className={`flex flex-col items-start gap-2.5 rounded-xl border p-3.5 text-left transition-all duration-200 ${
                         isActive
                           ? 'border-[#071739] bg-[#071739] text-white shadow-sm dark:border-[#E3C39D] dark:bg-[#E3C39D] dark:text-[#071739]'
                           : 'border-[#CDD5DB] bg-[#F8FAFC] text-[#071739] hover:border-[#A68868] dark:border-[rgba(205,213,219,0.2)] dark:bg-[#071739] dark:text-[#F8FAFC] dark:hover:border-[#E3C39D]/70'
                       }`}
                     >
                       <span
-                        className={`mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border ${
+                        className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border ${
                           isActive
                             ? 'border-white/20 bg-white/10 text-[#E3C39D] dark:border-[#071739]/20 dark:bg-[#071739]/10 dark:text-[#071739]'
                             : 'border-[#CDD5DB] bg-white text-[#A68868] dark:border-[rgba(205,213,219,0.18)] dark:bg-[#0C214D] dark:text-[#E3C39D]'
@@ -442,11 +494,10 @@ export const Contacto: React.FC = () => {
                           {area.title}
                         </span>
                         <span
-                          className={`mt-0.5 block text-[11px] leading-snug ${
-                            isActive
-                              ? 'text-[#CDD5DB] dark:text-[#071739]/80'
-                              : 'text-[#4B6382] dark:text-[#A4B5C4]'
-                          }`}
+                          className={`mt-0.5 block text-[11px] leading-snug ${isActive
+                            ? 'text-[#CDD5DB] dark:text-[#071739]/80'
+                            : 'text-[#4B6382] dark:text-[#A4B5C4]'
+                            }`}
                         >
                           {area.subtitle}
                         </span>
@@ -455,6 +506,38 @@ export const Contacto: React.FC = () => {
                   );
                 })}
               </div>
+            </div>
+
+            {/* Acceso secundario discreto para Consulta General / Privacidad */}
+            <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-b border-[#CDD5DB]/70 pb-4 text-xs dark:border-[rgba(205,213,219,0.14)]">
+              {activeArea === 'general' ? (
+                <>
+                  <span className="inline-flex items-center gap-1.5 font-medium text-[#071739] dark:text-[#E3C39D]">
+                    <ShieldCheck className="h-3.5 w-3.5 text-[#A68868] dark:text-[#E3C39D]" />
+                    Vista activa: Consulta General / Privacidad (ARSOP+)
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => handleSelectArea('auditoria')}
+                    className="font-semibold text-[#A68868] underline underline-offset-2 transition-colors hover:text-[#071739] dark:text-[#E3C39D] dark:hover:text-white"
+                  >
+                    Volver a las 3 áreas principales
+                  </button>
+                </>
+              ) : (
+                <>
+                  <span className="text-[#4B6382] dark:text-[#A4B5C4]">
+                    ¿Necesita una consulta general o ejercer derechos de privacidad (ARSOP+)?
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => handleSelectArea('general')}
+                    className="font-semibold text-[#071739] underline decoration-[#A68868] underline-offset-2 transition-colors hover:text-[#A68868] dark:text-[#E3C39D] dark:hover:text-white"
+                  >
+                    Consulta General / Privacidad
+                  </button>
+                </>
+              )}
             </div>
 
             <form onSubmit={handleSubmit} className="mt-6 space-y-5">
@@ -470,60 +553,79 @@ export const Contacto: React.FC = () => {
                 aria-hidden="true"
               />
 
-              {/* Campos dinámicos según el área activa */}
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div>
-                  <label
-                    htmlFor="sub-option"
-                    className="mb-1.5 block text-xs font-semibold text-[#071739] dark:text-[#CDD5DB]"
-                  >
-                    {currentConfig.subLabel}
-                  </label>
-                  <select
-                    id="sub-option"
-                    value={subOption}
-                    onChange={(e) => setSubOption(e.target.value)}
-                    className="w-full truncate rounded-lg border border-[#CDD5DB] bg-[#F8FAFC] py-2.5 pl-3.5 pr-10 text-sm text-[#071739] focus:border-[#071739] focus:outline-none dark:border-[rgba(205,213,219,0.2)] dark:bg-[#071739] dark:text-[#F8FAFC] dark:focus:border-[#E3C39D]"
-                  >
-                    {currentConfig.subOptions.map((opt) => (
-                      <option key={opt.value} value={opt.value}>
-                        {opt.label}
-                      </option>
-                    ))}
-                  </select>
-                </div>
+              {/* Encabezado y campos dedicados del área activa */}
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeArea}
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={prefersReducedMotion ? undefined : { opacity: 0, y: -4 }}
+                  transition={{ duration: 0.22, ease: EXECUTIVE_EASE }}
+                  className="space-y-4"
+                >
+                  <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#A68868] dark:text-[#E3C39D]">
+                    {currentConfig.formEyebrow}
+                  </p>
 
-                <div>
-                  <label
-                    htmlFor="pais"
-                    className="mb-1.5 block text-xs font-semibold text-[#071739] dark:text-[#CDD5DB]"
-                  >
-                    {activeArea === 'lab' ? 'Ubicación del laboratorio' : 'País / Modalidad'}
-                  </label>
-                  {activeArea === 'lab' ? (
-                    <div
-                      id="pais"
-                      className="flex items-center gap-2 rounded-lg border border-[#A68868]/45 bg-[#F8FAFC] px-3.5 py-2.5 text-sm font-medium text-[#071739] dark:border-[#E3C39D]/40 dark:bg-[#071739] dark:text-[#F8FAFC]"
-                    >
-                      <MapPin className="h-4 w-4 shrink-0 text-[#A68868] dark:text-[#E3C39D]" />
-                      <span>Chile (Calama)</span>
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <div>
+                      <label
+                        htmlFor="sub-option"
+                        className="mb-1.5 block text-xs font-semibold text-[#071739] dark:text-[#CDD5DB]"
+                      >
+                        {currentConfig.subLabel}
+                      </label>
+                      <select
+                        id="sub-option"
+                        value={subOption}
+                        onChange={(e) => setSubOption(e.target.value)}
+                        className="w-full truncate rounded-lg border border-[#CDD5DB] bg-[#F8FAFC] py-2.5 pl-3.5 pr-10 text-sm text-[#071739] focus:border-[#071739] focus:outline-none dark:border-[rgba(205,213,219,0.2)] dark:bg-[#071739] dark:text-[#F8FAFC] dark:focus:border-[#E3C39D]"
+                      >
+                        {currentConfig.subOptions.map((opt) => (
+                          <option key={opt.value} value={opt.value}>
+                            {opt.label}
+                          </option>
+                        ))}
+                      </select>
                     </div>
-                  ) : (
-                    <select
-                      id="pais"
-                      value={pais}
-                      onChange={(e) => setPais(e.target.value)}
-                      className="w-full truncate rounded-lg border border-[#CDD5DB] bg-[#F8FAFC] py-2.5 pl-3.5 pr-10 text-sm text-[#071739] focus:border-[#071739] focus:outline-none dark:border-[rgba(205,213,219,0.2)] dark:bg-[#071739] dark:text-[#F8FAFC] dark:focus:border-[#E3C39D]"
-                    >
-                      {currentConfig.countryOptions.map((opt) => (
-                        <option key={opt.value} value={opt.value}>
-                          {opt.label}
-                        </option>
-                      ))}
-                    </select>
-                  )}
-                </div>
-              </div>
+
+                    <div>
+                      <label
+                        htmlFor="pais"
+                        className="mb-1.5 block text-xs font-semibold text-[#071739] dark:text-[#CDD5DB]"
+                      >
+                        {activeArea === 'lab'
+                          ? 'Atención presencial'
+                          : activeArea === 'auditoria'
+                            ? 'Modalidad en Bolivia'
+                            : 'País / Modalidad'}
+                      </label>
+                      {activeArea === 'lab' ? (
+                        <div
+                          id="pais"
+                          className="flex items-center gap-2 rounded-lg border border-[#A68868]/45 bg-[#F8FAFC] px-3.5 py-2.5 text-sm font-medium text-[#071739] dark:border-[#E3C39D]/40 dark:bg-[#071739] dark:text-[#F8FAFC]"
+                        >
+                          <MapPin className="h-4 w-4 shrink-0 text-[#A68868] dark:text-[#E3C39D]" />
+                          <span>Calama, Chile</span>
+                        </div>
+                      ) : (
+                        <select
+                          id="pais"
+                          value={pais}
+                          onChange={(e) => setPais(e.target.value)}
+                          className="w-full truncate rounded-lg border border-[#CDD5DB] bg-[#F8FAFC] py-2.5 pl-3.5 pr-10 text-sm text-[#071739] focus:border-[#071739] focus:outline-none dark:border-[rgba(205,213,219,0.2)] dark:bg-[#071739] dark:text-[#F8FAFC] dark:focus:border-[#E3C39D]"
+                        >
+                          {currentConfig.countryOptions.map((opt) => (
+                            <option key={opt.value} value={opt.value}>
+                              {opt.label}
+                            </option>
+                          ))}
+                        </select>
+                      )}
+                    </div>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
@@ -559,7 +661,7 @@ export const Contacto: React.FC = () => {
                     maxLength={120}
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder={activeArea === 'auditoria' ? 'nombre@empresa.bo' : 'nombre@empresa.cl'}
+                    placeholder={currentConfig.emailPlaceholder}
                     className="w-full rounded-lg border border-[#CDD5DB] bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-[#071739] placeholder:text-[#4B6382]/60 focus:border-[#071739] focus:outline-none dark:border-[rgba(205,213,219,0.2)] dark:bg-[#071739] dark:text-[#F8FAFC] dark:placeholder:text-[#A4B5C4]/60 dark:focus:border-[#E3C39D]"
                   />
                 </div>
@@ -578,7 +680,7 @@ export const Contacto: React.FC = () => {
                   rows={4}
                   maxLength={2000}
                   value={mensaje}
-                  onChange={(e) => setMensaje(e.target.value)}
+                  onChange={(e) => handleMessageChange(e.target.value)}
                   placeholder={currentConfig.messagePlaceholder}
                   className="w-full resize-none rounded-lg border border-[#CDD5DB] bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-[#071739] placeholder:text-[#4B6382]/60 focus:border-[#071739] focus:outline-none dark:border-[rgba(205,213,219,0.2)] dark:bg-[#071739] dark:text-[#F8FAFC] dark:placeholder:text-[#A4B5C4]/60 dark:focus:border-[#E3C39D]"
                 />
@@ -633,11 +735,10 @@ export const Contacto: React.FC = () => {
               {feedback && (
                 <div
                   role="status"
-                  className={`flex items-start gap-2 rounded-xl border p-3.5 text-xs ${
-                    status === 'success'
-                      ? 'border-emerald-600/40 bg-emerald-600/10 text-emerald-800 dark:text-emerald-300'
-                      : 'border-red-600/40 bg-red-600/10 text-red-800 dark:text-red-300'
-                  }`}
+                  className={`flex items-start gap-2 rounded-xl border p-3.5 text-xs ${status === 'success'
+                    ? 'border-emerald-600/40 bg-emerald-600/10 text-emerald-800 dark:text-emerald-300'
+                    : 'border-red-600/40 bg-red-600/10 text-red-800 dark:text-red-300'
+                    }`}
                 >
                   {status === 'success' ? (
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
@@ -648,22 +749,37 @@ export const Contacto: React.FC = () => {
                 </div>
               )}
 
+              {/* Acciones: Envío por Formulario + WhatsApp Contextual del Área */}
               <div>
-                <button
-                  type="submit"
-                  disabled={status === 'submitting' || !consentService}
-                  className={`inline-flex w-full items-center justify-center gap-2 rounded-lg px-5 py-3.5 font-sans text-sm font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-[#A68868] ${
-                    consentService && status !== 'submitting'
-                      ? 'bg-[#071739] text-white shadow-md hover:bg-[#0C214D] dark:bg-[#E3C39D] dark:text-[#071739] dark:hover:bg-[#A68868]'
-                      : 'cursor-not-allowed bg-[#071739]/60 text-white opacity-50 dark:bg-[#E3C39D]/50 dark:text-[#071739]'
-                  }`}
-                >
-                  {status === 'submitting' ? 'Enviando solicitud...' : currentConfig.submitLabel}
-                  <ArrowRight className="h-4 w-4" />
-                </button>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <button
+                    type="submit"
+                    disabled={status === 'submitting' || !consentService}
+                    className={`group inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg px-5 py-3 font-sans text-sm font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-[#A68868] ${
+                      consentService && status !== 'submitting'
+                        ? 'bg-[#071739] text-white shadow-md hover:bg-[#0C214D] dark:bg-[#E3C39D] dark:text-[#071739] dark:hover:bg-[#A68868]'
+                        : 'cursor-not-allowed bg-[#071739]/60 text-white opacity-50 dark:bg-[#E3C39D]/50 dark:text-[#071739]'
+                    }`}
+                  >
+                    {status === 'submitting' ? 'Enviando solicitud...' : currentConfig.submitLabel}
+                    <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                  </button>
+
+                  <a
+                    href={contextualWhatsAppHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-copper-outline min-h-[46px] w-full px-5 py-3 text-sm"
+                  >
+                    <MessageSquare className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                    {currentConfig.whatsappLabel}
+                  </a>
+                </div>
+
                 {!consentService && (
-                  <p className="mt-2 text-center text-xs text-[#4B6382] dark:text-[#A4B5C4]">
-                    Acepte la Política de Privacidad para habilitar el envío
+                  <p className="mt-2 text-xs text-[#4B6382] dark:text-[#A4B5C4]">
+                    Acepte la Política de Privacidad para habilitar el envío por formulario, o
+                    escríbanos directamente por WhatsApp.
                   </p>
                 )}
               </div>
@@ -672,19 +788,9 @@ export const Contacto: React.FC = () => {
 
           {/* Columna Información */}
           <div className="space-y-6 lg:col-span-5">
-            <div className="obsidian-card overflow-hidden rounded-2xl p-3">
-              <img
-                loading="lazy"
-                src={assetUrl(currentConfig.sideImage)}
-                alt={currentConfig.sideImageAlt}
-                className="h-52 w-full rounded-xl object-cover object-top"
-              />
-            </div>
-
             <div className="obsidian-card space-y-4 rounded-2xl p-6">
               <div className="flex items-center gap-3 border-b border-[#CDD5DB] pb-4 dark:border-[rgba(205,213,219,0.14)]">
                 <img
-                  loading="lazy"
                   src={assetUrl('img/miguel_perfil.jpg')}
                   alt="Miguel Angel Jorge C."
                   className="h-12 w-12 rounded-full object-cover object-top"
@@ -707,7 +813,7 @@ export const Contacto: React.FC = () => {
                       Base Operativa y Lab (Chile)
                     </span>
                     <span className="text-xs text-[#4B6382] dark:text-[#CDD5DB]">
-                      Calama — Antofagasta, Chile
+                      Calama — Antofagasta, Chile · +56 9 2624 4266
                     </span>
                   </div>
                 </div>
@@ -715,10 +821,10 @@ export const Contacto: React.FC = () => {
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#A68868] dark:text-[#E3C39D]" />
                   <div>
                     <span className="block font-semibold text-[#071739] dark:text-[#F8FAFC]">
-                      Auditoría y Contabilidad (Bolivia)
+                      Contabilidad y Auditoría (Bolivia)
                     </span>
                     <span className="text-xs text-[#4B6382] dark:text-[#CDD5DB]">
-                      La Paz, Bolivia — Atención remota digital o presencial
+                      La Paz, Bolivia — Remoto digital o presencial · +591 6707 6448
                     </span>
                   </div>
                 </div>
@@ -730,52 +836,33 @@ export const Contacto: React.FC = () => {
                 </div>
               </div>
 
-              <div className="grid gap-2.5 pt-2">
-                <a
-                  href={buildWhatsAppUrl('CL', whatsappChileMsg)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={
-                    highlightChile
-                      ? 'btn-copper-primary w-full py-2.5 text-xs'
-                      : 'btn-copper-outline w-full py-2.5 text-xs'
-                  }
-                >
-                  <MessageSquare
-                    className={`h-3.5 w-3.5 ${
-                      highlightChile ? 'text-current' : 'text-emerald-600 dark:text-emerald-400'
-                    }`}
-                  />
-                  {highlightChile
-                    ? 'WhatsApp Chile · INAUS Lab (+56 9 2624 4266)'
-                    : 'WhatsApp Chile (+56 9 2624 4266)'}
-                </a>
-                <a
-                  href={buildWhatsAppUrl('BO', whatsappBoliviaMsg)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={
-                    highlightBolivia
-                      ? 'btn-copper-primary w-full py-2.5 text-xs'
-                      : 'btn-copper-outline w-full py-2.5 text-xs'
-                  }
-                >
-                  <MessageSquare
-                    className={`h-3.5 w-3.5 ${
-                      highlightBolivia ? 'text-current' : 'text-emerald-600 dark:text-emerald-400'
-                    }`}
-                  />
-                  {highlightBolivia
-                    ? 'WhatsApp Bolivia · CAUB/CAULP (+591 6707 6448)'
-                    : 'WhatsApp Bolivia (+591 6707 6448)'}
-                </a>
-              </div>
-
-              <div className="flex items-center gap-2 pt-2 text-xs text-[#4B6382] dark:text-[#A4B5C4]">
+              <div className="flex items-center gap-2 border-t border-[#CDD5DB]/70 pt-3 text-xs text-[#4B6382] dark:border-[rgba(205,213,219,0.12)] dark:text-[#A4B5C4]">
                 <ShieldCheck className="h-4 w-4 shrink-0 text-[#A68868] dark:text-[#E3C39D]" />
                 Política{' '}
                 <span className="font-mono text-xs">{PRIVACY_POLICY_VERSION}</span> · Ley N° 21.719
               </div>
+            </div>
+
+            {/* Bloque sobrio de Compromiso de Atención */}
+            <div className="rounded-2xl border border-[#E3C39D]/30 bg-[#071739] p-6 text-[#F8FAFC] dark:bg-[#0C214D]">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#E3C39D]">
+                Compromiso de Atención
+              </p>
+              <h3 className="mt-2 font-serif text-xl font-medium text-[#F8FAFC]">
+                Criterio profesional desde el primer contacto
+              </h3>
+              <ul className="mt-4 space-y-3 text-sm text-[#CDD5DB]">
+                {[
+                  'Respuesta directa sin intermediarios',
+                  'Confidencialidad desde el primer contacto',
+                  'Alcance claro antes de iniciar',
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-2.5">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#E3C39D]" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>
