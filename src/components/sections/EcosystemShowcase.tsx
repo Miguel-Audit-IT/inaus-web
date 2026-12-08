@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, GraduationCap, Layers } from 'lucide-react';
-import { assetUrl, SITE_LINKS } from '../../utils/assets';
+import { academyUrl, assetUrl, SITE_LINKS } from '../../utils/assets';
 
 export const EcosystemShowcase: React.FC = () => {
   return (
@@ -110,6 +110,15 @@ export const EcosystemShowcase: React.FC = () => {
                 Explorar los 6 Módulos
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
+              <a
+                href={academyUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-copper-outline py-2.5 text-xs"
+              >
+                Ir a la Plataforma
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
               <Link to="/perspectivas" className="btn-copper-outline py-2.5 text-xs">
                 Leer Research &amp; Informes
               </Link>

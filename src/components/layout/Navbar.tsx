@@ -1,28 +1,28 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { ChevronDown, Menu, Moon, Sun, X } from 'lucide-react';
+import { ArrowRight, ChevronDown, Globe, MapPin, Menu, Moon, Sun, X } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
 import { assetUrl } from '../../utils/assets';
 
 const SOLUTIONS_LINKS = [
   {
-    label: 'Ingeniería & Cloud',
-    description: 'Software, digitalización, infraestructura TI y operaciones',
+    label: 'Desarrollo Informático',
+    description: 'Software, digitalización, infraestructura TI y datos',
     to: '/ingenieria-cloud',
   },
   {
-    label: 'Auditoría 4.0',
-    description: 'Controles TI (ITGC), ISO 27001, Ley N° 21.719 y NIIF/IFRS',
+    label: 'Auditoría y Contabilidad',
+    description: 'Control interno TI, cumplimiento y auditoría colegiada',
     to: '/auditoria',
   },
   {
-    label: 'Hardware Lab',
+    label: 'INAUS Lab',
     description: 'Diagnóstico y reparación selectiva de electrónica',
     to: '/laboratorio',
   },
   {
     label: 'Perspectivas',
-    description: 'Informes técnicos y análisis normativo',
+    description: 'Informes técnicos y criterio normativo',
     to: '/perspectivas',
   },
 ];
@@ -32,7 +32,9 @@ export const Navbar: React.FC = () => {
   const { pathname } = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [solutionsOpen, setSolutionsOpen] = useState(false);
+  const [scopeOpen, setScopeOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const scopeRef = useRef<HTMLDivElement>(null);
 
   const isSolutionsActive =
     pathname === '/auditoria' ||
@@ -42,13 +44,18 @@ export const Navbar: React.FC = () => {
 
   useEffect(() => {
     setSolutionsOpen(false);
+    setScopeOpen(false);
     setMobileOpen(false);
   }, [pathname]);
 
   useEffect(() => {
     const handleOutsideClick = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+      const target = event.target as Node;
+      if (dropdownRef.current && !dropdownRef.current.contains(target)) {
         setSolutionsOpen(false);
+      }
+      if (scopeRef.current && !scopeRef.current.contains(target)) {
+        setScopeOpen(false);
       }
     };
     document.addEventListener('mousedown', handleOutsideClick);
@@ -146,8 +153,75 @@ export const Navbar: React.FC = () => {
           </NavLink>
         </nav>
 
-        {/* Acciones: Toggle Tema + Portal Clientes (secundario/outline) */}
-        <div className="flex shrink-0 items-center gap-2.5">
+        {/* Acciones: Desplegable Ubicación/Alcance + Toggle Tema + Contacto */}
+        <div className="flex shrink-0 items-center gap-2">
+          {/* Botón compacto de Ubicación / Alcance */}
+          <div ref={scopeRef} className="relative">
+            <button
+              type="button"
+              aria-expanded={scopeOpen}
+              aria-label="Ver ubicación y alcance regional (Chile y Bolivia)"
+              onClick={() => setScopeOpen((prev) => !prev)}
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#CDD5DB] bg-white px-2.5 text-xs font-medium text-[#071739] transition-colors hover:border-[#071739] dark:border-[rgba(205,213,219,0.2)] dark:bg-[#0C214D] dark:text-[#E3C39D] dark:hover:border-[#E3C39D]"
+            >
+              <Globe className="h-4 w-4 text-[#A68868] dark:text-[#E3C39D]" />
+              <span className="hidden xl:inline">CL · BO</span>
+              <ChevronDown
+                className={`h-3.5 w-3.5 transition-transform ${scopeOpen ? 'rotate-180' : ''}`}
+              />
+            </button>
+
+            {scopeOpen && (
+              <div className="absolute right-0 top-full z-50 w-80 pt-2">
+                <div className="rounded-xl border border-[#CDD5DB] bg-white p-3 shadow-xl dark:border-[rgba(205,213,219,0.18)] dark:bg-[#0C214D]">
+                  <p className="px-2 pb-2 text-xs font-semibold uppercase tracking-wider text-[#A68868] dark:text-[#E3C39D]">
+                    Ubicación y Alcance
+                  </p>
+
+                  <div className="space-y-2">
+                    <Link
+                      to="/contacto?jurisdiccion=Chile%20(SII%20%2F%20IFRS%20%2F%20Ley%2021.719)"
+                      className="block rounded-lg border border-[#CDD5DB]/70 bg-[#F8FAFC] p-3 transition-colors hover:border-[#A68868] dark:border-[rgba(205,213,219,0.14)] dark:bg-[#071739] dark:hover:border-[#E3C39D]/50"
+                    >
+                      <span className="flex items-center gap-1.5 text-xs font-semibold text-[#071739] dark:text-[#F8FAFC]">
+                        <MapPin className="h-3.5 w-3.5 text-[#A68868] dark:text-[#E3C39D]" />
+                        Calama, Chile
+                      </span>
+                      <span className="mt-1 block text-xs leading-relaxed text-[#4B6382] dark:text-[#CDD5DB]">
+                        Base tecnológica, software, digitalización, infraestructura TI y control
+                        interno.
+                      </span>
+                    </Link>
+
+                    <Link
+                      to="/contacto?jurisdiccion=Bolivia%20(SIN%20%2F%20NIIF%20%2F%20CAUB)"
+                      className="block rounded-lg border border-[#CDD5DB]/70 bg-[#F8FAFC] p-3 transition-colors hover:border-[#A68868] dark:border-[rgba(205,213,219,0.14)] dark:bg-[#071739] dark:hover:border-[#E3C39D]/50"
+                    >
+                      <span className="flex items-center gap-1.5 text-xs font-semibold text-[#071739] dark:text-[#F8FAFC]">
+                        <MapPin className="h-3.5 w-3.5 text-[#A68868] dark:text-[#E3C39D]" />
+                        Bolivia (Atención Digital / La Paz)
+                      </span>
+                      <span className="mt-1 block text-xs leading-relaxed text-[#4B6382] dark:text-[#CDD5DB]">
+                        Contabilidad formal y auditoría colegiada (CAUB/CAULP), con acceso rápido a
+                        contacto.
+                      </span>
+                    </Link>
+                  </div>
+
+                  <div className="mt-2.5 border-t border-[#CDD5DB]/70 px-2 pt-2.5 dark:border-[rgba(205,213,219,0.12)]">
+                    <Link
+                      to="/nodos"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#071739] hover:text-[#A68868] dark:text-[#E3C39D] dark:hover:text-[#F8FAFC]"
+                    >
+                      Ver detalle de presencia regional
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+
           <button
             type="button"
             onClick={toggleTheme}

@@ -18,11 +18,16 @@
     font-weight: 500;
     letter-spacing: -0.02em;
   }
+
+  a:focus-visible,
+  button:focus-visible {
+    @apply outline-none ring-2 ring-[#A68868] ring-offset-2 ring-offset-[#F8FAFC] dark:ring-[#E3C39D] dark:ring-offset-[#071739];
+  }
 }
 
 @layer utilities {
   .obsidian-card {
-    @apply border border-[#CDD5DB] bg-white shadow-executive transition-colors dark:border-[rgba(205,213,219,0.14)] dark:bg-[#0C214D] dark:shadow-none;
+    @apply border border-[#CDD5DB] bg-white shadow-executive transition-colors duration-200 dark:border-[rgba(205,213,219,0.14)] dark:bg-[#0C214D] dark:shadow-none;
   }
 
   .copper-accent-text {
@@ -33,12 +38,25 @@
     @apply inline-flex items-center gap-2 rounded-full border border-[#CDD5DB] bg-[#F8FAFC] px-3.5 py-1 font-sans text-xs font-medium tracking-wide text-[#4B6382] dark:border-[rgba(205,213,219,0.2)] dark:bg-[#0C214D] dark:text-[#E3C39D];
   }
 
+  /* Botones unificados: misma altura mínima, radio sobrio, transición suave y focus-visible claro */
   .btn-copper-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-[#071739] px-5 py-3 font-sans text-sm font-semibold text-white transition-all hover:bg-[#0C214D] focus:outline-none focus:ring-2 focus:ring-[#A68868]/60 dark:bg-[#E3C39D] dark:text-[#071739] dark:hover:bg-[#A68868] dark:hover:text-[#071739];
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#071739] px-5 py-2.5 font-sans text-sm font-semibold text-white transition-all duration-200 hover:bg-[#0C214D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A68868] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F8FAFC] dark:bg-[#E3C39D] dark:text-[#071739] dark:hover:bg-[#A68868] dark:hover:text-[#071739] dark:focus-visible:ring-[#E3C39D] dark:focus-visible:ring-offset-[#071739];
   }
 
   .btn-copper-outline {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-[#071739]/25 bg-transparent px-5 py-3 font-sans text-sm font-semibold text-[#071739] transition-all hover:border-[#071739] hover:bg-[#071739]/5 focus:outline-none focus:ring-2 focus:ring-[#A68868]/50 dark:border-[rgba(205,213,219,0.28)] dark:text-[#F8FAFC] dark:hover:border-[#E3C39D] dark:hover:text-[#E3C39D];
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[#071739]/30 bg-transparent px-5 py-2.5 font-sans text-sm font-semibold text-[#071739] transition-all duration-200 hover:border-[#071739] hover:bg-[#071739]/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A68868] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F8FAFC] dark:border-[rgba(205,213,219,0.28)] dark:text-[#F8FAFC] dark:hover:border-[#E3C39D] dark:hover:text-[#E3C39D] dark:focus-visible:ring-[#E3C39D] dark:focus-visible:ring-offset-[#071739];
+  }
+
+  .editorial-link {
+    @apply inline-flex items-center gap-2 rounded font-sans text-sm font-semibold text-[#071739] transition-colors duration-200 hover:text-[#A68868] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A68868] focus-visible:ring-offset-2 dark:text-[#E3C39D] dark:hover:text-[#F8FAFC] dark:focus-visible:ring-[#E3C39D];
+  }
+
+  .editorial-section {
+    @apply py-20 lg:py-24;
+  }
+
+  .editorial-copy {
+    @apply max-w-[65ch] leading-[1.7];
   }
 
   .tech-grid-bg {

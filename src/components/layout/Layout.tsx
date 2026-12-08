@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 import { CookieBanner } from './CookieBanner';
+import { ExecutiveClosingCta } from '../sections/ExecutiveClosingCta';
 
 export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { pathname } = useLocation();
@@ -15,6 +16,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
     <div className="flex min-h-screen flex-col bg-[#F8FAFC] text-[#071739] transition-colors duration-300 dark:bg-[#071739] dark:text-[#F8FAFC]">
       <Navbar />
       <main className="flex-1">{children}</main>
+      {pathname !== '/contacto' && pathname !== '/auditoria' && <ExecutiveClosingCta />}
       <Footer />
       <CookieBanner />
     </div>

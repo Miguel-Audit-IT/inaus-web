@@ -7,7 +7,7 @@ export const CredentialsVault: React.FC = () => {
   const [selected, setSelected] = useState<CredentialItem | null>(null);
 
   return (
-    <section className="border-b border-[#CDD5DB] bg-white py-20 transition-colors dark:border-[rgba(205,213,219,0.14)] dark:bg-[#071739]">
+    <section className="editorial-section border-b border-[#CDD5DB] bg-white transition-colors dark:border-[rgba(205,213,219,0.14)] dark:bg-[#071739]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="grid items-center gap-12 lg:grid-cols-12">
           {/* Autoridad del Fundador */}
@@ -38,10 +38,9 @@ export const CredentialsVault: React.FC = () => {
             <h2 className="mt-2 font-serif text-3xl font-medium text-[#071739] dark:text-[#F8FAFC] sm:text-4xl">
               Respaldo colegiado y formación híbrida verificable
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#4B6382] dark:text-[#CDD5DB]">
-              Nuestros dictámenes, peritajes y arquitecturas combinan matrícula profesional vigente
-              ante el Colegio de Auditores de Bolivia (CAUB) y el Colegio Departamental de La Paz
-              (CAULP), con formación formal en Ingeniería en Informática en Chile (INACAP).
+            <p className="editorial-copy mt-3 text-sm text-[#4B6382] dark:text-[#CDD5DB]">
+              Matrícula profesional vigente (CAUB / CAULP) en Bolivia junto a Ingeniería en
+              Informática — INACAP (Chile).
             </p>
 
             {/* Títulos y Stack Técnico movidos desde el Hero */}

@@ -22,60 +22,60 @@ const PHASES: MethodologyPhase[] = [
   {
     code: '01',
     title: 'Diagnóstico',
-    subtitle: 'Comprender el proceso actual, el problema real y las necesidades de operación',
+    subtitle: 'Comprendemos el proceso actual, el problema real y sus riesgos.',
     description:
-      'Escuchamos a su equipo y levantamos cómo funciona hoy el proceso, dónde se pierden horas, qué datos faltan y qué riesgos operativos o normativos existen antes de escribir una sola línea de código.',
+      'Levantamos cómo opera hoy su equipo para detectar cuellos de botella y brechas de control.',
     highlights: [
-      'Levantamiento directo en terreno o remoto con quienes operan el proceso.',
-      'Identificación clara de cuellos de botella, reprocesos y riesgos de control.',
+      'Revisión directa en terreno o remota con su equipo.',
+      'Mapa claro de riesgos operativos y de cumplimiento.',
     ],
     icon: FileSearch,
   },
   {
     code: '02',
     title: 'Diseño',
-    subtitle: 'Definir alcance, propuesta técnica, arquitectura y criterios claros de éxito',
+    subtitle: 'Definimos alcance, arquitectura y criterios claros de éxito.',
     description:
-      'Traducimos el diagnóstico en una hoja de ruta concreta: arquitectura tecnológica, plazos realistas, entregables verificables y controles de trazabilidad acordados desde el inicio.',
+      'Acordamos una propuesta técnica concreta con plazos realistas y trazabilidad desde el inicio.',
     highlights: [
-      'Alcance técnico transparente sin sorpresas ni sobrecostos ocultos.',
-      'Diseño de datos, seguridad y trazabilidad alineado a su operación.',
+      'Alcance y entregables definidos sin sorpresas.',
+      'Arquitectura de datos y seguridad a la medida.',
     ],
     icon: Compass,
   },
   {
     code: '03',
     title: 'Implementación',
-    subtitle: 'Desarrollar, configurar, integrar y desplegar la solución acordada',
+    subtitle: 'Desarrollamos, integramos y desplegamos sin detener su operación.',
     description:
-      'Construimos y desplegamos el software, las automatizaciones o la infraestructura TI en ciclos ordenados y visibles, integrándonos con sus herramientas actuales sin detener el día a día.',
+      'Construimos el software o infraestructura en ciclos visibles e integrados a sus herramientas.',
     highlights: [
-      'Desarrollo modular en tecnologías probadas y despliegue seguro en nube o local.',
-      'Integración con formularios, bases de datos y sistemas existentes.',
+      'Desarrollo modular y despliegue seguro en nube o local.',
+      'Integración directa con sistemas y flujos actuales.',
     ],
     icon: Cpu,
   },
   {
     code: '04',
     title: 'Validación',
-    subtitle: 'Probar en entorno real, documentar, capacitar al equipo y verificar resultados',
+    subtitle: 'Probamos en entorno real, documentamos y capacitamos a su equipo.',
     description:
-      'No damos nada por terminado hasta comprobarlo funcionando con datos y usuarios reales. Entregamos documentación clara y capacitamos a su equipo para operar con autonomía.',
+      'Verificamos cada resultado con datos reales antes de cerrar, dejando operación autónoma.',
     highlights: [
-      'Pruebas operacionales en conjunto con su equipo y verificación de métricas.',
-      'Documentación práctica y sesiones de capacitación directa.',
+      'Pruebas conjuntas con usuarios y datos reales.',
+      'Documentación práctica y capacitación directa.',
     ],
     icon: ShieldCheck,
   },
   {
     code: '05',
     title: 'Soporte y evolución',
-    subtitle: 'Acompañamiento continuo, mantenimiento y mejoras según el acuerdo',
+    subtitle: 'Acompañamiento continuo, mantenimiento y mejoras según acuerdo.',
     description:
-      'Acompañamos la operación tras la puesta en marcha para mantener estabilidad, resolver incidentes oportunamente y evolucionar la plataforma a medida que su empresa crece.',
+      'Mantenemos la estabilidad de la plataforma y la evolucionamos al ritmo de su crecimiento.',
     highlights: [
-      'Mantenimiento preventivo, monitoreo y soporte cercano según SLA acordado.',
-      'Mejoras evolutivas guiadas por el uso real y nuevas metas del negocio.',
+      'Soporte preventivo y monitoreo según SLA.',
+      'Mejoras evolutivas guiadas por el uso real.',
     ],
     icon: LifeBuoy,
   },
@@ -98,8 +98,7 @@ export const MethodologySticky: React.FC = () => {
               Cómo trabajamos paso a paso
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-[#4B6382] dark:text-[#CDD5DB]">
-              Un proceso estructurado en cinco etapas para entregar soluciones tecnológicas útiles,
-              documentadas y trazables, sin burocracia innecesaria.
+              Cinco etapas claras para entregar soluciones útiles, documentadas y sin burocracia.
             </p>
 
             {/* Indicador dinámico de progreso de las 5 etapas */}

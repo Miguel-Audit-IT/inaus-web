@@ -36,14 +36,13 @@ export const InteractiveDiagnostic: React.FC = () => {
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="mb-10 max-w-3xl">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#A68868] dark:text-[#E3C39D]">
-            Configurador de Arquitectura B2B
+            Evaluación Rápida
           </p>
           <h2 className="mt-2 font-serif text-3xl font-medium text-[#071739] dark:text-[#F8FAFC] sm:text-4xl">
-            Calcula tu hoja de ruta normativa y stack técnico en tiempo real
+            Estima tu hoja de ruta en segundos
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-[#4B6382] dark:text-[#CDD5DB]">
-            Selecciona tu jurisdicción operativa y el frente crítico de tu organización para
-            generar una recomendación ejecutable lista para transferir a nuestro equipo.
+          <p className="editorial-copy mt-3 text-sm text-[#4B6382] dark:text-[#CDD5DB]">
+            Elige tu país de operación y área prioritaria para recibir una recomendación directa.
           </p>
         </div>
 

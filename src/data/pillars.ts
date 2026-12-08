@@ -181,10 +181,10 @@ export const CORE_TECH_SOLUTIONS: CoreTechSolution[] = [
     id: 'software-soluciones-empresariales',
     title: 'Software y soluciones empresariales',
     description:
-      'Desarrollamos sistemas web, plataformas SaaS, control de inventario y herramientas de gestión de procesos y datos a medida para reemplazar planillas frágiles y operar con información confiable.',
+      'Sistemas web, SaaS, inventario y gestión de datos a medida para reemplazar planillas frágiles.',
     deliverables: [
-      'Sistemas web y plataformas SaaS adaptadas a su flujo real',
-      'Gestión de inventarios, operaciones y reportería centralizada',
+      'Plataformas web y SaaS adaptadas a su operación',
+      'Control de inventarios y reportería centralizada',
     ],
     tags: ['Python / Django', 'PostgreSQL'],
     image: 'img/tech_multicloud.png',
@@ -195,10 +195,10 @@ export const CORE_TECH_SOLUTIONS: CoreTechSolution[] = [
     id: 'digitalizacion-automatizacion',
     title: 'Digitalización y automatización',
     description:
-      'Eliminamos tareas repetitivas, transcripciones manuales y cuellos de botella mediante formularios digitales, flujos automatizados, reportería en tiempo real e integraciones entre sistemas.',
+      'Eliminamos tareas repetitivas con formularios digitales, flujos automáticos e integraciones.',
     deliverables: [
-      'Formularios operativos, flujos de aprobación y alertas automáticas',
-      'Integraciones API, WhatsApp Business y consolidación de reportes',
+      'Formularios operativos y alertas automáticas',
+      'Integraciones API, WhatsApp Business y reportes',
     ],
     tags: ['Automatización', 'APIs & Flujos'],
     image: 'img/tech_terminal.png',
@@ -209,10 +209,10 @@ export const CORE_TECH_SOLUTIONS: CoreTechSolution[] = [
     id: 'infraestructura-servicios-ti',
     title: 'Infraestructura y servicios TI',
     description:
-      'Ordenamos y estabilizamos su entorno tecnológico: redes, despliegues en la nube, respaldos verificables, documentación técnica y continuidad operativa para reducir caídas e incidentes.',
+      'Redes, despliegues en nube, respaldos verificables y continuidad para evitar caídas críticas.',
     deliverables: [
-      'Despliegues estables en AWS, Microsoft Azure y contenedores Docker',
-      'Respaldos automatizados, documentación y soporte de continuidad',
+      'Despliegues estables en AWS, Azure y Docker',
+      'Respaldos automáticos y documentación técnica',
     ],
     tags: ['AWS / Azure', 'Continuidad TI'],
     image: 'img/tech_nodos.png',
@@ -223,10 +223,10 @@ export const CORE_TECH_SOLUTIONS: CoreTechSolution[] = [
     id: 'tecnologia-contratistas-operaciones',
     title: 'Tecnología para contratistas y operaciones',
     description:
-      'Implementamos herramientas prácticas para empresas contratistas y operaciones en terreno en Calama y Antofagasta: control de activos, mantención, registros diarios y trazabilidad auditable.',
+      'Herramientas prácticas en terreno para control de activos, mantención y registros auditables.',
     deliverables: [
-      'Control de activos, equipos y órdenes de mantenimiento',
-      'Registros operacionales con trazabilidad lista para mandantes',
+      'Control de activos y órdenes de mantenimiento',
+      'Registros operacionales listos para mandantes',
     ],
     tags: ['Operaciones', 'Trazabilidad'],
     image: 'img/boton_multicloud.png',
@@ -236,26 +236,26 @@ export const CORE_TECH_SOLUTIONS: CoreTechSolution[] = [
 
 export const CROSS_CUTTING_DIFFERENTIATOR = {
   badge: 'Diferenciador Transversal',
-  title: 'Auditoría y Controles TI integrados desde el diseño',
+  title: 'Auditoría y Contabilidad integradas al control TI',
   description:
-    'A diferencia de una consultora de software tradicional, entendemos de raíz los riesgos de negocio, la evidencia documental, los controles generales de TI (ITGC) y el cumplimiento normativo. Integramos respaldo contable y de auditoría en Chile y Bolivia (SII, IFRS, NIIF/NIA y Ley N° 21.719) en cada solución que construimos.',
+    'Unimos control interno TI (ITGC, ISO 27001, Ley N° 21.719) desde Calama con contabilidad y auditoría externa colegiada en Bolivia (SIN, NIIF/NIA, CAUB/CAULP) vía DigitalConta SaaS o presencial coordinada.',
   highlights: [
-    'Controles ITGC y trazabilidad auditable incorporados en el software',
-    'Cumplimiento normativo SII, ISO/IEC 27001 y Ley N° 21.719 (Chile)',
-    'Respaldo colegiado CAUB/CAULP disponible para operaciones en Bolivia',
+    'Control interno TI y trazabilidad desde el diseño (Calama / Chile)',
+    'Contabilidad, SIN y auditoría NIIF/NIA colegiada CAUB/CAULP (Bolivia)',
+    'Operación 100% digital vía DigitalConta SaaS o presencial coordinada',
   ],
   image: 'img/tech_auditoria.png',
   route: '/auditoria',
-  ctaLabel: 'Conocer Auditoría y Controles TI',
+  ctaLabel: 'Conocer Auditoría y Contabilidad',
 };
 
 export const COMPLEMENTARY_UNITS: ComplementaryUnit[] = [
   {
     id: 'inaus-academy',
-    badge: 'Línea Complementaria · Formación',
+    badge: 'Formación Aplicada',
     title: 'INAUS Academy',
     description:
-      'Programas prácticos y formación técnica aplicada para equipos y profesionales en auditoría moderna, software, datos y ciberseguridad.',
+      'Programas prácticos en software, datos, ciberseguridad y auditoría moderna para equipos y profesionales.',
     ctaLabel: 'Explorar programas de Academy',
     image: 'img/academy_boletin.png',
     imagePosition: 'center',
@@ -263,14 +263,130 @@ export const COMPLEMENTARY_UNITS: ComplementaryUnit[] = [
   },
   {
     id: 'inaus-lab',
-    badge: 'Línea Complementaria · Electrónica',
+    badge: 'Electrónica Selectiva',
     title: 'INAUS Lab',
     description:
-      'Diagnóstico especializado y reparación selectiva de electrónica compleja, microsoldadura y recuperación técnica de hardware en Calama.',
+      'Diagnóstico especializado, microsoldadura y recuperación técnica selectiva de hardware en Calama.',
     ctaLabel: 'Ver capacidades de INAUS Lab',
     image: 'img/hardware_sandbox.png',
     imagePosition: 'top',
     route: '/laboratorio',
   },
 ];
+
+export interface ExplicitAuditService {
+  code: string;
+  id: string;
+  title: string;
+  scope: string;
+  description: string;
+  profileArea: string;
+}
+
+export const ACCOUNTING_AUDIT_SERVICES: ExplicitAuditService[] = [
+  {
+    code: '01',
+    id: 'contabilidad',
+    title: 'Contabilidad',
+    scope: 'Bolivia (CAUB / CAULP · Remoto Digital)',
+    description: 'Orden y seguimiento contable continuo con estados financieros claros y oportunos.',
+    profileArea: 'Contabilidad y Análisis Tributario',
+  },
+  {
+    code: '02',
+    id: 'analisis-tributario',
+    title: 'Análisis Tributario',
+    scope: 'Bolivia (SIN) · Análisis de Datos',
+    description:
+      'Revisión y validación de datos tributarios para prevenir inconsistencias y contingencias.',
+    profileArea: 'Contabilidad y Análisis Tributario',
+  },
+  {
+    code: '03',
+    id: 'auditoria-operativa',
+    title: 'Auditoría Operativa',
+    scope: 'Calama / Chile & Bolivia',
+    description: 'Evaluación de procesos, eficiencia y controles operativos en el día a día.',
+    profileArea: 'Auditoría (Operativa, Forense o de Sistemas)',
+  },
+  {
+    code: '04',
+    id: 'auditoria-forense',
+    title: 'Auditoría Forense',
+    scope: 'Respaldo Colegiado & Trazabilidad',
+    description: 'Detección y análisis de anomalías, irregularidades o desvíos con trazabilidad.',
+    profileArea: 'Auditoría (Operativa, Forense o de Sistemas)',
+  },
+  {
+    code: '05',
+    id: 'auditoria-sistemas',
+    title: 'Auditoría de Sistemas',
+    scope: 'Calama / Chile · ITGC & ISO 27001',
+    description: 'Revisión de controles TI, seguridad lógica, accesos e integridad de datos.',
+    profileArea: 'Auditoría (Operativa, Forense o de Sistemas)',
+  },
+];
+
+export interface ClientProfileItem {
+  code: string;
+  id: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  scopeNote: string;
+  areaValue: string;
+  defaultMessage: string;
+  ctaLabel: string;
+}
+
+export const CLIENT_PROFILES: ClientProfileItem[] = [
+  {
+    code: '01',
+    id: 'perfil-contabilidad-tributario',
+    title: 'Contabilidad y Análisis Tributario',
+    subtitle: 'Orden contable continuo y prevención tributaria',
+    description:
+      'Ideal para empresas que buscan llevar su contabilidad al día y validar sus datos tributarios antes de enfrentar observaciones.',
+    scopeNote: 'Bolivia (CAUB / CAULP · 100% digital vía DigitalConta SaaS o presencial en La Paz).',
+    areaValue: 'Contabilidad y Análisis Tributario',
+    defaultMessage:
+      'Hola INAUS, necesito apoyo en Contabilidad y Análisis Tributario para ordenar nuestros registros y prevenir contingencias.',
+    ctaLabel: 'Evaluar Contabilidad / Tributario',
+  },
+  {
+    code: '02',
+    id: 'perfil-auditoria',
+    title: 'Auditoría (Operativa, Forense o de Sistemas)',
+    subtitle: 'Control interno, evidencia y revisión independiente',
+    description:
+      'Para organizaciones que requieren evaluar procesos operativos, investigar anomalías con trazabilidad o auditar controles y seguridad TI.',
+    scopeNote: 'Control interno y Auditoría de Sistemas desde Calama; Auditoría Colegiada en Bolivia.',
+    areaValue: 'Auditoría (Operativa, Forense o de Sistemas)',
+    defaultMessage:
+      'Hola INAUS, requiero evaluar una Auditoría (Operativa, Forense o de Sistemas) para nuestra organización.',
+    ctaLabel: 'Solicitar Auditoría',
+  },
+  {
+    code: '03',
+    id: 'perfil-sistema-software',
+    title: 'Sistema / Software (Listo o a la Medida)',
+    subtitle: 'Área de Desarrollo Informático',
+    description:
+      'Para empresas y contratistas que necesitan un sistema ya listo para operar o un desarrollo a la medida para automatizar y controlar su negocio.',
+    scopeNote: 'Base operativa y tecnológica en Calama, Chile (cobertura regional remota).',
+    areaValue: 'Sistema / Software (Listo o a la Medida)',
+    defaultMessage:
+      'Hola INAUS, busco implementar un sistema (ya listo o a la medida) para apoyar y automatizar nuestra operación.',
+    ctaLabel: 'Cotizar Sistema / Software',
+  },
+];
+
+export function buildProfileContactUrl(profile: ClientProfileItem): string {
+  const params = new URLSearchParams({
+    area: profile.areaValue,
+    mensaje: profile.defaultMessage,
+  });
+  return `/contacto?${params.toString()}`;
+}
+
 

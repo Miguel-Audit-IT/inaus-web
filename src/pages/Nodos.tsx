@@ -34,7 +34,7 @@ export const Nodos: React.FC = () => {
             <div>
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold uppercase tracking-wider text-[#A68868] dark:text-[#E3C39D]">
-                  Atención en Chile
+                  Base Operativa y Tecnológica
                 </span>
                 <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-400">
                   <span className="h-2 w-2 rounded-full bg-emerald-500" />
@@ -43,17 +43,17 @@ export const Nodos: React.FC = () => {
               </div>
               <h2 className="mt-3 flex items-center gap-2 font-serif text-2xl font-medium text-[#071739] dark:text-[#F8FAFC]">
                 <MapPin className="h-5 w-5 text-[#A68868] dark:text-[#E3C39D]" />
-                Calama — Antofagasta, Chile
+                Calama, Chile (Cobertura Antofagasta)
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-[#4B6382] dark:text-[#CDD5DB]">
-                Acompañamiento cercano para empresas de servicios, industria y proveedores mineros
-                en el norte de Chile.
+                Centro operativo y comercial enfocado en soluciones tecnológicas, control interno
+                TI y soporte directo para empresas y contratistas.
               </p>
               <ul className="mt-5 space-y-2.5 text-sm text-[#071739] dark:text-[#CDD5DB]">
                 {[
-                  'Gestión contable, tributaria y laboral al día frente al SII y normativa chilena.',
-                  'Desarrollo de plataformas a medida en la nube y optimización de bases de datos.',
-                  'Adecuación a Ley N° 21.719, ISO 27001 y laboratorio de electrónica forense.',
+                  'Desarrollo de software empresarial, digitalización de procesos y plataformas SaaS.',
+                  'Infraestructura TI, despliegues en nube, respaldos y control interno (ITGC / ISO 27001).',
+                  'Laboratorio de electrónica selectiva y recuperación técnica en Calama.',
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#A68868] dark:text-[#E3C39D]" />
@@ -67,7 +67,7 @@ export const Nodos: React.FC = () => {
               <a
                 href={buildWhatsAppUrl(
                   'CL',
-                  'Hola INAUS Chile, me gustaría conversar sobre cómo pueden apoyar a nuestra empresa en Calama / Antofagasta.'
+                  'Hola INAUS Chile, me gustaría conversar sobre soluciones de software, TI o control interno en Calama / Antofagasta.'
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -84,26 +84,26 @@ export const Nodos: React.FC = () => {
             <div>
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold uppercase tracking-wider text-[#A68868] dark:text-[#E3C39D]">
-                  Atención en Bolivia
+                  Contabilidad y Auditoría Colegiada
                 </span>
                 <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-400">
                   <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                  Presencial y remoto
+                  100% Digital / La Paz
                 </span>
               </div>
               <h2 className="mt-3 flex items-center gap-2 font-serif text-2xl font-medium text-[#071739] dark:text-[#F8FAFC]">
                 <MapPin className="h-5 w-5 text-[#A68868] dark:text-[#E3C39D]" />
-                La Paz, Bolivia
+                Bolivia (Atención Remota Digital / La Paz)
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-[#4B6382] dark:text-[#CDD5DB]">
-                Nuestra base de auditoría colegiada y asesoría fiscal con Fe Pública para empresas
-                y grupos con operaciones en Bolivia.
+                Servicios formales de contabilidad, cumplimiento tributario (SIN) y auditoría
+                financiera respaldados por Matrícula Colegiada vigente (CAUB / CAULP).
               </p>
               <ul className="mt-5 space-y-2.5 text-sm text-[#071739] dark:text-[#CDD5DB]">
                 {[
-                  'Auditoría externa y dictámenes con matrícula profesional CAUB / CAULP vigente.',
-                  'Acompañamiento tributario y defensa ante revisiones del SIN.',
-                  'Revisión profunda de controles internos y estados financieros bajo NIIF / NIA.',
+                  'Auditoría financiera externa bajo NIIF / NIA con Fe Pública CAUB y CAULP vigente.',
+                  'Contabilidad mensual y cumplimiento tributario ante el Servicio de Impuestos Nacionales (SIN).',
+                  'Operación 100% digital mediante DigitalConta SaaS o atención presencial coordinada en La Paz.',
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#A68868] dark:text-[#E3C39D]" />
@@ -117,7 +117,7 @@ export const Nodos: React.FC = () => {
               <a
                 href={buildWhatsAppUrl(
                   'BO',
-                  'Hola INAUS Bolivia, me gustaría conversar sobre servicios de auditoría o consultoría en La Paz.'
+                  'Hola INAUS Bolivia, me gustaría consultar por servicios de contabilidad o auditoría colegiada (CAUB/CAULP).'
                 )}
                 target="_blank"
                 rel="noopener noreferrer"

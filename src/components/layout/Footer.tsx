@@ -1,8 +1,17 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Cookie, Github, Linkedin, Mail, MapPin, MessageSquare, ShieldCheck } from 'lucide-react';
+import {
+  ArrowUpRight,
+  Cookie,
+  Github,
+  Linkedin,
+  Mail,
+  MapPin,
+  MessageSquare,
+  ShieldCheck,
+} from 'lucide-react';
 import { useCookieConsent } from '../../context/CookieConsentContext';
-import { assetUrl, buildWhatsAppUrl, SITE_LINKS } from '../../utils/assets';
+import { academyUrl, assetUrl, buildWhatsAppUrl, SITE_LINKS } from '../../utils/assets';
 
 export const Footer: React.FC = () => {
   const { openSettings } = useCookieConsent();
@@ -26,9 +35,8 @@ export const Footer: React.FC = () => {
               </span>
             </Link>
             <p className="text-sm leading-relaxed">
-              Empresa tecnológica con base en Calama y Antofagasta. Desarrollamos software,
-              digitalizamos procesos e implementamos servicios TI integrando auditoría y controles
-              desde el diseño.
+              Base tecnológica y operativa en Calama y Antofagasta (Chile); contabilidad formal y
+              auditoría colegiada en Bolivia vía atención remota digital o presencial coordinada.
             </p>
             <div className="mt-5 flex items-center gap-3">
               <a
@@ -52,43 +60,54 @@ export const Footer: React.FC = () => {
             </div>
           </div>
 
-          {/* Navegación */}
+          {/* Navegación y Áreas */}
           <div>
             <h3 className="mb-4 font-sans text-xs font-semibold uppercase tracking-widest text-[#071739] dark:text-[#E3C39D]">
-              Prácticas y Soluciones
+              Áreas y Navegación
             </h3>
             <ul className="space-y-2.5 text-sm">
-              <li>
-                <Link to="/auditoria" className="hover:text-[#071739] dark:hover:text-[#E3C39D]">
-                  Auditoría 4.0, IFRS/SII &amp; ISO 27001
-                </Link>
-              </li>
               <li>
                 <Link
                   to="/ingenieria-cloud"
                   className="hover:text-[#071739] dark:hover:text-[#E3C39D]"
                 >
-                  Backend SaaS, Multicloud &amp; PostgreSQL
+                  Área de Desarrollo Informático
                 </Link>
               </li>
               <li>
-                <Link to="/academia" className="hover:text-[#071739] dark:hover:text-[#E3C39D]">
-                  INAUS Academy (6 Especialidades)
-                </Link>
-              </li>
-              <li>
-                <Link to="/laboratorio" className="hover:text-[#071739] dark:hover:text-[#E3C39D]">
-                  Hardware Sandbox &amp; Microsoldadura
+                <Link to="/auditoria" className="hover:text-[#071739] dark:hover:text-[#E3C39D]">
+                  Auditoría y Contabilidad
                 </Link>
               </li>
               <li>
                 <Link to="/proyectos" className="hover:text-[#071739] dark:hover:text-[#E3C39D]">
-                  Proyectos y Demos
+                  Proyectos
                 </Link>
               </li>
               <li>
+                <Link to="/academia" className="hover:text-[#071739] dark:hover:text-[#E3C39D]">
+                  Academy
+                </Link>
+              </li>
+              <li>
+                <a
+                  href={academyUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-medium text-[#071739] hover:text-[#A68868] dark:text-[#E3C39D] dark:hover:text-[#F8FAFC]"
+                >
+                  Campus INAUS Academy
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              </li>
+              <li>
                 <Link to="/perspectivas" className="hover:text-[#071739] dark:hover:text-[#E3C39D]">
-                  Perspectivas &amp; Research
+                  Perspectivas
+                </Link>
+              </li>
+              <li>
+                <Link to="/nodos" className="hover:text-[#071739] dark:hover:text-[#E3C39D]">
+                  Presencia
                 </Link>
               </li>
             </ul>
@@ -104,18 +123,18 @@ export const Footer: React.FC = () => {
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#A68868] dark:text-[#E3C39D]" />
                 <div>
                   <span className="block font-semibold text-[#071739] dark:text-[#F8FAFC]">
-                    Base Operativa y Comercial (Chile)
+                    Calama / Antofagasta, Chile
                   </span>
-                  <span>Calama y Antofagasta — Empresas y Contratistas</span>
+                  <span className="text-xs">Base tecnológica, software y control TI</span>
                 </div>
               </li>
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#A68868] dark:text-[#E3C39D]" />
                 <div>
                   <span className="block font-semibold text-[#071739] dark:text-[#F8FAFC]">
-                    Cobertura Regional (Bolivia)
+                    Bolivia (Remoto Digital / La Paz)
                   </span>
-                  <span>La Paz — Respaldo en Auditoría y Contabilidad (CAUB / CAULP)</span>
+                  <span className="text-xs">Contabilidad y auditoría colegiada (CAUB / CAULP)</span>
                 </div>
               </li>
             </ul>
@@ -131,7 +150,7 @@ export const Footer: React.FC = () => {
                 <a
                   href={buildWhatsAppUrl(
                     'CL',
-                    'Hola INAUS Chile, solicito coordinación para una consultoría ejecutiva.'
+                    'Hola INAUS Chile, solicito coordinación para evaluar un proceso o proyecto.'
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -145,7 +164,7 @@ export const Footer: React.FC = () => {
                 <a
                   href={buildWhatsAppUrl(
                     'BO',
-                    'Hola INAUS Bolivia, solicito coordinación para una auditoría o consultoría.'
+                    'Hola INAUS Bolivia, solicito información sobre contabilidad o auditoría colegiada.'
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -165,7 +184,7 @@ export const Footer: React.FC = () => {
               className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#071739] hover:underline dark:text-[#E3C39D]"
             >
               <ShieldCheck className="h-4 w-4 text-[#A68868] dark:text-[#E3C39D]" />
-              Privacidad &amp; Ley N° 21.719
+              Política de Privacidad · Ley N° 21.719
             </Link>
           </div>
         </div>
@@ -186,7 +205,7 @@ export const Footer: React.FC = () => {
             </button>
             <span>•</span>
             <Link to="/legales" className="hover:text-[#071739] dark:hover:text-[#E3C39D]">
-              Aviso Legal
+              Privacidad / Ley N° 21.719
             </Link>
             <span>•</span>
             <Link to="/contacto" className="hover:text-[#071739] dark:hover:text-[#E3C39D]">

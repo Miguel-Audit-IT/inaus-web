@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { PRIVACY_POLICY_VERSION } from '../context/CookieConsentContext';
 import { SeoHead } from '../components/common/SeoHead';
+import { CLIENT_PROFILES } from '../data/pillars';
 import { assetUrl, buildWhatsAppUrl, SITE_LINKS } from '../utils/assets';
 
 export const Contacto: React.FC = () => {
@@ -23,7 +24,7 @@ export const Contacto: React.FC = () => {
     searchParams.get('jurisdiccion') || 'Operación Binacional (Chile + Bolivia)'
   );
   const [servicio, setServicio] = useState(
-    searchParams.get('area') || 'Auditoría Forense, Contabilidad & Compliance Fiscal/Laboral'
+    searchParams.get('area') || 'Contabilidad y Análisis Tributario'
   );
   const [mensaje, setMensaje] = useState(searchParams.get('mensaje') || '');
 
@@ -128,6 +129,37 @@ export const Contacto: React.FC = () => {
               los datos estrictamente necesarios para responderle.
             </p>
 
+            {/* Acceso rápido por los 3 perfiles de cliente */}
+            <div className="mt-5">
+              <span className="mb-2 block text-xs font-semibold text-[#071739] dark:text-[#CDD5DB]">
+                Seleccione su necesidad principal:
+              </span>
+              <div className="grid gap-2 sm:grid-cols-3">
+                {CLIENT_PROFILES.map((profile) => {
+                  const active = servicio === profile.areaValue;
+                  return (
+                    <button
+                      key={profile.id}
+                      type="button"
+                      onClick={() => {
+                        setServicio(profile.areaValue);
+                        if (!mensaje.trim()) {
+                          setMensaje(profile.defaultMessage);
+                        }
+                      }}
+                      className={`rounded-lg border px-3 py-2 text-left text-xs font-semibold transition-colors ${
+                        active
+                          ? 'border-[#071739] bg-[#071739] text-white dark:border-[#E3C39D] dark:bg-[#E3C39D] dark:text-[#071739]'
+                          : 'border-[#CDD5DB] bg-[#F8FAFC] text-[#071739] hover:border-[#A68868] dark:border-[rgba(205,213,219,0.2)] dark:bg-[#071739] dark:text-[#CDD5DB] dark:hover:border-[#E3C39D]'
+                      }`}
+                    >
+                      {profile.title}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
             <form onSubmit={handleSubmit} className="mt-6 space-y-5">
               {/* Honeypot anti-spam */}
               <input
@@ -216,17 +248,33 @@ export const Contacto: React.FC = () => {
                     onChange={(e) => setServicio(e.target.value)}
                     className="w-full truncate rounded-lg border border-[#CDD5DB] bg-[#F8FAFC] py-2.5 pl-3.5 pr-10 text-sm text-[#071739] focus:border-[#071739] focus:outline-none dark:border-[rgba(205,213,219,0.2)] dark:bg-[#071739] dark:text-[#F8FAFC] dark:focus:border-[#E3C39D]"
                   >
+                    <option value="Contabilidad y Outsourcing Contable">
+                      Contabilidad y Outsourcing Contable
+                    </option>
+                    <option value="Análisis Tributario">Análisis Tributario</option>
+                    <option value="Auditoría (Operativa, Forense o de Sistemas)">
+                      Auditoría (Operativa, Forense o de Sistemas)
+                    </option>
+                    <option value="Sistema Listo o Desarrollo a la Medida (Área de Desarrollo Informático)">
+                      Sistema Listo o Desarrollo a la Medida (Área de Desarrollo Informático)
+                    </option>
+                    <option value="Contabilidad y Análisis Tributario">
+                      Contabilidad y Análisis Tributario
+                    </option>
+                    <option value="Sistema / Software (Listo o a la Medida)">
+                      Sistema / Software (Listo o a la Medida)
+                    </option>
                     <option value="Auditoría Forense, Contabilidad & Compliance Fiscal/Laboral">
-                      Auditoría 4.0 &amp; IFRS / SII
+                      Auditoría &amp; Cumplimiento Fiscal
                     </option>
                     <option value="Backend SaaS, DevOps Multicloud & PostgreSQL Tuning">
-                      SaaS Multicloud &amp; PostgreSQL
+                      Desarrollo Informático, Cloud &amp; Datos
                     </option>
                     <option value="Ciberseguridad, ITGC, ISO 27001 & Protección de Datos">
                       Ciberseguridad &amp; ISO 27001
                     </option>
                     <option value="Hardware Sandbox, Microsoldadura & Recuperación Pericial">
-                      Hardware Lab &amp; Forense
+                      INAUS Lab (Electrónica)
                     </option>
                     <option value="INAUS Academy (Educación Ejecutiva)">
                       INAUS Academy (Admisión)
@@ -362,7 +410,7 @@ export const Contacto: React.FC = () => {
                   loading="lazy"
                   src={assetUrl('img/miguel_perfil.jpg')}
                   alt="Miguel Angel Jorge C."
-                  className="h-12 w-12 rounded-full object-cover"
+                  className="h-12 w-12 rounded-full object-cover object-top"
                 />
                 <div>
                   <p className="font-serif text-base font-medium text-[#071739] dark:text-[#F8FAFC]">

@@ -13,6 +13,7 @@ venv/
 .venv/
 .env
 .env.*
+!.env.example
 
 # Internal brand vault (confidential)
 Boveda_Interna/

@@ -53,21 +53,17 @@ export const HeroExecutive: React.FC = () => {
               </span>
             </h1>
 
-            <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#4B6382] dark:text-[#CDD5DB] sm:text-lg">
-              Desarrollamos soluciones de software, digitalizamos procesos e implementamos
-              herramientas tecnológicas para empresas y contratistas en Calama y Antofagasta,
-              integrando control y trazabilidad desde el diseño.
+            <p className="editorial-copy mt-6 text-base text-[#4B6382] dark:text-[#CDD5DB] sm:text-lg">
+              Software a medida, digitalización e infraestructura TI con control y trazabilidad
+              integrados para empresas en Calama y Antofagasta.
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-4">
-              <Link
-                to="/contacto"
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#071739] px-6 py-3.5 font-sans text-sm font-semibold text-white shadow-md transition-all hover:bg-[#0C214D] focus:outline-none focus:ring-2 focus:ring-[#A68868] dark:bg-[#E3C39D] dark:text-[#071739] dark:hover:bg-[#A68868]"
-              >
+              <Link to="/contacto" className="btn-copper-primary px-6">
                 Conversemos sobre tu proceso
                 <ArrowRight className="h-4 w-4" />
               </Link>
-              <a href="#pilares" className="btn-copper-outline px-5 py-3.5 text-sm">
+              <a href="#pilares" className="btn-copper-outline px-6">
                 Explorar soluciones
               </a>
             </div>

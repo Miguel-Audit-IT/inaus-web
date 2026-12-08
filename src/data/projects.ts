@@ -1,3 +1,5 @@
+import { academyUrl } from '../utils/assets';
+
 export type ProjectCategory =
   | 'Producto Propio'
   | 'Ingeniería & Salud'
@@ -20,6 +22,7 @@ export interface ProjectItem {
   stack: string[];
   deliverables: [string, string, string];
   featured: boolean;
+  liveUrl?: string;
 }
 
 export const PROJECTS_CATALOG: ProjectItem[] = [
@@ -79,6 +82,7 @@ export const PROJECTS_CATALOG: ProjectItem[] = [
       'Integración de consultas por WhatsApp y guías de referencia normativa/ISO',
     ],
     featured: true,
+    liveUrl: academyUrl(),
   },
   {
     id: 'prototipo-e-loto',
@@ -86,7 +90,7 @@ export const PROJECTS_CATALOG: ProjectItem[] = [
     category: 'Prototipo Industrial',
     status: 'Prototipo Funcional',
     problem:
-      'Necesidad de digitalizar el control de bloqueo y etiquetado (LOTO) en unidades robóticas e industriales, reemplazando registros en papel difíciles de auditar.',
+      'Necesidad de digitalizar el control de bloqueo y etiquetado (LOTO) en equipos y unidades industriales, reemplazando registros en papel difíciles de auditar.',
     solution:
       'Aplicación móvil Android para validación de acceso seguro a equipos intervenidos, con autenticación centralizada y bitácora estructurada de eventos.',
     architecture:

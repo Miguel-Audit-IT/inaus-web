@@ -32,6 +32,8 @@ jobs:
         run: npm ci
 
       - name: Typecheck and Build
+        env:
+          VITE_ACADEMY_URL: ${{ vars.VITE_ACADEMY_URL }}
         run: npm run build
 
       - name: Upload GitHub Pages artifact

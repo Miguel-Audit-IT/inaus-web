@@ -15,16 +15,65 @@ export const IngenieriaCloud: React.FC = () => {
       />
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="max-w-3xl">
-          <span className="copper-badge">PILARES 03 · 04 // SAAS, MULTICLOUD &amp; POSTGRESQL</span>
-          <h1 className="mt-4 font-display text-4xl font-extrabold text-slate-900 dark:text-[#F5F5F7] sm:text-5xl">
-            Arquitectura Backend SaaS,{' '}
-            <span className="copper-accent-text">DevOps Multicloud &amp; SQL Tuning</span>
+          <span className="copper-badge">ÁREA DE DESARROLLO INFORMÁTICO · CALAMA, CHILE</span>
+          <h1 className="mt-4 font-serif text-4xl font-medium text-[#071739] dark:text-[#F8FAFC] sm:text-5xl">
+            Área de{' '}
+            <span className="italic text-[#A68868] dark:text-[#E3C39D]">Desarrollo Informático</span>
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-400">
-            Diseñamos plataformas SaaS financieras inmutables en Python/Django sobre AWS RDS y
-            Microsoft Azure, respaldadas por optimización avanzada en PostgreSQL y despliegues
-            reproducibles con Docker.
+          <p className="editorial-copy mt-4 text-base text-[#4B6382] dark:text-[#CDD5DB]">
+            Implementamos un <strong>sistema ya listo para operar</strong> o diseñamos un{' '}
+            <strong>sistema a la medida de su negocio</strong> — el paso natural para apoyar,
+            ordenar y automatizar su operación con infraestructura confiable en la nube y bases de
+            datos PostgreSQL.
           </p>
+        </div>
+
+        {/* Dos modalidades claras: Sistema Listo vs. Sistema a la Medida */}
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
+          <div className="obsidian-card rounded-2xl p-6 sm:p-7">
+            <span className="font-mono text-xs font-semibold text-[#A68868] dark:text-[#E3C39D]">
+              OPCIÓN 01 · SISTEMA LISTO
+            </span>
+            <h2 className="mt-2 font-serif text-2xl font-medium text-[#071739] dark:text-[#F8FAFC]">
+              Sistemas listos para implementar
+            </h2>
+            <p className="mt-2.5 text-sm leading-relaxed text-[#4B6382] dark:text-[#CDD5DB]">
+              Plataformas probadas como <strong>DigitalConta SaaS</strong> y módulos de control
+              documental, facturación y alertas por WhatsApp listos para adaptar a su flujo en
+              semanas.
+            </p>
+            <div className="mt-5">
+              <Link
+                to="/contacto?area=Sistema%20%2F%20Software%20(Listo%20o%20a%20la%20Medida)&mensaje=Hola%20INAUS%2C%20me%20interesa%20evaluar%20un%20sistema%20ya%20listo%20para%20nuestra%20operaci%C3%B3n."
+                className="editorial-link text-xs"
+              >
+                Evaluar sistema listo
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          </div>
+
+          <div className="obsidian-card rounded-2xl p-6 sm:p-7">
+            <span className="font-mono text-xs font-semibold text-[#A68868] dark:text-[#E3C39D]">
+              OPCIÓN 02 · SISTEMA A LA MEDIDA
+            </span>
+            <h2 className="mt-2 font-serif text-2xl font-medium text-[#071739] dark:text-[#F8FAFC]">
+              Desarrollo a la medida del negocio
+            </h2>
+            <p className="mt-2.5 text-sm leading-relaxed text-[#4B6382] dark:text-[#CDD5DB]">
+              Software web, APIs, control de inventario, mantención y reportería construidos según
+              las reglas exactas de su empresa, con controles de auditoría y seguridad integrados.
+            </p>
+            <div className="mt-5">
+              <Link
+                to="/contacto?area=Sistema%20%2F%20Software%20(Listo%20o%20a%20la%20Medida)&mensaje=Hola%20INAUS%2C%20necesito%20cotizar%20un%20sistema%20a%20la%20medida%20para%20nuestra%20empresa."
+                className="editorial-link text-xs"
+              >
+                Cotizar desarrollo a la medida
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          </div>
         </div>
 
         {/* Main Showcase */}

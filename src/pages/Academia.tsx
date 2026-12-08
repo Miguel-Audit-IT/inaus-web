@@ -1,8 +1,8 @@
 import React from 'react';
-import { GraduationCap, CheckCircle2, MessageSquare } from 'lucide-react';
+import { ArrowUpRight, GraduationCap, CheckCircle2, MessageSquare } from 'lucide-react';
 import { SeoHead } from '../components/common/SeoHead';
 import { STRATEGIC_PILLARS } from '../data/pillars';
-import { assetUrl, buildWhatsAppUrl } from '../utils/assets';
+import { academyUrl, assetUrl, buildWhatsAppUrl } from '../utils/assets';
 
 export const Academia: React.FC = () => {
   return (
@@ -28,6 +28,17 @@ export const Academia: React.FC = () => {
             cumplimiento normativo financiero (NIIF/NIA/IFRS/SII) con Python, PostgreSQL,
             ciberseguridad ISO 27001 y electrónica forense.
           </p>
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+            <a
+              href={academyUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-copper-primary px-6 py-3 text-sm"
+            >
+              Ingresar a INAUS Academy
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
+          </div>
         </div>
 
         {/* Academy Bulletins Showcase */}

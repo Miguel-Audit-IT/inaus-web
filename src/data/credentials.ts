@@ -25,22 +25,23 @@ export interface ExecutiveMilestone {
 
 export const FOUNDER_PROFILE = {
   fullName: 'Miguel Angel Jorge C.',
-  title: 'Contador Auditor Colegiado & Ingeniero en Informática',
+  title: 'Contador Auditor Colegiado · Ingeniería en Informática',
   education: [
     'Contador Auditor Colegiado — UNIFRANZ (Matrícula CAUB & CAULP Vigente)',
-    'Ingeniero en Informática — INACAP (Chile)',
+    'Ingeniería en Informática — INACAP (Chile)',
   ],
   quote: 'La Fe Pública ya no se firma solo en papel; se codifica en arquitecturas inmutables.',
   summary:
-    'Socio Director de INAUS Technologies & INAUS Academy. Especialista híbrido en Auditoría Financiera 4.0, arquitectura de sistemas SaaS Multicloud y automatización industrial para minería y corporaciones del corredor Bolivia–Chile.',
+    'Socio Director de INAUS Technologies & INAUS Academy. Especialista híbrido en arquitectura de software SaaS Multicloud, control interno TI y auditoría financiera colegiada entre Calama (Chile) y Bolivia.',
 };
 
 export const IMPACT_METRICS: ImpactMetric[] = [
   {
-    value: '98.5%',
-    label: 'Disponibilidad Operativa',
-    organization: 'Automatización Robótica FANUC • Minería',
-    detail: 'Continuidad operacional en entornos industriales de alta criticidad en el norte de Chile.',
+    value: '99.9%',
+    label: 'Continuidad de Sistemas & Infraestructura',
+    organization: 'Arquitecturas Cloud y Sistemas Críticos',
+    detail:
+      'Despliegues estables, respaldos automatizados y monitoreo preventivo para evitar interrupciones operativas.',
   },
   {
     value: '-15%',
@@ -64,11 +65,12 @@ export const IMPACT_METRICS: ImpactMetric[] = [
 
 export const EXECUTIVE_MILESTONES: ExecutiveMilestone[] = [
   {
-    role: 'Especialista en Automatización Robótica & Sistemas',
-    organization: 'Sector Minero Industrial (FANUC • Chile)',
+    role: 'Arquitectura de Sistemas & Continuidad Operativa',
+    organization: 'Infraestructura Cloud y Operaciones (Calama • Chile)',
     period: 'Operación Crítica',
-    impact: '98.5% de disponibilidad en celdas robóticas y reducción del 15% en tiempos de respuesta técnica.',
-    tags: ['FANUC', 'Minería', 'Alta Disponibilidad', 'OT/IT'],
+    impact:
+      '99.9% de continuidad en sistemas críticos mediante despliegues estables, respaldos automatizados y reducción del 15% en tiempos de respuesta.',
+    tags: ['Cloud / Linux', 'Alta Disponibilidad', 'PostgreSQL', 'Control TI'],
   },
   {
     role: 'Auditor Interno Superior',

@@ -22,7 +22,7 @@ export const FeaturedProjects: React.FC = () => {
   const featured = PROJECTS_CATALOG.filter((p) => p.featured).slice(0, 3);
 
   return (
-    <section className="border-b border-[#CDD5DB] bg-white py-20 transition-colors dark:border-[rgba(205,213,219,0.14)] dark:bg-[#071739]">
+    <section className="editorial-section border-b border-[#CDD5DB] bg-white transition-colors dark:border-[rgba(205,213,219,0.14)] dark:bg-[#071739]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">

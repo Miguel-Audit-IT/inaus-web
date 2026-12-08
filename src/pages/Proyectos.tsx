@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, Check, Cpu, Layers } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, Cpu, Layers } from 'lucide-react';
 import { SeoHead } from '../components/common/SeoHead';
 import {
   buildProjectContactUrl,
@@ -202,8 +202,8 @@ export const Proyectos: React.FC = () => {
                   </div>
                 </div>
 
-                {/* CTA contextual hacia Contacto */}
-                <div className="relative z-10 mt-6 border-t border-[#CDD5DB]/70 pt-5 dark:border-[rgba(205,213,219,0.12)]">
+                {/* CTA contextual hacia Contacto y acceso directo cuando existe liveUrl */}
+                <div className="relative z-10 mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#CDD5DB]/70 pt-5 dark:border-[rgba(205,213,219,0.12)]">
                   <Link
                     to={buildProjectContactUrl(project.title)}
                     className="inline-flex items-center gap-2 text-sm font-semibold text-[#071739] transition-colors hover:text-[#A68868] dark:text-[#E3C39D] dark:hover:text-[#F8FAFC]"
@@ -211,6 +211,17 @@ export const Proyectos: React.FC = () => {
                     Solicitar demo o solución similar
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </Link>
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-copper-outline px-3.5 py-2 text-xs"
+                    >
+                      Abrir plataforma
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  )}
                 </div>
               </article>
             ))}
